@@ -111,6 +111,7 @@ Name | Description
 `show_product_availability` | **Boolean**<br>Whether to show detailed product availability for products
 `hide_product_availability_quantities` | **Boolean**<br>Whether hide quantities in the product availability calendar
 `show_cart_availability` | **Boolean**<br>Whether to show on which dates the products in a cart are available during the period selection
+`use_new_cart` | **Boolean**<br>Whether embedded stores open the new cart instead of the previous floating cart. Companies that signed up after the new cart launched always use it, regardless of this value
 `website` | **String**<br>Website to use to redirect back to from the checkout
 `checkout_scripts` | **String**<br>Custom scripts to execute during checkout
 `google_analytics_id` | **String**<br>Google analytics ID to use for tracking
@@ -314,6 +315,7 @@ Name | Description
           "order_lag_time_value": null,
           "order_lag_time_interval": null,
           "behaviors.add_button": "show_cart",
+          "use_new_cart": false,
           "behaviors.location_picker": "start",
           "default_fulfillment_type": "pickup",
           "payment_strategy": "none",
