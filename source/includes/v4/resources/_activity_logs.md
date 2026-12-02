@@ -159,7 +159,7 @@ Name | Description
 -- | --
 `action_key` | **string** <br>`eq`, `not_eq`, `eql`, `not_eql`, `prefix`, `not_prefix`, `suffix`, `not_suffix`, `match`, `not_match`
 `created_at` | **datetime** <br>`eq`, `not_eq`, `gt`, `gte`, `lt`, `lte`
-`employee_id` | **uuid** <br>`eq`, `not_eq`
+`employee_id` | **uuid** <br>`eq`
 `id` | **uuid** <br>`eq`, `not_eq`
 `relation_id` | **uuid** <br>`eq`, `not_eq`
 

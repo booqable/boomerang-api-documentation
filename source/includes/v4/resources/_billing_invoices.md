@@ -23,7 +23,7 @@ Invoices received from Booqable
 `period_end_at` | **date** `readonly`<br>Period end date. 
 `period_start_at` | **date** `readonly`<br>Period start date. 
 `starting_balance_in_cents` | **integer** `readonly`<br>Starting balance in cents (if credit was used). 
-`status` | **enum** `readonly`<br>Status of the invoice.<br> One of: `refunded`, `partially_refunded`, `credit`, `paid`, `forgiven`, `voided`, `pending`, `overdue`, `draft`, `open`.
+`status` | **enum** `readonly`<br>Status of the invoice.<br> One of: `refunded`, `partially_refunded`, `dispute_lost`, `credit`, `paid`, `forgiven`, `voided`, `pending`, `overdue`, `draft`, `open`.
 `strategy` | **enum** `readonly`<br>How the invoice is billed.<br> One of: `send_invoice`, `charge_automatically`.
 `subtotal_in_cents` | **integer** `readonly`<br>Subtotal in cents (without discount and taxes). 
 `total_in_cents` | **integer** `readonly`<br>Total in cents. 
@@ -80,7 +80,7 @@ Invoices received from Booqable
           "next_payment_attempt_at": null,
           "coupon": null,
           "credited_invoice_id": null,
-          "url": "http://billing.booqable.localhost/invoices/ziT8Kfh26xEMHoDsiCEmrSeB/JwHbkqfzBYz6CtSm6Lt5ShKw"
+          "url": "http://billing.booqable.localhost/invoices/f67WWj7FjXabyM1Z7mK6BMru/UX9auaQJkzotJFQoypNLMgzJ"
         }
       }
     ],
@@ -183,7 +183,7 @@ This request does not accept any includes
         "next_payment_attempt_at": null,
         "coupon": null,
         "credited_invoice_id": null,
-        "url": "http://billing.booqable.localhost/invoices/s9t6YVg6RFwxEydqgsN8r9dG/FsZyaHg5WvdjhkLaB6iEiZSY"
+        "url": "http://billing.booqable.localhost/invoices/s4pH9Bxb676CPvFXFpf6sEba/EcuH4vTD5zAXJdj95CWVD7PF"
       }
     },
     "meta": {}
