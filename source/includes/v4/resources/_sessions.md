@@ -160,7 +160,7 @@ Check each individual operation to see which relations can be included as a side
           "shop_theme_id": null,
           "shop_theme_published": false,
           "installed_online_store": false,
-          "tenant_token": "Lc35KgQgtwLqgT3RCGYSBfLh",
+          "tenant_token": "Qkztm8FRyZTTFPqQ45DLaCjk",
           "pending_subscription": false,
           "address": "Netherlands",
           "main_address": null,
@@ -324,7 +324,7 @@ Check each individual operation to see which relations can be included as a side
           "website_bo_eligible": false,
           "avatar_url": null,
           "large_avatar_url": null,
-          "third_party_id": "88189003-4480-4a2a-89b0-a54b3dbb89fe-1796292376"
+          "third_party_id": "88189003-4480-4a2a-89b0-a54b3dbb89fe-1796295196"
         }
       },
       {

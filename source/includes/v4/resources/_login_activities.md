@@ -6,12 +6,16 @@ A list of all login attempts for the current employee.
 
  Name | Description
 -- | --
+`browser` | **string** `readonly` `nullable`<br>Browser or client application, detected from `user_agent`. For example `Chrome` or `Mobile Safari`.<br>`null` when the browser can't be detected. Can't be sorted or filtered on. 
 `city` | **string** `readonly` `nullable`<br>City from where login attempt was performed. 
 `country` | **string** `readonly` `nullable`<br>Country from where login attempt was performed. 
 `created_at` | **datetime** `readonly`<br>The time at which the login was attempted. 
+`device_brand` | **string** `readonly` `nullable`<br>Brand of the device, detected from `user_agent`. For example `Apple` or `Samsung`.<br>`null` when the brand can't be detected. Can't be sorted or filtered on. 
+`device_type` | **string** `readonly` `nullable`<br>Type of device, detected from `user_agent`. For example `desktop`, `smartphone` or `tablet`.<br>`null` when the device can't be detected. Can't be sorted or filtered on. 
 `failure_reason` | **enum** `readonly` `nullable`<br>Why the login failed.<br> One of: `not_found_in_database`, `inactive`, `unconfirmed`, `invalid`, `invited`, `locked`.
 `id` | **uuid** `readonly`<br>Primary key.
 `ip` | **string** `readonly`<br>IP address of the login attempt. 
+`os` | **string** `readonly` `nullable`<br>Operating system, detected from `user_agent`. For example `Mac`, `Windows` or `iOS`.<br>`null` when the operating system can't be detected. Can't be sorted or filtered on. 
 `region` | **string** `readonly` `nullable`<br>Region from where login attempt was performed. 
 `strategy` | **enum** `readonly`<br>Indicates which login mechanism was used.<br> One of: `database_authenticatable`, `oauth`, `rememberable`, `saml`, `single_use`, `support`, `token`.
 `success` | **boolean** `readonly`<br>Whether attempt was successful. 
@@ -46,7 +50,11 @@ A list of all login attempts for the current employee.
           "user_agent": "Mozilla/5.0 (platform; rv:geckoversion) Gecko/geckotrail Firefox/firefoxversion",
           "city": "Almere",
           "region": "Flevoland",
-          "country": "Netherlands"
+          "country": "Netherlands",
+          "device_type": null,
+          "device_brand": null,
+          "browser": "Firefox",
+          "os": null
         }
       }
     ],
