@@ -38,14 +38,15 @@ Check each individual operation to see which relations can be included as a side
 -- | --
 `app_payment_options_available` | **boolean** <br>Whether the app payment options are available in the checkout.
 `company_id` | **uuid** <br>The [Company](#companies).
-`countries_updated_at` | **datetime** <br>When the countries were last updated.
+`countries_updated_at` | **datetime** `nullable`<br>When the countries were last updated.
 `created_order` | **boolean** <br>Whether the current employee has ever taken an order past a draft.
-`default_properties_updated_at` | **datetime** <br>When the default properties were last updated.
+`default_properties_updated_at` | **datetime** `nullable`<br>When the default properties were last updated.
 `employee_id` | **uuid** <br>The current [Employee](#employees).
 `id` | **uuid** <br>Primary key.
-`locations_updated_at` | **datetime** <br>When locations were last updated.
-`notification_subscriptions_updated_at` | **datetime** <br>When the employee last made a change to their notification subscriptions.
-`operating_rules_updated_at` | **datetime** <br>When the operating rules were last updated.
+`locations_updated_at` | **datetime** `nullable`<br>When locations were last updated.
+`meeting_prefill` | **hash** <br>The current employee's details that booking pages for a call with Booqable are prefilled with.
+`notification_subscriptions_updated_at` | **datetime** `nullable`<br>When the employee last made a change to their notification subscriptions.
+`operating_rules_updated_at` | **datetime** `nullable`<br>When the operating rules were last updated.
 `supported_fulfillment_types` | **array[string]** <br>Currently supported fulfillment types by the company's locations.
 
 
@@ -79,7 +80,12 @@ Check each individual operation to see which relations can be included as a side
         "operating_rules_updated_at": null,
         "supported_fulfillment_types": [],
         "app_payment_options_available": false,
-        "created_order": false
+        "created_order": false,
+        "meeting_prefill": {
+          "email": "john@doe.com",
+          "firstName": "John",
+          "lastName": "Doe"
+        }
       },
       "relationships": {
         "company": {
@@ -154,7 +160,7 @@ Check each individual operation to see which relations can be included as a side
           "shop_theme_id": null,
           "shop_theme_published": false,
           "installed_online_store": false,
-          "tenant_token": "KqnsH2tdZH1YfhpMUa2nSjrF",
+          "tenant_token": "Lc35KgQgtwLqgT3RCGYSBfLh",
           "pending_subscription": false,
           "address": "Netherlands",
           "main_address": null,
@@ -272,7 +278,11 @@ Check each individual operation to see which relations can be included as a side
             },
             "currency": "usd",
             "current_currency": "usd",
-            "api_usage_count": 0
+            "api_usage_count": 0,
+            "help_call": {
+              "kind": "sales",
+              "url": "https://meetings.hubspot.com/bq/sales-meeting"
+            }
           },
           "third_party_id": "59b0823e-3949-4963-8088-2c23b460c183"
         }
@@ -314,7 +324,7 @@ Check each individual operation to see which relations can be included as a side
           "website_bo_eligible": false,
           "avatar_url": null,
           "large_avatar_url": null,
-          "third_party_id": "88189003-4480-4a2a-89b0-a54b3dbb89fe-1796201569"
+          "third_party_id": "88189003-4480-4a2a-89b0-a54b3dbb89fe-1796292376"
         }
       },
       {

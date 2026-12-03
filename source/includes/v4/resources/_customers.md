@@ -36,7 +36,7 @@ Check each individual operation to see which relations can be included as a side
 `email_marketing_consent_updated_at` | **datetime** `readonly`<br>When the email marketing consent was last updated. 
 `email_marketing_consented` | **boolean** <br>Whether the customer has consented to receive email marketing. 
 `id` | **uuid** `readonly`<br>Primary key.
-`latest_order_at` | **datetime** `readonly`<br>The creation date of the customer's latest confirmed or reserved order 
+`latest_order_at` | **datetime** `readonly` `nullable`<br>The creation date of the customer's latest confirmed or reserved order 
 `legal_type` | **string** <br>Either `person` or `commercial`. 
 `merge_suggestion_customer_id` | **uuid** <br>Holds the customer this customer is a possible duplicate of. 
 `name` | **string** <br>Person or Company name. 

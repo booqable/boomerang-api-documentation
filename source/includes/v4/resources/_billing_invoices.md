@@ -10,7 +10,7 @@ Invoices received from Booqable
 `attempt_count` | **integer** `readonly`<br>Amount of attempts for auto collection. 
 `attempted` | **boolean** `readonly`<br>Whether automatic collection was attempted. 
 `billing_reason` | **enum** `readonly`<br>Why the invoice is billed.<br> One of: `subscription`, `manual`, `subscription_cycle`, `refund`, `uncollectible`, `subscription_update`, `subscription_create`, `processing_fee`.
-`coupon` | **string** `readonly`<br>Applied coupon. 
+`coupon` | **string** `readonly` `nullable`<br>Applied coupon. 
 `created_at` | **datetime** `readonly`<br>When the resource was created.
 `credited_invoice_id` | **uuid** `readonly`<br>ID of the invoice this invoice credits, when it is a refund or a forgiven invoice. 
 `currency` | **string** `readonly`<br>Currency. 
@@ -80,7 +80,7 @@ Invoices received from Booqable
           "next_payment_attempt_at": null,
           "coupon": null,
           "credited_invoice_id": null,
-          "url": "http://billing.booqable.localhost/invoices/f67WWj7FjXabyM1Z7mK6BMru/UX9auaQJkzotJFQoypNLMgzJ"
+          "url": "http://billing.booqable.localhost/invoices/7ShxXwBmFb9bnQ3tQqyuneVk/DZ1e2gAvoxzLtj3vCoX6Thxt"
         }
       }
     ],
@@ -183,7 +183,7 @@ This request does not accept any includes
         "next_payment_attempt_at": null,
         "coupon": null,
         "credited_invoice_id": null,
-        "url": "http://billing.booqable.localhost/invoices/s4pH9Bxb676CPvFXFpf6sEba/EcuH4vTD5zAXJdj95CWVD7PF"
+        "url": "http://billing.booqable.localhost/invoices/7kv4EwVhMW3rPdF43P3qVkro/UNFKSdZ3E8R76PTuDxESu6YA"
       }
     },
     "meta": {}

@@ -16,21 +16,21 @@ Check each individual operation to see which relations can be included as a side
 
  Name | Description
 -- | --
-`buffer_times` | **boolean** <br>Indicates if buffer_time_before and buffer_time_after settings should be copied from the original ProductGroup.
-`collections` | **boolean** <br>Indicates if collections should be copied from the original ProductGroup.
-`custom_fields` | **boolean** <br>Indicates if custom fields should be copied from the original ProductGroup.
-`description` | **string** <br>Description used in the online store.
+`buffer_times` | **boolean** `nullable`<br>Indicates if buffer_time_before and buffer_time_after settings should be copied from the original ProductGroup.
+`collections` | **boolean** `nullable`<br>Indicates if collections should be copied from the original ProductGroup.
+`custom_fields` | **boolean** `nullable`<br>Indicates if custom fields should be copied from the original ProductGroup.
+`description` | **string** `nullable`<br>Description used in the online store.
 `id` | **uuid** `readonly`<br>Primary key.
 `name` | **string** <br>Name of the newly created [ProductGroup](#product-groups).
 `new_product_group_id` | **uuid** `readonly`<br>The newly created [ProductGroup](#product-groups).
 `original_product_group_id` | **uuid** <br>The [ProductGroup](#product-groups) to be duplicated.
-`photo_base64` | **string** <br>Base64 encoded photo, use this field to store a main photo.
-`price_settings` | **boolean** <br>Indicates if price settings should be copied from the original ProductGroup.
-`remote_photo_url` | **string** <br>URL to an image on the web.
-`shortage_settings` | **boolean** <br>Indicates if shortage settings should be copied from the original ProductGroup.
-`show_in_store` | **boolean** <br>Indicates if the copied product should be visible in the online store.
-`tags` | **boolean** <br>Indicates if tags should be copied from the original ProductGroup.
-`tax_settings` | **boolean** <br>Indicates if tax settings should be copied from the original ProductGroup.
+`photo_base64` | **string** `nullable`<br>Base64 encoded photo, use this field to store a main photo.
+`price_settings` | **boolean** `nullable`<br>Indicates if price settings should be copied from the original ProductGroup.
+`remote_photo_url` | **string** `nullable`<br>URL to an image on the web.
+`shortage_settings` | **boolean** `nullable`<br>Indicates if shortage settings should be copied from the original ProductGroup.
+`show_in_store` | **boolean** `nullable`<br>Indicates if the copied product should be visible in the online store.
+`tags` | **boolean** `nullable`<br>Indicates if tags should be copied from the original ProductGroup.
+`tax_settings` | **boolean** `nullable`<br>Indicates if tax settings should be copied from the original ProductGroup.
 
 
 ## Duplicate

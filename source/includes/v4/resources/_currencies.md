@@ -7,7 +7,7 @@ The currency object encapsulates all information about a monetary unit.
  Name | Description
 -- | --
 `decimal_mark` | **string** `readonly`<br>Character between the whole and fraction amounts. 
-`disambiguate_symbol` | **string** `readonly`<br>Alternative currency used if symbol is ambiguous. 
+`disambiguate_symbol` | **string** `readonly` `nullable`<br>Alternative currency used if symbol is ambiguous. 
 `exponent` | **integer** `readonly`<br>The number of digits after the decimal separator. 
 `html_entity` | **string** `readonly`<br>The HTML entity for the currency symbol. 
 `id` | **string** `readonly`<br>The ISO code of the currency you want to fetch. 

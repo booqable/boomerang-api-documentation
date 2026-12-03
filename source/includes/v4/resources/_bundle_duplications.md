@@ -24,19 +24,19 @@ Check each individual operation to see which relations can be included as a side
 
  Name | Description
 -- | --
-`bundle_items` | **boolean** <br>Indicates if [BundleItems](#bundle-items) should be copied from the original Bundle.
-`collections` | **boolean** <br>Indicates if collections should be copied from the original Bundle.
-`description` | **string** <br>Description used in the online store. Omit this attribute to retain the original description, or supply an empty string to clear it.
-`discount_settings` | **boolean** <br>Copies the original Bundle's discount eligibility when `true`. When `false`, the copy is eligible for discounts. Per-content discount percentages are copied with `bundle_items` independently of this option.
+`bundle_items` | **boolean** `nullable`<br>Indicates if [BundleItems](#bundle-items) should be copied from the original Bundle.
+`collections` | **boolean** `nullable`<br>Indicates if collections should be copied from the original Bundle.
+`description` | **string** `nullable`<br>Description used in the online store. Omit this attribute to retain the original description, or supply an empty string to clear it.
+`discount_settings` | **boolean** `nullable`<br>Copies the original Bundle's discount eligibility when `true`. When `false`, the copy is eligible for discounts. Per-content discount percentages are copied with `bundle_items` independently of this option.
 `id` | **uuid** `readonly`<br>Primary key.
 `name` | **string** <br>Name of the newly created [Bundle](#bundles).
 `new_bundle_id` | **uuid** `readonly`<br>The newly created [Bundle](#bundles).
 `original_bundle_id` | **uuid** <br>The [Bundle](#bundles) to be duplicated.
 `photo_base64` | **string** `writeonly`<br>Write-only Base64 encoded image used to upload a new main photo. The submitted image data is not returned in the response.
 `remote_photo_url` | **string** `writeonly`<br>Write-only image URL used to enqueue a new photo download. The submitted URL is not returned in the response.
-`show_in_store` | **boolean** <br>Indicates if the copied bundle should be visible in the online store.
-`tags` | **boolean** <br>Indicates if tags should be copied from the original Bundle.
-`tax_settings` | **boolean** <br>Copies the original Bundle's tax category and taxable status when `true`. When `false`, the copy has no tax category and is not taxable, rather than using the taxable default for new Bundles.
+`show_in_store` | **boolean** `nullable`<br>Indicates if the copied bundle should be visible in the online store.
+`tags` | **boolean** `nullable`<br>Indicates if tags should be copied from the original Bundle.
+`tax_settings` | **boolean** `nullable`<br>Copies the original Bundle's tax category and taxable status when `true`. When `false`, the copy has no tax category and is not taxable, rather than using the taxable default for new Bundles.
 
 
 ## Duplicate

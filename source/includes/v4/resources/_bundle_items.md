@@ -37,7 +37,7 @@ Check each individual operation to see which relations can be included as a side
 `created_at` | **datetime** `readonly`<br>When the resource was created.
 `discount_percentage` | **float** <br>The discount percentage for this product when rented out as part of a bundle. 
 `id` | **uuid** `readonly`<br>Primary key.
-`photo_id` | **string** <br>The ID of the photo associated with this bundle item. When a specific product is assigned to the bundle item, this will be the product's photo. Otherwise, it will be the product group's photo. 
+`photo_id` | **string** `nullable`<br>The ID of the photo associated with this bundle item. When a specific product is assigned to the bundle item, this will be the product's photo. Otherwise, it will be the product group's photo. 
 `position` | **integer** <br>Position of this bundle item within the bundle. I.e sorting relative to other bundle items. 
 `product_group_id` | **uuid** `readonly-after-create`<br>When the `product` relation is non-null, then this is the ProductGroup that the Product belongs to. When the `product` relation is null, then this is the ProductGroup that the user has to choose a product variation from.
 `product_id` | **uuid** `nullable`<br>When non-null, then this is the prespecified Product that will be booked. When null, then the user has to choose a product variation from the `product_group`. This relation is required when `product_group` does not have variations.

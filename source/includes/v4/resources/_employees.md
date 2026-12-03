@@ -21,7 +21,7 @@ and accounting, it wouldn't need to manage your products and stock levels.
 -- | --
 `active` | **boolean** <br>Whether this employee is active (counts towards billing). 
 `avatar_base64` | **string** `writeonly`<br>Base64 encoded avatar. 
-`avatar_url` | **string** `readonly`<br>Url to avatar. 
+`avatar_url` | **string** `readonly` `nullable`<br>Url to avatar. 
 `confirmed` | **boolean** `readonly`<br>Whether this employee confirmed it's email address. 
 `created_at` | **datetime** `readonly`<br>When the resource was created.
 `current_password` | **string** `writeonly`<br>Current password, needed to update password or email address. 
@@ -30,7 +30,7 @@ and accounting, it wouldn't need to manage your products and stock levels.
 `firstname` | **string** <br>First name of the employee. 
 `has_two_factor_autentication` | **boolean** `readonly`<br>Whether two factor authentication is enabled. 
 `id` | **uuid** `readonly`<br>Primary key.
-`large_avatar_url` | **string** `readonly`<br>Url to avatar (Large). 
+`large_avatar_url` | **string** `readonly` `nullable`<br>Url to avatar (Large). 
 `lastname` | **string** <br>Last name of the employee. 
 `locale` | **string** <br>Locale of the employee, used as application locale. 
 `name` | **string** `readonly`<br>Full name of the employee. 
@@ -68,7 +68,7 @@ and accounting, it wouldn't need to manage your products and stock levels.
         "type": "employees",
         "attributes": {
           "created_at": "2021-09-07T07:00:00.000000+00:00",
-          "updated_at": "2025-05-19T03:17:00.000000+00:00",
+          "updated_at": "2025-05-20T04:30:00.000000+00:00",
           "name": "John Doe",
           "firstname": "John",
           "lastname": "Doe",
@@ -259,7 +259,7 @@ This request does not accept any includes
       "type": "employees",
       "attributes": {
         "created_at": "2016-10-03T04:30:00.000000+00:00",
-        "updated_at": "2023-08-14T15:47:00.000000+00:00",
+        "updated_at": "2023-08-15T17:00:00.000000+00:00",
         "name": "Jane Doe",
         "firstname": "Jane",
         "lastname": "Doe",
@@ -324,7 +324,7 @@ This request does not accept any includes
       "type": "employees",
       "attributes": {
         "created_at": "2014-10-16T17:49:01.000000+00:00",
-        "updated_at": "2021-08-27T05:06:01.000000+00:00",
+        "updated_at": "2021-08-28T06:19:01.000000+00:00",
         "name": "John Doe",
         "firstname": "John",
         "lastname": "Doe",
@@ -392,7 +392,7 @@ This request does not accept any includes
       "type": "employees",
       "attributes": {
         "created_at": "2027-04-16T02:37:01.000000+00:00",
-        "updated_at": "2034-02-24T13:54:01.000000+00:00",
+        "updated_at": "2034-02-25T15:07:01.000000+00:00",
         "name": "John Doe",
         "firstname": "John",
         "lastname": "Doe",

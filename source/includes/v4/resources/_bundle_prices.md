@@ -13,7 +13,7 @@ IDs in one request.
 -- | --
 `bundle_id` | **uuid** `readonly`<br>The bundle that this price is for. 
 `bundle_ids` | **array** `writeonly`<br>The bundle IDs to calculate prices for. 
-`charge_label` | **string** `readonly`<br>Label for the charge period. 
+`charge_label` | **string** `readonly` `nullable`<br>Label for the charge period. 
 `from` | **datetime** `writeonly`<br>Start of charge period. 
 `id` | **uuid** `readonly`<br>Primary key.
 `price_each_in_cents` | **integer** `readonly`<br>Aggregated price for the bundle. 

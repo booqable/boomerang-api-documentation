@@ -101,32 +101,32 @@ Check each individual operation to see which relations can be included as a side
 
  Name | Description
 -- | --
-`address1` | **string** <br>For type `address`. 
-`address2` | **string** <br>For type `address`. 
-`city` | **string** <br>For type `address`. 
-`country` | **string** <br>For type `address`. 
-`country_id` | **string** <br>For type `address`. 
+`address1` | **string** `nullable`<br>For type `address`. 
+`address2` | **string** `nullable`<br>For type `address`. 
+`city` | **string** `nullable`<br>For type `address`. 
+`country` | **string** `nullable`<br>For type `address`. 
+`country_id` | **string** `nullable`<br>For type `address`. 
 `created_at` | **datetime** `readonly`<br>When the resource was created.
 `default_property_id` | **uuid** `nullable`<br>The [DefaultProperty](#default-properties) this property is linked to. Properties without default property are called "one-off" properties. 
-`first_name` | **string** <br>For type `address`. 
+`first_name` | **string** `nullable`<br>For type `address`. 
 `id` | **uuid** `readonly`<br>Primary key.
 `identifier` | **string** <br>Key that will be used in exports, responses and custom field variables in templates. 
-`last_name` | **string** <br>For type `address`. 
-`latitude` | **string** <br>For type `address`. 
-`longitude` | **string** <br>For type `address`. 
-`meets_validation_requirements` | **boolean** `readonly`<br>Whether this property meets the validation requirements. 
+`last_name` | **string** `nullable`<br>For type `address`. 
+`latitude` | **string** `nullable`<br>For type `address`. 
+`longitude` | **string** `nullable`<br>For type `address`. 
+`meets_validation_requirements` | **boolean** `readonly` `nullable`<br>Whether this property meets the validation requirements. 
 `name` | **string** <br>Name of the property (used as label and to compute identifier if left blank). 
 `owner_id` | **uuid** `readonly-after-create`<br>The resource this property is about. 
 `owner_type` | **enum** `readonly-after-create`<br>The resource type of the owner.<br>One of: `customers`, `documents`, `orders`, `product_groups`, `stock_items`.
 `position` | **integer** <br>Which position the property has relative to other properties of the same owner. This determines the sorting of properties when they are displayed. 
 `property_type` | **enum** <br>Determines how the data is rendered and the kind of input shown to the user.<br> One of: `address`, `date_field`, `email`, `phone`, `select`, `text_area`, `text_field`.
-`province_id` | **string** <br>For type `address`. 
-`region` | **string** <br>For type `address`. 
+`province_id` | **string** `nullable`<br>For type `address`. 
+`region` | **string** `nullable`<br>For type `address`. 
 `show_on` | **array[string]** <br>Array of document types to show this custom field on. Zero or more from `contract`, `invoice`, `packing`, `quote`. For properties that are linked to a default property, always the value from the default property will be used and the `show_on` attribute of the individual property is ignored. 
 `updated_at` | **datetime** `readonly`<br>When the resource was last updated.
 `validation_required` | **boolean** <br>Whether this property has to be validated. 
-`value` | **string** <br>For type `text_field`, `text_area`, `phone`, `email`, `date_field`, or `select`. 
-`zipcode` | **string** <br>For type `address`. 
+`value` | **string** `nullable`<br>For type `text_field`, `text_area`, `phone`, `email`, `date_field`, or `select`. 
+`zipcode` | **string** `nullable`<br>For type `address`. 
 
 
 ## Manage properties through their owner

@@ -11,14 +11,14 @@ Report on how coupons are performing.
  Name | Description
 -- | --
 `active` | **boolean** `readonly`<br>Whether the coupon is active.
-`archived_at` | **datetime** `readonly`<br>When the coupon was archived (deleted).
+`archived_at` | **datetime** `readonly` `nullable`<br>When the coupon was archived (deleted).
 `coupon_id` | **uuid** `readonly`<br>The ID of the coupon.
 `coupon_type` | **string** `readonly`<br>The type of discount the coupon applies.
 `created_at` | **datetime** `readonly`<br>When the resource was created.
-`ends_at` | **datetime** `readonly`<br>End date for redeeming the coupon.
+`ends_at` | **datetime** `readonly` `nullable`<br>End date for redeeming the coupon.
 `id` | **uuid** `readonly`<br>Primary key.
 `identifier` | **string** `readonly`<br>The coupon code identifier.
-`max_redemptions` | **integer** `readonly`<br>The maximum number of times the coupon can be redeemed.
+`max_redemptions` | **integer** `readonly` `nullable`<br>The maximum number of times the coupon can be redeemed.
 `redemption_count` | **integer** `readonly`<br>The number of times the coupon has been redeemed.
 `tag_list` | **array[string]** `readonly`<br>List of tags for this coupon.
 `total_discount_in_cents` | **integer** `readonly`<br>Total discount applied across all redemptions, in cents.

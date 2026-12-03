@@ -14,7 +14,7 @@ These counts apply every other filter but ignore `collection_id`.
 ## Relationships
 Name | Description
 -- | --
-`location` | **[Location](#locations)** `required`<br>[Location](#locations) where the stock item is stored. 
+`location` | **[Location](#locations)** `optional`<br>[Location](#locations) where the stock item is stored. 
 `product` | **[Product](#products)** `required`<br>The [Product](#products) whose performance is reported. 
 `stock_item` | **[Stock item](#stock-items)** `required`<br>The [StockItem](#stock-items) whose performance is reported. 
 
@@ -28,22 +28,22 @@ Check each individual operation to see which relations can be included as a side
 -- | --
 `charge_duration_in_seconds` | **integer** <br>How many seconds were charged. 
 `created_at` | **datetime** `readonly`<br>When the resource was created.
-`default_purchase_cost_in_cents` | **integer** <br>The default purchase cost from the product, used as fallback when no stock item purchase cost is set. 
+`default_purchase_cost_in_cents` | **integer** `nullable`<br>The default purchase cost from the product, used as fallback when no stock item purchase cost is set. 
 `downtime_count` | **integer** <br>How many downtimes occurred for this product. 
 `downtime_duration_in_seconds` | **integer** <br>How many seconds of downtime occurred for this product. 
 `id` | **uuid** `readonly`<br>Primary key.
 `identifier` | **string** <br>Stock item identifier. 
-`location_id` | **uuid** <br>[Location](#locations) where the stock item is stored. 
+`location_id` | **uuid** `nullable`<br>[Location](#locations) where the stock item is stored. 
 `product_id` | **uuid** <br>The [Product](#products) whose performance is reported. 
 `product_name` | **string** <br>Product name. 
-`profit_in_cents` | **integer** <br>Profit during period, calculated as revenue minus the purchase cost. 
-`purchase_cost_in_cents` | **integer** <br>The purchase cost of acquiring this stock item. 
-`purchased_at` | **datetime** <br>The date this stock item was purchased. 
+`profit_in_cents` | **integer** `nullable`<br>Profit during period, calculated as revenue minus the purchase cost. 
+`purchase_cost_in_cents` | **integer** `nullable`<br>The purchase cost of acquiring this stock item. 
+`purchased_at` | **datetime** `nullable`<br>The date this stock item was purchased. 
 `q` | **string** `writeonly`<br>Query for a specific stock item. 
 `rent_duration_in_seconds` | **integer** <br>How many seconds the product was rented out. 
 `rented_count` | **integer** <br>How many times the product was rented out. 
 `revenue_in_cents` | **integer** <br>Revenue during period. 
-`roi_percentage` | **float** <br>Return on investment in percentage points, calculated as (profit divided by purchase cost) multiplied by 100. 
+`roi_percentage` | **float** `nullable`<br>Return on investment in percentage points, calculated as (profit divided by purchase cost) multiplied by 100. 
 `stock_item_id` | **uuid** <br>The [StockItem](#stock-items) whose performance is reported. 
 `temporary` | **boolean** <br>Whether this stock item is temporary. 
 
@@ -69,7 +69,7 @@ Check each individual operation to see which relations can be included as a side
         "id": "5f25a378-68e0-4a95-863a-9adc03ae17e7",
         "type": "report_stock_items",
         "attributes": {
-          "created_at": "2028-06-15T10:59:00.000000+00:00",
+          "created_at": "2028-06-15T12:13:00.000000+00:00",
           "product_name": "Product 1000066",
           "identifier": "id1000217",
           "charge_duration_in_seconds": 7200,
@@ -94,7 +94,7 @@ Check each individual operation to see which relations can be included as a side
         "id": "48182ded-c678-4f69-86e3-3889e19faf6d",
         "type": "report_stock_items",
         "attributes": {
-          "created_at": "2028-06-15T10:59:00.000000+00:00",
+          "created_at": "2028-06-15T12:13:00.000000+00:00",
           "product_name": "Product 1000066",
           "identifier": "id1000218",
           "charge_duration_in_seconds": 0,

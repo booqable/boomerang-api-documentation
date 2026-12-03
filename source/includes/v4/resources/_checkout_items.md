@@ -22,10 +22,10 @@ Check each individual operation to see which relations can be included as a side
 `id` | **uuid** `readonly`<br>Primary key.
 `image_alt_text` | **string** <br>Alternative text for the image checkout item. 
 `image_base64` | **string** `writeonly`<br>Base64 encoded image file, only for upload. 
-`image_url` | **string** `readonly`<br>Image URL of the checkout item. 
+`image_url` | **string** `readonly` `nullable`<br>Image URL of the checkout item. 
 `item_type` | **string** <br>The kind of information or type of input that is presented to the customer during checkout. 
 `name` | **string** <br>Name of the field, will be shown as a field label in the checkout. 
-`pickup_requires_billing_address` | **boolean** <br>Whether the billing address is required for pickup checkout item. 
+`pickup_requires_billing_address` | **boolean** `nullable`<br>Whether the billing address is required for pickup checkout item. 
 `position` | **integer** <br>Used to determine sorting relative to other checkout items. 
 `remove_image` | **boolean** `writeonly`<br>Set to true to remove existing image from checkout item. 
 `required` | **boolean** <br>Whether the item is required to complete checkout. 

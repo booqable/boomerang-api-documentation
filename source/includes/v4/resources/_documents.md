@@ -80,13 +80,13 @@ Check each individual operation to see which relations can be included as a side
 `order_id` | **uuid** `readonly-after-create`<br>The order this document is for. 
 `paid_in_cents` | **integer** `readonly`<br>How much was paid. 
 `prefix` | **string** <br>Add a prefix to document numbers to make it easier to identify different documents. You can add dynamic values (like a year or order number) and custom prefixes e.g. `{year}-{customer_number}`. 
-`prefix_with_number` | **string** `readonly`<br>Rendered prefix with document number. 
+`prefix_with_number` | **string** `readonly` `nullable`<br>Rendered prefix with document number. 
 `price_in_cents` | **integer** `readonly`<br>Subtotal excl. taxes (excl. deposit). 
 `reference` | **string** <br>A project number or other reference. 
 `revised` | **boolean** <br>Whether document is revised (applies only to `invoice`). 
 `revision` | **string** `readonly`<br>Revision number. Only applicable to invoices. Automatically generated when revising an invoice. 
 `sent` | **boolean** <br>Whether document is sent (with Booqable). 
-`signature_url` | **string** `readonly`<br>URL where the signature is stored. 
+`signature_url` | **string** `readonly` `nullable`<br>URL where the signature is stored. 
 `signed` | **boolean** `readonly`<br>Whether the document is signed, applies to `quote` and `contract`. 
 `start_location_id` | **uuid** `readonly`<br>The ID of the pickup location. 
 `starts_at` | **datetime** `readonly`<br>The start date and time of the rental. 
@@ -677,8 +677,8 @@ This request accepts the following includes:
         "body": "",
         "footer": "",
         "reference": null,
-        "starts_at": "1976-02-16T14:37:01.000000+00:00",
-        "stops_at": "1976-03-17T14:37:01.000000+00:00",
+        "starts_at": "1976-02-15T13:24:01.000000+00:00",
+        "stops_at": "1976-03-16T13:24:01.000000+00:00",
         "start_location_id": "2f4f9473-239b-4b05-8bb3-e9f933d42d64",
         "stop_location_id": "2f4f9473-239b-4b05-8bb3-e9f933d42d64",
         "revised": false,

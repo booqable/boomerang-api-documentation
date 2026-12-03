@@ -17,7 +17,7 @@ Name | Description
 -- | --
 `item` | **[Item](#items)** `required`<br>The item to return data for, this can be a single ID or an array of multiple IDs. 
 `location` | **[Location](#locations)** `required`<br>The location to filter on. 
-`order` | **[Order](#orders)** `required`<br>The order to filter on. 
+`order` | **[Order](#orders)** `optional`<br>The order to filter on. 
 
 
 Check matching attributes under [Fields](#inventory-levels-fields) to see which relations can be written.
@@ -35,7 +35,7 @@ Check each individual operation to see which relations can be included as a side
 `location_plannable` | **integer** `readonly`<br>The number of products that can be planned for the given location. 
 `location_planned` | **integer** `readonly`<br>The planned quantity for the given location. 
 `location_stock_count` | **integer** `readonly`<br>The quantity of stock present for the given the location. 
-`order_id` | **uuid** `readonly`<br>The order to filter on. 
+`order_id` | **uuid** `readonly` `nullable`<br>The order to filter on. 
 
 
 ## Fetch inventory levels for a product

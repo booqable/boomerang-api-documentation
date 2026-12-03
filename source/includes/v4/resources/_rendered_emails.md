@@ -5,9 +5,9 @@ A quick and simple way to fill out an email template with order data.
 ## Relationships
 Name | Description
 -- | --
-`document` | **[Document](#documents)** `required`<br>[Document](#documents) data to use when rendering. 
-`email_template` | **[Email template](#email-templates)** `required`<br>[EmailTemplate](#email-templates) to render. 
-`order` | **[Order](#orders)** `required`<br>[Order](#orders) data to use when rendering. 
+`document` | **[Document](#documents)** `optional`<br>[Document](#documents) data to use when rendering. 
+`email_template` | **[Email template](#email-templates)** `optional`<br>[EmailTemplate](#email-templates) to render. 
+`order` | **[Order](#orders)** `optional`<br>[Order](#orders) data to use when rendering. 
 
 
 Check matching attributes under [Fields](#rendered-emails-fields) to see which relations can be written.
@@ -18,12 +18,12 @@ Check each individual operation to see which relations can be included as a side
  Name | Description
 -- | --
 `body` | **string** <br>Rendered email body.
-`document_id` | **uuid** <br>[Document](#documents) data to use when rendering. 
-`email_template_id` | **uuid** <br>[EmailTemplate](#email-templates) to render. 
-`full_body` | **string** `readonly`<br>Email body wrapped with email layout.
+`document_id` | **uuid** `nullable`<br>[Document](#documents) data to use when rendering. 
+`email_template_id` | **uuid** `nullable`<br>[EmailTemplate](#email-templates) to render. 
+`full_body` | **string** `readonly` `nullable`<br>Email body wrapped with email layout.
 `id` | **uuid** `readonly`<br>Primary key.
-`order_id` | **uuid** <br>[Order](#orders) data to use when rendering. 
-`subject` | **string** `readonly`<br>Rendered email subject.
+`order_id` | **uuid** `nullable`<br>[Order](#orders) data to use when rendering. 
+`subject` | **string** `readonly` `nullable`<br>Rendered email subject.
 
 
 ## Render email content

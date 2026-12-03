@@ -18,12 +18,12 @@ When calculating prices for bundles, you have two options:
 ## Relationships
 Name | Description
 -- | --
-`bundle` | **[Bundle](#bundles)** `required`<br>The bundle that this price is for when `bundle_id` is provided in the filter. 
-`bundle_item` | **[Bundle item](#bundle-items)** `required`<br>The bundle item that this price is for. Only present when `bundle_id` is provided in the filter, which returns detailed prices for each bundle item. 
+`bundle` | **[Bundle](#bundles)** `optional`<br>The bundle that this price is for when `bundle_id` is provided in the filter. 
+`bundle_item` | **[Bundle item](#bundle-items)** `optional`<br>The bundle item that this price is for. Only present when `bundle_id` is provided in the filter, which returns detailed prices for each bundle item. 
 `item` | **[Item](#items)** `required`<br>The item or items to calculate price for. When `item_id` is a bundle, returns aggregated bundle price. 
-`price_ruleset` | **[Price ruleset](#price-rulesets)** `required`<br>The advanced pricing rules that apply. 
-`price_structure` | **[Price structure](#price-structures)** `required`<br>Optional price structure to use, if the item has a price structure associated with it that will be used by default. 
-`price_tile` | **[Price tile](#price-tiles)** `required`<br>The price tile that was selected from the price structure. 
+`price_ruleset` | **[Price ruleset](#price-rulesets)** `optional`<br>The advanced pricing rules that apply. 
+`price_structure` | **[Price structure](#price-structures)** `optional`<br>Optional price structure to use, if the item has a price structure associated with it that will be used by default. 
+`price_tile` | **[Price tile](#price-tiles)** `optional`<br>The price tile that was selected from the price structure. 
 
 
 Check matching attributes under [Fields](#item-prices-fields) to see which relations can be written.
@@ -33,24 +33,24 @@ Check each individual operation to see which relations can be included as a side
 
  Name | Description
 -- | --
-`bundle_id` | **uuid** <br>The bundle that this price is for when `bundle_id` is provided in the filter. 
-`bundle_item_id` | **uuid** `readonly`<br>The bundle item that this price is for. Only present when `bundle_id` is provided in the filter, which returns detailed prices for each bundle item. 
-`charge_label` | **string** `readonly`<br>Label for the charge period. 
-`charge_length` | **integer** <br>Length of charge period in seconds. 
-`from` | **datetime** <br>Start of charge period. 
+`bundle_id` | **uuid** `nullable`<br>The bundle that this price is for when `bundle_id` is provided in the filter. 
+`bundle_item_id` | **uuid** `readonly` `nullable`<br>The bundle item that this price is for. Only present when `bundle_id` is provided in the filter, which returns detailed prices for each bundle item. 
+`charge_label` | **string** `readonly` `nullable`<br>Label for the charge period. 
+`charge_length` | **integer** `nullable`<br>Length of charge period in seconds. 
+`from` | **datetime** `nullable`<br>Start of charge period. 
 `id` | **uuid** `readonly`<br>Primary key.
-`ignore_discount` | **boolean** <br>When `true` and calculating bundle prices with `bundle_id`, returns base prices without applying bundle item discounts. This is useful for displaying original prices before discounts in a price breakdown. 
+`ignore_discount` | **boolean** `nullable`<br>When `true` and calculating bundle prices with `bundle_id`, returns base prices without applying bundle item discounts. This is useful for displaying original prices before discounts in a price breakdown. 
 `item_id` | **uuid** <br>The item or items to calculate price for. When `item_id` is a bundle, returns aggregated bundle price. 
-`original_charge_label` | **string** `readonly`<br>Label of charge period before charge rules are applied. 
-`original_charge_length` | **integer** `readonly`<br>Length of charge period before charge rules are applied. 
-`original_price_each_in_cents` | **integer** `readonly`<br>Price per item before charge rules are applied. 
-`price_each_in_cents` | **integer** `readonly`<br>Final price per item. 
-`price_rule_values` | **hash** `readonly`<br>What price rules were applied. 
-`price_ruleset_id` | **uuid** <br>The advanced pricing rules that apply. 
-`price_structure_id` | **uuid** <br>Optional price structure to use, if the item has a price structure associated with it that will be used by default. 
-`price_tile_id` | **uuid** `readonly`<br>The price tile that was selected from the price structure. 
-`product_group_id` | **uuid** <br>Filter by product group ID. When provided, calculates the price for the cheapest product within the group. This is useful for displaying base prices when a specific product variant hasn't been selected yet. 
-`till` | **datetime** <br>End of charge period. 
+`original_charge_label` | **string** `readonly` `nullable`<br>Label of charge period before charge rules are applied. 
+`original_charge_length` | **integer** `readonly` `nullable`<br>Length of charge period before charge rules are applied. 
+`original_price_each_in_cents` | **integer** `readonly` `nullable`<br>Price per item before charge rules are applied. 
+`price_each_in_cents` | **integer** `readonly` `nullable`<br>Final price per item. 
+`price_rule_values` | **hash** `readonly` `nullable`<br>What price rules were applied. 
+`price_ruleset_id` | **uuid** `nullable`<br>The advanced pricing rules that apply. 
+`price_structure_id` | **uuid** `nullable`<br>Optional price structure to use, if the item has a price structure associated with it that will be used by default. 
+`price_tile_id` | **uuid** `readonly` `nullable`<br>The price tile that was selected from the price structure. 
+`product_group_id` | **uuid** `nullable`<br>Filter by product group ID. When provided, calculates the price for the cheapest product within the group. This is useful for displaying base prices when a specific product variant hasn't been selected yet. 
+`till` | **datetime** `nullable`<br>End of charge period. 
 
 
 ## Calculate the price of products and/or bundles
@@ -141,8 +141,8 @@ Check each individual operation to see which relations can be included as a side
         "id": "6a8292cc-4002-4f8e-8da2-1e182dbacc08",
         "type": "products",
         "attributes": {
-          "created_at": "2025-02-23T07:02:00.000000+00:00",
-          "updated_at": "2025-02-23T07:02:00.000000+00:00",
+          "created_at": "2025-02-24T08:16:00.000000+00:00",
+          "updated_at": "2025-02-24T08:16:00.000000+00:00",
           "type": "products",
           "archived": false,
           "archived_at": null,
@@ -191,8 +191,8 @@ Check each individual operation to see which relations can be included as a side
         "id": "6ac6ad52-9587-4088-8fd8-af88a9295a8e",
         "type": "products",
         "attributes": {
-          "created_at": "2025-02-23T07:02:00.000000+00:00",
-          "updated_at": "2025-02-23T07:02:00.000000+00:00",
+          "created_at": "2025-02-24T08:16:00.000000+00:00",
+          "updated_at": "2025-02-24T08:16:00.000000+00:00",
           "type": "products",
           "archived": false,
           "archived_at": null,
