@@ -10,7 +10,7 @@ A company holds information and configuration about an account.
 `address` | **string** `readonly`<br>The full address. 
 `address_line_1` | **string** <br>First address line. 
 `address_line_2` | **string** <br>Second address line. 
-`billing_address` | **hash** `readonly`<br>A hash with the company billing address fields. Use it when fetching the company. See `address` property type for more information. 
+`billing_address` | **hash** `readonly` `nullable`<br>A hash with the company billing address fields. Use it when fetching the company. See `address` property type for more information. 
 `billing_address_attributes` | **hash** `writeonly`<br>A hash with the company billing address fields. Use it when updating the company billing address. See `address` property type for more information. 
 `billing_address_city` | **string** <br>City (used for invoices received from Booqable). 
 `billing_address_country` | **string** <br>Country (used for invoices received from Booqable). 
@@ -36,7 +36,7 @@ A company holds information and configuration about an account.
 `email` | **string** <br>Used in customer communication, on documents and as the reply-to address for emails that are being sent. 
 `euvat_member` | **boolean** `readonly`<br>Whether company is in an EU VAT member country. 
 `favicon_base64` | **string** `writeonly`<br>To upload a favicon send it as a base64 encoded string. 
-`favicon_url` | **string** `readonly`<br>Company favicon URL. 
+`favicon_url` | **string** `readonly` `nullable`<br>Company favicon URL. 
 `financial_line_1` | **string** <br>First extra financial information line (like bank account) used in customer communication, on documents, and as the reply-to address for emails that are being sent. 
 `financial_line_2` | **string** <br>Second extra financial information line (like bank account) used in customer communication, on documents, and as the reply-to address for emails that are being sent. 
 `has_to_pay_vat` | **boolean** `readonly`<br>Whether the company has to pay VAT. 
@@ -44,10 +44,10 @@ A company holds information and configuration about an account.
 `in_eur_country` | **boolean** `readonly`<br>Whether company is in a country that uses EUR. 
 `installed_online_store` | **boolean** `readonly`<br>If the online store is installed, this boolean will return true. 
 `logo_base64` | **string** `writeonly`<br>To update a logo send it as base64 encoded string. 
-`logo_url` | **string** `readonly`<br>URL of the uploaded logo. 
-`main_address` | **hash** `readonly`<br>A hash with the company main address fields. Use it when fetching the company. See `address` property type for more information. 
+`logo_url` | **string** `readonly` `nullable`<br>URL of the uploaded logo. 
+`main_address` | **hash** `readonly` `nullable`<br>A hash with the company main address fields. Use it when fetching the company. See `address` property type for more information. 
 `main_address_attributes` | **hash** `writeonly`<br>A hash with the company main address fields. Use it when updating the company main address. See `address` property type for more information. 
-`market` | **string** <br>The market the company operates in. 
+`market` | **string** `nullable`<br>The market the company operates in. 
 `name` | **string** <br>Name of the company. 
 `pending_subscription` | **boolean** `readonly`<br>Whether the company has a pending subscription. 
 `phone` | **string** <br>Phone number. 
@@ -135,7 +135,7 @@ A company holds information and configuration about an account.
         "shop_theme_id": null,
         "shop_theme_published": false,
         "installed_online_store": false,
-        "tenant_token": "rw2VfwNHb8qLXBBSU3YFpSLt",
+        "tenant_token": "mDY6uiFaESbN5PNHqjBcgXia",
         "pending_subscription": false,
         "address": "Netherlands",
         "main_address": null,
@@ -328,7 +328,11 @@ Name | Description
           },
           "currency": "usd",
           "current_currency": "usd",
-          "api_usage_count": 0
+          "api_usage_count": 0,
+          "help_call": {
+            "kind": "sales",
+            "url": "https://meetings.hubspot.com/bq/sales-meeting"
+          }
         }
       }
     },
@@ -428,7 +432,7 @@ This request does not accept any includes
         "shop_theme_id": null,
         "shop_theme_published": false,
         "installed_online_store": false,
-        "tenant_token": "9LHN4PRbL5iQ4BkAHGXwhYBo",
+        "tenant_token": "EFpyhu5pgxCKRhv2VC2ktBGs",
         "pending_subscription": false,
         "address": "Netherlands",
         "main_address": null,

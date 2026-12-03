@@ -4360,7 +4360,7 @@ for order subjects. To check item stock counts during an order&#39;s rental peri
 </thead><tbody>
 <tr>
 <td><code>available</code></td>
-<td><strong>boolean</strong> <code>readonly</code><br>Boolean indicating clear availability status.<br>- <code>true</code> when status is <code>available</code> - <code>false</code> when status is <code>unavailable</code> - <code>null</code> when status is <code>partial</code><br>This field provides a simple true/false check for full availability, with <code>null</code> indicating ambiguous availability that requires checking the <code>status</code> field.</td>
+<td><strong>boolean</strong> <code>readonly</code> <code>nullable</code><br>Boolean indicating clear availability status.<br>- <code>true</code> when status is <code>available</code> - <code>false</code> when status is <code>unavailable</code> - <code>null</code> when status is <code>partial</code><br>This field provides a simple true/false check for full availability, with <code>null</code> indicating ambiguous availability that requires checking the <code>status</code> field.</td>
 </tr>
 <tr>
 <td><code>date</code></td>
@@ -4368,7 +4368,7 @@ for order subjects. To check item stock counts during an order&#39;s rental peri
 </tr>
 <tr>
 <td><code>hour</code></td>
-<td><strong>string</strong> <code>readonly</code><br>The hour component (0-23) for time-based availability.<br>Only present when <code>type</code> is <code>time</code>. For daily availability records, this will be <code>null</code>.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>The hour component (0-23) for time-based availability.<br>Only present when <code>type</code> is <code>time</code>. For daily availability records, this will be <code>null</code>.</td>
 </tr>
 <tr>
 <td><code>id</code></td>
@@ -4376,11 +4376,11 @@ for order subjects. To check item stock counts during an order&#39;s rental peri
 </tr>
 <tr>
 <td><code>minute</code></td>
-<td><strong>string</strong> <code>readonly</code><br>The minute component (typically 0, 15, 30, or 45) for time-based availability.<br>Only present when <code>type</code> is <code>time</code>. The specific values depend on the <code>interval</code> parameter. For daily availability records, this will be <code>null</code>.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>The minute component (typically 0, 15, 30, or 45) for time-based availability.<br>Only present when <code>type</code> is <code>time</code>. The specific values depend on the <code>interval</code> parameter. For daily availability records, this will be <code>null</code>.</td>
 </tr>
 <tr>
 <td><code>quantity</code></td>
-<td><strong>integer</strong> <code>readonly</code><br><strong>Dual-purpose attribute</strong> - Meaning depends on context:<br><strong>As a response attribute</strong> (output): The number of units available for this interval. For <code>item</code> subjects this is the bookable quantity of the product. For <code>cart</code> subjects it is how many more units are still available for the cart&#39;s products. It is <code>null</code> for <code>order</code> and <code>downtime</code> subjects.<br><strong>As a filter parameter</strong> (input): The number of units to check availability for. Applies to <code>item</code> subjects only; it sets the threshold used to decide whether each interval is <code>available</code>, <code>partial</code>, or <code>unavailable</code>.</td>
+<td><strong>integer</strong> <code>readonly</code> <code>nullable</code><br><strong>Dual-purpose attribute</strong> - Meaning depends on context:<br><strong>As a response attribute</strong> (output): The number of units available for this interval. For <code>item</code> subjects this is the bookable quantity of the product. For <code>cart</code> subjects it is how many more units are still available for the cart&#39;s products. It is <code>null</code> for <code>order</code> and <code>downtime</code> subjects.<br><strong>As a filter parameter</strong> (input): The number of units to check availability for. Applies to <code>item</code> subjects only; it sets the threshold used to decide whether each interval is <code>available</code>, <code>partial</code>, or <code>unavailable</code>.</td>
 </tr>
 <tr>
 <td><code>status</code></td>
@@ -9392,7 +9392,7 @@ Check each individual operation to see which relations can be included as a side
 </blockquote>
 <div class="highlight"><pre class="highlight shell tab-shell"><code>  curl <span class="nt">--get</span> <span class="s1">'https://example.booqable.com/api/4/barcodes'</span>
        <span class="nt">--header</span> <span class="s1">'content-type: application/json'</span>
-       <span class="nt">--data-urlencode</span> <span class="s1">'filter[number]=aHR0cDovL2JxYmwuaXQvYzZhOGZkOGUtOWYxMi00MmJhLTgxNmQtZmNkMjFmZTM2NTVi'</span>
+       <span class="nt">--data-urlencode</span> <span class="s1">'filter[number]=aHR0cDovL2JxYmwuaXQvNDg0MWFlNGItMWQxZC00N2FiLTkxMWQtNGJiN2IzYWI2MWE0'</span>
        <span class="nt">--data-urlencode</span> <span class="s1">'include=owner'</span>
 </code></pre></div>
 <blockquote>
@@ -9962,7 +9962,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>coupon</code></td>
-<td><strong>string</strong> <code>readonly</code><br>Applied coupon.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>Applied coupon.</td>
 </tr>
 <tr>
 <td><code>created_at</code></td>
@@ -10086,7 +10086,7 @@ Check each individual operation to see which relations can be included as a side
           </span><span class="nl">"next_payment_attempt_at"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
           </span><span class="nl">"coupon"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
           </span><span class="nl">"credited_invoice_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://billing.booqable.localhost/invoices/f67WWj7FjXabyM1Z7mK6BMru/UX9auaQJkzotJFQoypNLMgzJ"</span><span class="w">
+          </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://billing.booqable.localhost/invoices/7ShxXwBmFb9bnQ3tQqyuneVk/DZ1e2gAvoxzLtj3vCoX6Thxt"</span><span class="w">
         </span><span class="p">}</span><span class="w">
       </span><span class="p">}</span><span class="w">
     </span><span class="p">],</span><span class="w">
@@ -10238,7 +10238,7 @@ Check each individual operation to see which relations can be included as a side
         </span><span class="nl">"next_payment_attempt_at"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"coupon"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"credited_invoice_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://billing.booqable.localhost/invoices/s4pH9Bxb676CPvFXFpf6sEba/EcuH4vTD5zAXJdj95CWVD7PF"</span><span class="w">
+        </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://billing.booqable.localhost/invoices/7kv4EwVhMW3rPdF43P3qVkro/UNFKSdZ3E8R76PTuDxESu6YA"</span><span class="w">
       </span><span class="p">}</span><span class="w">
     </span><span class="p">},</span><span class="w">
     </span><span class="nl">"meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
@@ -11923,7 +11923,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>photo_id</code></td>
-<td><strong>string</strong> <br>The ID of the photo associated with this bundle item. When a specific product is assigned to the bundle item, this will be the product&#39;s photo. Otherwise, it will be the product group&#39;s photo.</td>
+<td><strong>string</strong> <code>nullable</code><br>The ID of the photo associated with this bundle item. When a specific product is assigned to the bundle item, this will be the product&#39;s photo. Otherwise, it will be the product group&#39;s photo.</td>
 </tr>
 <tr>
 <td><code>position</code></td>
@@ -12614,7 +12614,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>image_url</code></td>
-<td><strong>string</strong> <code>readonly</code><br>Image URL of the checkout item.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>Image URL of the checkout item.</td>
 </tr>
 <tr>
 <td><code>item_type</code></td>
@@ -12626,7 +12626,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>pickup_requires_billing_address</code></td>
-<td><strong>boolean</strong> <br>Whether the billing address is required for pickup checkout item.</td>
+<td><strong>boolean</strong> <code>nullable</code><br>Whether the billing address is required for pickup checkout item.</td>
 </tr>
 <tr>
 <td><code>position</code></td>
@@ -13263,11 +13263,11 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>image_large_url</code></td>
-<td><strong>string</strong> <code>readonly</code><br>URL of the image resized on the fly to fit within 800x800 pixels. Transparency is preserved; the served format depends on the client&#39;s <code>Accept</code> header (WebP where supported).</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>URL of the image resized on the fly to fit within 800x800 pixels. Transparency is preserved; the served format depends on the client&#39;s <code>Accept</code> header (WebP where supported).</td>
 </tr>
 <tr>
 <td><code>image_url</code></td>
-<td><strong>string</strong> <code>readonly</code><br>URL of the image for this collection.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>URL of the image for this collection.</td>
 </tr>
 <tr>
 <td><code>item_count</code></td>
@@ -14349,7 +14349,7 @@ A company holds information and configuration about an account.</p>
 </tr>
 <tr>
 <td><code>billing_address</code></td>
-<td><strong>hash</strong> <code>readonly</code><br>A hash with the company billing address fields. Use it when fetching the company. See <code>address</code> property type for more information.</td>
+<td><strong>hash</strong> <code>readonly</code> <code>nullable</code><br>A hash with the company billing address fields. Use it when fetching the company. See <code>address</code> property type for more information.</td>
 </tr>
 <tr>
 <td><code>billing_address_attributes</code></td>
@@ -14453,7 +14453,7 @@ A company holds information and configuration about an account.</p>
 </tr>
 <tr>
 <td><code>favicon_url</code></td>
-<td><strong>string</strong> <code>readonly</code><br>Company favicon URL.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>Company favicon URL.</td>
 </tr>
 <tr>
 <td><code>financial_line_1</code></td>
@@ -14485,11 +14485,11 @@ A company holds information and configuration about an account.</p>
 </tr>
 <tr>
 <td><code>logo_url</code></td>
-<td><strong>string</strong> <code>readonly</code><br>URL of the uploaded logo.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>URL of the uploaded logo.</td>
 </tr>
 <tr>
 <td><code>main_address</code></td>
-<td><strong>hash</strong> <code>readonly</code><br>A hash with the company main address fields. Use it when fetching the company. See <code>address</code> property type for more information.</td>
+<td><strong>hash</strong> <code>readonly</code> <code>nullable</code><br>A hash with the company main address fields. Use it when fetching the company. See <code>address</code> property type for more information.</td>
 </tr>
 <tr>
 <td><code>main_address_attributes</code></td>
@@ -14497,7 +14497,7 @@ A company holds information and configuration about an account.</p>
 </tr>
 <tr>
 <td><code>market</code></td>
-<td><strong>string</strong> <br>The market the company operates in.</td>
+<td><strong>string</strong> <code>nullable</code><br>The market the company operates in.</td>
 </tr>
 <tr>
 <td><code>name</code></td>
@@ -14642,7 +14642,7 @@ A company holds information and configuration about an account.</p>
         </span><span class="nl">"shop_theme_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"shop_theme_published"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
         </span><span class="nl">"installed_online_store"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"tenant_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rw2VfwNHb8qLXBBSU3YFpSLt"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"tenant_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mDY6uiFaESbN5PNHqjBcgXia"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"pending_subscription"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
         </span><span class="nl">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Netherlands"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"main_address"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
@@ -14922,7 +14922,11 @@ A company holds information and configuration about an account.</p>
           </span><span class="p">},</span><span class="w">
           </span><span class="nl">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usd"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"current_currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usd"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"api_usage_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
+          </span><span class="nl">"api_usage_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"help_call"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sales"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://meetings.hubspot.com/bq/sales-meeting"</span><span class="w">
+          </span><span class="p">}</span><span class="w">
         </span><span class="p">}</span><span class="w">
       </span><span class="p">}</span><span class="w">
     </span><span class="p">},</span><span class="w">
@@ -15022,7 +15026,7 @@ A company holds information and configuration about an account.</p>
         </span><span class="nl">"shop_theme_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"shop_theme_published"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
         </span><span class="nl">"installed_online_store"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"tenant_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9LHN4PRbL5iQ4BkAHGXwhYBo"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"tenant_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EFpyhu5pgxCKRhv2VC2ktBGs"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"pending_subscription"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
         </span><span class="nl">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Netherlands"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"main_address"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
@@ -15775,8 +15779,8 @@ Check each individual operation to see which relations can be included as a side
        <span class="nt">--header</span> <span class="s1">'content-type: application/json'</span>
        <span class="nt">--data-urlencode</span> <span class="s1">'filter[active]=true'</span>
        <span class="nt">--data-urlencode</span> <span class="s1">'filter[q]=WINTER'</span>
-       <span class="nt">--data-urlencode</span> <span class="s1">'filter[range][from]=2026-12-02T08:50:47Z'</span>
-       <span class="nt">--data-urlencode</span> <span class="s1">'filter[range][till]=2026-12-03T08:50:47Z'</span>
+       <span class="nt">--data-urlencode</span> <span class="s1">'filter[range][from]=2026-12-03T10:04:35Z'</span>
+       <span class="nt">--data-urlencode</span> <span class="s1">'filter[range][till]=2026-12-04T10:04:35Z'</span>
        <span class="nt">--data-urlencode</span> <span class="s1">'filter[tag_list][]=winter'</span>
        <span class="nt">--data-urlencode</span> <span class="s1">'filter[tag_list][]=clearance'</span>
        <span class="nt">--data-urlencode</span> <span class="s1">'stats[active][]=count'</span>
@@ -15799,8 +15803,8 @@ Check each individual operation to see which relations can be included as a side
           </span><span class="nl">"coupon_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"percentage"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w">
           </span><span class="nl">"active"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"starts_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-01-03T15:18:18.000000+00:00"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"ends_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-01-07T15:17:18.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"starts_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-01-03T14:04:18.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"ends_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-01-07T14:03:18.000000+00:00"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"eligible_item_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"all"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"max_redemptions"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
           </span><span class="nl">"one_per_customer"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
@@ -16630,7 +16634,7 @@ all other attributes are immutable once the coupon is created.</p>
 </tr>
 <tr>
 <td><code>disambiguate_symbol</code></td>
-<td><strong>string</strong> <code>readonly</code><br>Alternative currency used if symbol is ambiguous.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>Alternative currency used if symbol is ambiguous.</td>
 </tr>
 <tr>
 <td><code>exponent</code></td>
@@ -16835,7 +16839,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>latest_order_at</code></td>
-<td><strong>datetime</strong> <code>readonly</code><br>The creation date of the customer&#39;s latest confirmed or reserved order</td>
+<td><strong>datetime</strong> <code>readonly</code> <code>nullable</code><br>The creation date of the customer&#39;s latest confirmed or reserved order</td>
 </tr>
 <tr>
 <td><code>legal_type</code></td>
@@ -18971,7 +18975,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>prefix_with_number</code></td>
-<td><strong>string</strong> <code>readonly</code><br>Rendered prefix with document number.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>Rendered prefix with document number.</td>
 </tr>
 <tr>
 <td><code>price_in_cents</code></td>
@@ -18995,7 +18999,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>signature_url</code></td>
-<td><strong>string</strong> <code>readonly</code><br>URL where the signature is stored.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>URL where the signature is stored.</td>
 </tr>
 <tr>
 <td><code>signed</code></td>
@@ -20090,8 +20094,8 @@ Check each individual operation to see which relations can be included as a side
         </span><span class="nl">"body"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">
         </span><span class="nl">"footer"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">
         </span><span class="nl">"reference"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"starts_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-02-16T14:37:01.000000+00:00"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"stops_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-03-17T14:37:01.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"starts_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-02-15T13:24:01.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"stops_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-03-16T13:24:01.000000+00:00"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"start_location_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2f4f9473-239b-4b05-8bb3-e9f933d42d64"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"stop_location_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2f4f9473-239b-4b05-8bb3-e9f933d42d64"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"revised"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
@@ -22266,7 +22270,7 @@ and accounting, it wouldn&#39;t need to manage your products and stock levels.</
 </tr>
 <tr>
 <td><code>avatar_url</code></td>
-<td><strong>string</strong> <code>readonly</code><br>Url to avatar.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>Url to avatar.</td>
 </tr>
 <tr>
 <td><code>confirmed</code></td>
@@ -22302,7 +22306,7 @@ and accounting, it wouldn&#39;t need to manage your products and stock levels.</
 </tr>
 <tr>
 <td><code>large_avatar_url</code></td>
-<td><strong>string</strong> <code>readonly</code><br>Url to avatar (Large).</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>Url to avatar (Large).</td>
 </tr>
 <tr>
 <td><code>lastname</code></td>
@@ -22382,7 +22386,7 @@ and accounting, it wouldn&#39;t need to manage your products and stock levels.</
         </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"employees"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
           </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-09-07T07:00:00.000000+00:00"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-05-19T03:17:00.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-05-20T04:30:00.000000+00:00"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"John Doe"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"firstname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"John"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"lastname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Doe"</span><span class="p">,</span><span class="w">
@@ -22619,7 +22623,7 @@ and accounting, it wouldn&#39;t need to manage your products and stock levels.</
       </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"employees"</span><span class="p">,</span><span class="w">
       </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2016-10-03T04:30:00.000000+00:00"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023-08-14T15:47:00.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2023-08-15T17:00:00.000000+00:00"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jane Doe"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"firstname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Jane"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"lastname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Doe"</span><span class="p">,</span><span class="w">
@@ -22682,7 +22686,7 @@ and accounting, it wouldn&#39;t need to manage your products and stock levels.</
       </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"employees"</span><span class="p">,</span><span class="w">
       </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2014-10-16T17:49:01.000000+00:00"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-08-27T05:06:01.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2021-08-28T06:19:01.000000+00:00"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"John Doe"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"firstname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"John"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"lastname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Doe"</span><span class="p">,</span><span class="w">
@@ -22748,7 +22752,7 @@ and accounting, it wouldn&#39;t need to manage your products and stock levels.</
       </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"employees"</span><span class="p">,</span><span class="w">
       </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-04-16T02:37:01.000000+00:00"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2034-02-24T13:54:01.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2034-02-25T15:07:01.000000+00:00"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"John Doe"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"firstname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"John"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"lastname"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Doe"</span><span class="p">,</span><span class="w">
@@ -22983,7 +22987,7 @@ Check each individual operation to see which relations can be included as a side
           </span><span class="nl">"website_bo_eligible"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
           </span><span class="nl">"avatar_url"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
           </span><span class="nl">"large_avatar_url"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"third_party_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1ccdaa36-f317-4feb-8a06-003668fc0c59-1796201469"</span><span class="w">
+          </span><span class="nl">"third_party_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1ccdaa36-f317-4feb-8a06-003668fc0c59-1796292292"</span><span class="w">
         </span><span class="p">}</span><span class="w">
       </span><span class="p">}</span><span class="w">
     </span><span class="p">],</span><span class="w">
@@ -23065,7 +23069,7 @@ Note that you can also update other fields.:</p>
           </span><span class="nl">"website_bo_eligible"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
           </span><span class="nl">"avatar_url"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
           </span><span class="nl">"large_avatar_url"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"third_party_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"a5f55cdd-7e5a-46ea-84db-1c8352c8fa06-1796201469"</span><span class="w">
+          </span><span class="nl">"third_party_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"a5f55cdd-7e5a-46ea-84db-1c8352c8fa06-1796292293"</span><span class="w">
         </span><span class="p">}</span><span class="w">
       </span><span class="p">}</span><span class="w">
     </span><span class="p">],</span><span class="w">
@@ -24266,7 +24270,7 @@ shortage handling, or order status considerations.</p>
 </tr>
 <tr>
 <td><code>order</code></td>
-<td><strong><a href="#orders">Order</a></strong> <code>required</code><br>The order to filter on.</td>
+<td><strong><a href="#orders">Order</a></strong> <code>optional</code><br>The order to filter on.</td>
 </tr>
 </tbody></table>
 
@@ -24314,7 +24318,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>order_id</code></td>
-<td><strong>uuid</strong> <code>readonly</code><br>The order to filter on.</td>
+<td><strong>uuid</strong> <code>readonly</code> <code>nullable</code><br>The order to filter on.</td>
 </tr>
 </tbody></table>
 <h2 id='inventory-levels-fetch-inventory-levels-for-a-product'>Fetch inventory levels for a product</h2>
@@ -25206,11 +25210,11 @@ Both IPv4 and IPv6 addresses are supported.</p>
 </thead><tbody>
 <tr>
 <td><code>bundle</code></td>
-<td><strong><a href="#bundles">Bundle</a></strong> <code>required</code><br>The bundle that this price is for when <code>bundle_id</code> is provided in the filter.</td>
+<td><strong><a href="#bundles">Bundle</a></strong> <code>optional</code><br>The bundle that this price is for when <code>bundle_id</code> is provided in the filter.</td>
 </tr>
 <tr>
 <td><code>bundle_item</code></td>
-<td><strong><a href="#bundle-items">Bundle item</a></strong> <code>required</code><br>The bundle item that this price is for. Only present when <code>bundle_id</code> is provided in the filter, which returns detailed prices for each bundle item.</td>
+<td><strong><a href="#bundle-items">Bundle item</a></strong> <code>optional</code><br>The bundle item that this price is for. Only present when <code>bundle_id</code> is provided in the filter, which returns detailed prices for each bundle item.</td>
 </tr>
 <tr>
 <td><code>item</code></td>
@@ -25218,15 +25222,15 @@ Both IPv4 and IPv6 addresses are supported.</p>
 </tr>
 <tr>
 <td><code>price_ruleset</code></td>
-<td><strong><a href="#price-rulesets">Price ruleset</a></strong> <code>required</code><br>The advanced pricing rules that apply.</td>
+<td><strong><a href="#price-rulesets">Price ruleset</a></strong> <code>optional</code><br>The advanced pricing rules that apply.</td>
 </tr>
 <tr>
 <td><code>price_structure</code></td>
-<td><strong><a href="#price-structures">Price structure</a></strong> <code>required</code><br>Optional price structure to use, if the item has a price structure associated with it that will be used by default.</td>
+<td><strong><a href="#price-structures">Price structure</a></strong> <code>optional</code><br>Optional price structure to use, if the item has a price structure associated with it that will be used by default.</td>
 </tr>
 <tr>
 <td><code>price_tile</code></td>
-<td><strong><a href="#price-tiles">Price tile</a></strong> <code>required</code><br>The price tile that was selected from the price structure.</td>
+<td><strong><a href="#price-tiles">Price tile</a></strong> <code>optional</code><br>The price tile that was selected from the price structure.</td>
 </tr>
 </tbody></table>
 
@@ -25242,23 +25246,23 @@ Check each individual operation to see which relations can be included as a side
 </thead><tbody>
 <tr>
 <td><code>bundle_id</code></td>
-<td><strong>uuid</strong> <br>The bundle that this price is for when <code>bundle_id</code> is provided in the filter.</td>
+<td><strong>uuid</strong> <code>nullable</code><br>The bundle that this price is for when <code>bundle_id</code> is provided in the filter.</td>
 </tr>
 <tr>
 <td><code>bundle_item_id</code></td>
-<td><strong>uuid</strong> <code>readonly</code><br>The bundle item that this price is for. Only present when <code>bundle_id</code> is provided in the filter, which returns detailed prices for each bundle item.</td>
+<td><strong>uuid</strong> <code>readonly</code> <code>nullable</code><br>The bundle item that this price is for. Only present when <code>bundle_id</code> is provided in the filter, which returns detailed prices for each bundle item.</td>
 </tr>
 <tr>
 <td><code>charge_label</code></td>
-<td><strong>string</strong> <code>readonly</code><br>Label for the charge period.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>Label for the charge period.</td>
 </tr>
 <tr>
 <td><code>charge_length</code></td>
-<td><strong>integer</strong> <br>Length of charge period in seconds.</td>
+<td><strong>integer</strong> <code>nullable</code><br>Length of charge period in seconds.</td>
 </tr>
 <tr>
 <td><code>from</code></td>
-<td><strong>datetime</strong> <br>Start of charge period.</td>
+<td><strong>datetime</strong> <code>nullable</code><br>Start of charge period.</td>
 </tr>
 <tr>
 <td><code>id</code></td>
@@ -25266,7 +25270,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>ignore_discount</code></td>
-<td><strong>boolean</strong> <br>When <code>true</code> and calculating bundle prices with <code>bundle_id</code>, returns base prices without applying bundle item discounts. This is useful for displaying original prices before discounts in a price breakdown.</td>
+<td><strong>boolean</strong> <code>nullable</code><br>When <code>true</code> and calculating bundle prices with <code>bundle_id</code>, returns base prices without applying bundle item discounts. This is useful for displaying original prices before discounts in a price breakdown.</td>
 </tr>
 <tr>
 <td><code>item_id</code></td>
@@ -25274,43 +25278,43 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>original_charge_label</code></td>
-<td><strong>string</strong> <code>readonly</code><br>Label of charge period before charge rules are applied.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>Label of charge period before charge rules are applied.</td>
 </tr>
 <tr>
 <td><code>original_charge_length</code></td>
-<td><strong>integer</strong> <code>readonly</code><br>Length of charge period before charge rules are applied.</td>
+<td><strong>integer</strong> <code>readonly</code> <code>nullable</code><br>Length of charge period before charge rules are applied.</td>
 </tr>
 <tr>
 <td><code>original_price_each_in_cents</code></td>
-<td><strong>integer</strong> <code>readonly</code><br>Price per item before charge rules are applied.</td>
+<td><strong>integer</strong> <code>readonly</code> <code>nullable</code><br>Price per item before charge rules are applied.</td>
 </tr>
 <tr>
 <td><code>price_each_in_cents</code></td>
-<td><strong>integer</strong> <code>readonly</code><br>Final price per item.</td>
+<td><strong>integer</strong> <code>readonly</code> <code>nullable</code><br>Final price per item.</td>
 </tr>
 <tr>
 <td><code>price_rule_values</code></td>
-<td><strong>hash</strong> <code>readonly</code><br>What price rules were applied.</td>
+<td><strong>hash</strong> <code>readonly</code> <code>nullable</code><br>What price rules were applied.</td>
 </tr>
 <tr>
 <td><code>price_ruleset_id</code></td>
-<td><strong>uuid</strong> <br>The advanced pricing rules that apply.</td>
+<td><strong>uuid</strong> <code>nullable</code><br>The advanced pricing rules that apply.</td>
 </tr>
 <tr>
 <td><code>price_structure_id</code></td>
-<td><strong>uuid</strong> <br>Optional price structure to use, if the item has a price structure associated with it that will be used by default.</td>
+<td><strong>uuid</strong> <code>nullable</code><br>Optional price structure to use, if the item has a price structure associated with it that will be used by default.</td>
 </tr>
 <tr>
 <td><code>price_tile_id</code></td>
-<td><strong>uuid</strong> <code>readonly</code><br>The price tile that was selected from the price structure.</td>
+<td><strong>uuid</strong> <code>readonly</code> <code>nullable</code><br>The price tile that was selected from the price structure.</td>
 </tr>
 <tr>
 <td><code>product_group_id</code></td>
-<td><strong>uuid</strong> <br>Filter by product group ID. When provided, calculates the price for the cheapest product within the group. This is useful for displaying base prices when a specific product variant hasn&#39;t been selected yet.</td>
+<td><strong>uuid</strong> <code>nullable</code><br>Filter by product group ID. When provided, calculates the price for the cheapest product within the group. This is useful for displaying base prices when a specific product variant hasn&#39;t been selected yet.</td>
 </tr>
 <tr>
 <td><code>till</code></td>
-<td><strong>datetime</strong> <br>End of charge period.</td>
+<td><strong>datetime</strong> <code>nullable</code><br>End of charge period.</td>
 </tr>
 </tbody></table>
 <h2 id='item-prices-calculate-the-price-of-products-and-or-bundles'>Calculate the price of products and/or bundles</h2>
@@ -25398,8 +25402,8 @@ Check each individual operation to see which relations can be included as a side
         </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"6a8292cc-4002-4f8e-8da2-1e182dbacc08"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"products"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-          </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-02-23T07:02:00.000000+00:00"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-02-23T07:02:00.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-02-24T08:16:00.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-02-24T08:16:00.000000+00:00"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"products"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"archived"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
           </span><span class="nl">"archived_at"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
@@ -25448,8 +25452,8 @@ Check each individual operation to see which relations can be included as a side
         </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"6ac6ad52-9587-4088-8fd8-af88a9295a8e"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"products"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-          </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-02-23T07:02:00.000000+00:00"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-02-23T07:02:00.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-02-24T08:16:00.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-02-24T08:16:00.000000+00:00"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"products"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"archived"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
           </span><span class="nl">"archived_at"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
@@ -25919,59 +25923,6 @@ Check each individual operation to see which relations can be included as a side
       </span><span class="p">},</span><span class="w">
       </span><span class="p">{</span><span class="w">
         </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c721f29a-0574-4af4-8fb2-ab4715f97998"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"products"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-          </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-05-05T08:14:00.000000+00:00"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-05-05T08:14:00.000000+00:00"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"products"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"archived"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"archived_at"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iPad Pro"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"group_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iPad Pro"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"slug"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ipad-pro"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"sku"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SKU"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"buffer_time_before"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"buffer_time_after"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"product_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rental"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"tracking_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"trackable"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"trackable"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"has_variations"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"variation"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"extra_information"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Charging cable and case included"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"photo_url"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The Apple iPad Pro (2021) 12.9 inches 128GB Space Gray is one of the most powerful and fastest tablets of this moment thanks to the new M1 chip. This chip ensures that demanding apps from Adobe or 3D games run smoothly"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"excerpt"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"show_in_store"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"sorting_weight"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"base_price_in_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">1995</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"price_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"simple"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"price_period"</span><span class="p">:</span><span class="w"> </span><span class="s2">"day"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"deposit_in_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">10000</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"default_purchase_cost_in_cents"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"weight"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"discountable"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"taxable"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"seo_title"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"seo_description"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"tag_list"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
-            </span><span class="s2">"tablets"</span><span class="p">,</span><span class="w">
-            </span><span class="s2">"apple"</span><span class="w">
-          </span><span class="p">],</span><span class="w">
-          </span><span class="nl">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
-          </span><span class="nl">"photo_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"tax_category_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"58186c7a-50b1-4584-881d-3054f4f5790d"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"price_ruleset_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"price_structure_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"allow_shortage"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"shortage_limit"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"weight_overridden"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"variation_values"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w">
-          </span><span class="nl">"product_group_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"89e8b2cd-7a7e-47b2-8571-1379ad6e21f1"</span><span class="w">
-        </span><span class="p">},</span><span class="w">
-        </span><span class="nl">"relationships"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
-      </span><span class="p">},</span><span class="w">
-      </span><span class="p">{</span><span class="w">
-        </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"89e8b2cd-7a7e-47b2-8571-1379ad6e21f1"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"product_groups"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
           </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-05-05T08:14:00.000000+00:00"</span><span class="p">,</span><span class="w">
@@ -26021,6 +25972,59 @@ Check each individual operation to see which relations can be included as a side
           </span><span class="nl">"flat_fee_price_in_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">1995</span><span class="p">,</span><span class="w">
           </span><span class="nl">"structure_price_in_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
           </span><span class="nl">"stock_item_properties"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"relationships"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"89e8b2cd-7a7e-47b2-8571-1379ad6e21f1"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"products"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-05-05T08:14:00.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-05-05T08:14:00.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"products"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"archived"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"archived_at"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iPad Pro"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"group_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iPad Pro"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"slug"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ipad-pro"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"sku"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SKU"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"buffer_time_before"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"buffer_time_after"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"product_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rental"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"tracking_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"trackable"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"trackable"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"has_variations"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"variation"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"extra_information"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Charging cable and case included"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"photo_url"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The Apple iPad Pro (2021) 12.9 inches 128GB Space Gray is one of the most powerful and fastest tablets of this moment thanks to the new M1 chip. This chip ensures that demanding apps from Adobe or 3D games run smoothly"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"excerpt"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"show_in_store"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"sorting_weight"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"base_price_in_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">1995</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"price_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"simple"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"price_period"</span><span class="p">:</span><span class="w"> </span><span class="s2">"day"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"deposit_in_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">10000</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"default_purchase_cost_in_cents"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"weight"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"discountable"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"taxable"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"seo_title"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"seo_description"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"tag_list"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+            </span><span class="s2">"tablets"</span><span class="p">,</span><span class="w">
+            </span><span class="s2">"apple"</span><span class="w">
+          </span><span class="p">],</span><span class="w">
+          </span><span class="nl">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span><span class="w">
+          </span><span class="nl">"photo_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"tax_category_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"58186c7a-50b1-4584-881d-3054f4f5790d"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"price_ruleset_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"price_structure_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"allow_shortage"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"shortage_limit"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"weight_overridden"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"variation_values"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w">
+          </span><span class="nl">"product_group_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"c721f29a-0574-4af4-8fb2-ab4715f97998"</span><span class="w">
         </span><span class="p">},</span><span class="w">
         </span><span class="nl">"relationships"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
       </span><span class="p">}</span><span class="w">
@@ -27082,8 +27086,8 @@ Check each individual operation to see which relations can be included as a side
           </span><span class="nl">"charge_length"</span><span class="p">:</span><span class="w"> </span><span class="mi">2505600</span><span class="p">,</span><span class="w">
           </span><span class="nl">"price_rule_values"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
             </span><span class="nl">"charge"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-              </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-12-07T06:15:00.000000+00:00"</span><span class="p">,</span><span class="w">
-              </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1977-01-05T06:15:00.000000+00:00"</span><span class="p">,</span><span class="w">
+              </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-12-06T05:01:00.000000+00:00"</span><span class="p">,</span><span class="w">
+              </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1977-01-04T05:01:00.000000+00:00"</span><span class="p">,</span><span class="w">
               </span><span class="nl">"adjustments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
                 </span><span class="p">{</span><span class="w">
                   </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Pickup day"</span><span class="w">
@@ -27101,8 +27105,8 @@ Check each individual operation to see which relations can be included as a side
                 </span><span class="nl">"price_in_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">7750</span><span class="p">,</span><span class="w">
                 </span><span class="nl">"adjustments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
                   </span><span class="p">{</span><span class="w">
-                    </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-12-20T18:15:00.000000+00:00"</span><span class="p">,</span><span class="w">
-                    </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1977-01-05T06:15:00.000000+00:00"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-12-19T17:01:00.000000+00:00"</span><span class="p">,</span><span class="w">
+                    </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1977-01-04T05:01:00.000000+00:00"</span><span class="p">,</span><span class="w">
                     </span><span class="nl">"charge_length"</span><span class="p">:</span><span class="w"> </span><span class="mi">1339200</span><span class="p">,</span><span class="w">
                     </span><span class="nl">"charge_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"372 hours"</span><span class="p">,</span><span class="w">
                     </span><span class="nl">"price_in_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">7750</span><span class="w">
@@ -27332,8 +27336,8 @@ Check each individual operation to see which relations can be included as a side
         </span><span class="nl">"charge_length"</span><span class="p">:</span><span class="w"> </span><span class="mi">2505600</span><span class="p">,</span><span class="w">
         </span><span class="nl">"price_rule_values"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
           </span><span class="nl">"charge"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-            </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-02-09T12:50:02.000000+00:00"</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-03-09T12:50:02.000000+00:00"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-02-08T11:36:02.000000+00:00"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-03-08T11:36:02.000000+00:00"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"adjustments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
               </span><span class="p">{</span><span class="w">
                 </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Pickup day"</span><span class="w">
@@ -27351,8 +27355,8 @@ Check each individual operation to see which relations can be included as a side
               </span><span class="nl">"price_in_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">7750</span><span class="p">,</span><span class="w">
               </span><span class="nl">"adjustments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
                 </span><span class="p">{</span><span class="w">
-                  </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-02-23T00:50:02.000000+00:00"</span><span class="p">,</span><span class="w">
-                  </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-03-09T12:50:02.000000+00:00"</span><span class="p">,</span><span class="w">
+                  </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-02-21T23:36:02.000000+00:00"</span><span class="p">,</span><span class="w">
+                  </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-03-08T11:36:02.000000+00:00"</span><span class="p">,</span><span class="w">
                   </span><span class="nl">"charge_length"</span><span class="p">:</span><span class="w"> </span><span class="mi">1339200</span><span class="p">,</span><span class="w">
                   </span><span class="nl">"charge_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"372 hours"</span><span class="p">,</span><span class="w">
                   </span><span class="nl">"price_in_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">7750</span><span class="w">
@@ -27870,8 +27874,8 @@ Sections allow to add some organization to orders.</p>
         </span><span class="nl">"charge_length"</span><span class="p">:</span><span class="w"> </span><span class="mi">2505600</span><span class="p">,</span><span class="w">
         </span><span class="nl">"price_rule_values"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
           </span><span class="nl">"charge"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-            </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1972-03-31T23:26:02.000000+00:00"</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1972-04-29T23:26:02.000000+00:00"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1972-03-30T22:12:02.000000+00:00"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1972-04-28T22:12:02.000000+00:00"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"adjustments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
               </span><span class="p">{</span><span class="w">
                 </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Pickup day"</span><span class="w">
@@ -27889,8 +27893,8 @@ Sections allow to add some organization to orders.</p>
               </span><span class="nl">"price_in_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">7750</span><span class="p">,</span><span class="w">
               </span><span class="nl">"adjustments"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
                 </span><span class="p">{</span><span class="w">
-                  </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1972-04-14T11:26:02.000000+00:00"</span><span class="p">,</span><span class="w">
-                  </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1972-04-29T23:26:02.000000+00:00"</span><span class="p">,</span><span class="w">
+                  </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1972-04-13T10:12:02.000000+00:00"</span><span class="p">,</span><span class="w">
+                  </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1972-04-28T22:12:02.000000+00:00"</span><span class="p">,</span><span class="w">
                   </span><span class="nl">"charge_length"</span><span class="p">:</span><span class="w"> </span><span class="mi">1339200</span><span class="p">,</span><span class="w">
                   </span><span class="nl">"charge_label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"372 hours"</span><span class="p">,</span><span class="w">
                   </span><span class="nl">"price_in_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">7750</span><span class="w">
@@ -28248,7 +28252,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>main_address</code></td>
-<td><strong>hash</strong> <br>A hash with the address fields. Use it when fetching a location. See <code>address</code> property type for more information.</td>
+<td><strong>hash</strong> <code>nullable</code><br>A hash with the address fields. Use it when fetching a location. See <code>address</code> property type for more information.</td>
 </tr>
 <tr>
 <td><code>main_address_attributes</code></td>
@@ -31346,8 +31350,8 @@ Picker mode setting for this rule: <code>store.period_type</code> set to <code>t
              "data_type": "away",
              "data": {
                "away": {
-                 "from": "2028-12-12",
-                 "till": "2038-12-12"
+                 "from": "2028-12-11",
+                 "till": "2038-12-11"
                }
              }
            }
@@ -31367,8 +31371,8 @@ Picker mode setting for this rule: <code>store.period_type</code> set to <code>t
         </span><span class="nl">"data_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"away"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
           </span><span class="nl">"away"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-            </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2028-12-12"</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2038-12-12"</span><span class="w">
+            </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2028-12-11"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2038-12-11"</span><span class="w">
           </span><span class="p">}</span><span class="w">
         </span><span class="p">}</span><span class="w">
       </span><span class="p">}</span><span class="w">
@@ -31508,8 +31512,8 @@ Picker mode setting for this rule: <code>store.period_type</code> set to <code>t
            "attributes": {
              "data": {
                "away": {
-                 "from": "2010-01-06",
-                 "till": "2011-10-07"
+                 "from": "2010-01-05",
+                 "till": "2011-10-06"
                }
              }
            }
@@ -31529,8 +31533,8 @@ Picker mode setting for this rule: <code>store.period_type</code> set to <code>t
         </span><span class="nl">"data_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"away"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
           </span><span class="nl">"away"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-            </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2010-01-06"</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2011-10-07"</span><span class="w">
+            </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2010-01-05"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2011-10-06"</span><span class="w">
           </span><span class="p">}</span><span class="w">
         </span><span class="p">}</span><span class="w">
       </span><span class="p">}</span><span class="w">
@@ -32738,7 +32742,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>delivery_address</code></td>
-<td><strong>string</strong> <br><strong>Read-only.</strong> A formatted string representation of the delivery address. This attribute cannot be written to directly.<br>To set the delivery address, use either <code>delivery_address_property_id</code> to reference an existing address <a href="#properties">Property</a>, or use <code>properties_attributes</code> to create the address inline. See <a href="#orders-setting-delivery-and-billing-addresses">Setting Delivery and Billing Addresses</a> for detailed examples.</td>
+<td><strong>string</strong> <code>nullable</code><br><strong>Read-only.</strong> A formatted string representation of the delivery address. This attribute cannot be written to directly.<br>To set the delivery address, use either <code>delivery_address_property_id</code> to reference an existing address <a href="#properties">Property</a>, or use <code>properties_attributes</code> to create the address inline. See <a href="#orders-setting-delivery-and-billing-addresses">Setting Delivery and Billing Addresses</a> for detailed examples.</td>
 </tr>
 <tr>
 <td><code>delivery_address_property_id</code></td>
@@ -32967,8 +32971,8 @@ Check each individual operation to see which relations can be included as a side
             </span><span class="nl">"started"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
             </span><span class="nl">"stopped"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
           </span><span class="p">},</span><span class="w">
-          </span><span class="nl">"starts_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1968-06-09T03:37:01.000000+00:00"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"stops_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1968-07-09T03:37:01.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"starts_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1968-06-08T02:24:01.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"stops_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1968-07-08T02:24:01.000000+00:00"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"deposit_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"percentage"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"deposit_value"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span><span class="w">
           </span><span class="nl">"entirely_started"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
@@ -33495,14 +33499,14 @@ Check each individual operation to see which relations can be included as a side
                  "attributes": [
                    {
                      "starts_at": {
-                       "gte": "2026-12-03T08:52:06Z",
-                       "lte": "2026-12-06T08:52:06Z"
+                       "gte": "2026-12-04T10:05:41Z",
+                       "lte": "2026-12-07T10:05:41Z"
                      }
                    },
                    {
                      "stops_at": {
-                       "gte": "2026-12-03T08:52:06Z",
-                       "lte": "2026-12-06T08:52:06Z"
+                       "gte": "2026-12-04T10:05:41Z",
+                       "lte": "2026-12-07T10:05:41Z"
                      }
                    }
                  ]
@@ -34146,8 +34150,8 @@ Check each individual operation to see which relations can be included as a side
           </span><span class="nl">"started"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
           </span><span class="nl">"stopped"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
         </span><span class="p">},</span><span class="w">
-        </span><span class="nl">"starts_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1968-11-04T12:56:01.000000+00:00"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"stops_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1968-12-04T12:56:01.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"starts_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1968-11-03T11:43:01.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"stops_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1968-12-03T11:43:01.000000+00:00"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"deposit_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"percentage"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"deposit_value"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span><span class="w">
         </span><span class="nl">"entirely_started"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
@@ -35043,7 +35047,7 @@ Check each individual operation to see which relations can be included as a side
 </thead><tbody>
 <tr>
 <td><code>destination_coordinates</code></td>
-<td><strong>array</strong> <code>readonly</code><br>Coordinates of the delivery address as <code>[longitude, latitude]</code>.</td>
+<td><strong>array</strong> <code>readonly</code> <code>nullable</code><br>Coordinates of the delivery address as <code>[longitude, latitude]</code>.</td>
 </tr>
 <tr>
 <td><code>id</code></td>
@@ -35055,11 +35059,11 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>origin_coordinates</code></td>
-<td><strong>array</strong> <code>readonly</code><br>Coordinates of the delivery origin as <code>[longitude, latitude]</code>.</td>
+<td><strong>array</strong> <code>readonly</code> <code>nullable</code><br>Coordinates of the delivery origin as <code>[longitude, latitude]</code>.</td>
 </tr>
 <tr>
 <td><code>route_restricted</code></td>
-<td><strong>boolean</strong> <code>readonly</code><br>Whether the calculated route has restrictions (e.g. it violates a blocked road). The rate is still calculated from the route&#39;s distance, but the route should be reviewed.</td>
+<td><strong>boolean</strong> <code>readonly</code> <code>nullable</code><br>Whether the calculated route has restrictions (e.g. it violates a blocked road). The rate is still calculated from the route&#39;s distance, but the route should be reviewed.</td>
 </tr>
 </tbody></table>
 <h2 id='order-delivery-rate-recalculations-recalculate-delivery-rates'>Recalculate delivery rates</h2>
@@ -35219,7 +35223,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>signed_attributes</code></td>
-<td><strong>string</strong> <br>The signed attributes returned by a delivery app.</td>
+<td><strong>string</strong> <code>nullable</code><br>The signed attributes returned by a delivery app.</td>
 </tr>
 <tr>
 <td><code>tax_category_id</code></td>
@@ -36967,16 +36971,16 @@ information at the location level.</p>
         </span><span class="nl">"available"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
           </span><span class="nl">"aa3ed5fb-c746-4f03-8f07-4ef053626745"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
             </span><span class="nl">"location"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-              </span><span class="nl">"stock_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">
-              </span><span class="nl">"available"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">
-              </span><span class="nl">"plannable"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="w">
+              </span><span class="nl">"stock_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w">
+              </span><span class="nl">"available"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w">
+              </span><span class="nl">"plannable"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="w">
             </span><span class="p">}</span><span class="w">
           </span><span class="p">},</span><span class="w">
           </span><span class="nl">"d2dfb182-9417-4d6d-8c84-6e49e5cbc505"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
             </span><span class="nl">"location"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-              </span><span class="nl">"stock_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w">
-              </span><span class="nl">"available"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w">
-              </span><span class="nl">"plannable"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="w">
+              </span><span class="nl">"stock_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">
+              </span><span class="nl">"available"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">
+              </span><span class="nl">"plannable"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="w">
             </span><span class="p">}</span><span class="w">
           </span><span class="p">}</span><span class="w">
         </span><span class="p">}</span><span class="w">
@@ -37297,7 +37301,7 @@ Check each individual operation to see which relations can be included as a side
 </thead><tbody>
 <tr>
 <td><code>confirm_shortage</code></td>
-<td><strong>boolean</strong> <br>A value of <code>true</code> overrides shortage warnings. This is only possible when <em>reserving</em> an <a href="#orders">Order</a>.</td>
+<td><strong>boolean</strong> <code>nullable</code><br>A value of <code>true</code> overrides shortage warnings. This is only possible when <em>reserving</em> an <a href="#orders">Order</a>.</td>
 </tr>
 <tr>
 <td><code>id</code></td>
@@ -37309,7 +37313,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>revert</code></td>
-<td><strong>boolean</strong> <br>Indicates if this transition reverts the <a href="#orders">Order</a> back to an earlier status. &quot;Earlier status&quot; does not require this specific <a href="#orders">Order</a> to ever have been in that status (e.g. <code>draft</code> can have been skipped). &quot;Earlier&quot; means earlier in the conceptual progressing of statuses of <a href="#orders">Orders</a> in general.</td>
+<td><strong>boolean</strong> <code>nullable</code><br>Indicates if this transition reverts the <a href="#orders">Order</a> back to an earlier status. &quot;Earlier status&quot; does not require this specific <a href="#orders">Order</a> to ever have been in that status (e.g. <code>draft</code> can have been skipped). &quot;Earlier&quot; means earlier in the conceptual progressing of statuses of <a href="#orders">Orders</a> in general.</td>
 </tr>
 <tr>
 <td><code>transition_from</code></td>
@@ -38674,7 +38678,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>provider_secret</code></td>
-<td><strong>string</strong> <br>Secret value used for secure client-side payment flows. For Stripe, this is the client secret allowing customer&#39;s browser to directly communicate with Stripe for authentication. This value is write-only for security.</td>
+<td><strong>string</strong> <code>nullable</code><br>Secret value used for secure client-side payment flows. For Stripe, this is the client secret allowing customer&#39;s browser to directly communicate with Stripe for authentication. This value is write-only for security.</td>
 </tr>
 <tr>
 <td><code>redirect_url</code></td>
@@ -39329,7 +39333,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>provider_secret</code></td>
-<td><strong>string</strong> <br>Secret token used for client-side payment processing.<br>For Stripe, this includes the client secret needed for Payment Element or confirmCardPayment.</td>
+<td><strong>string</strong> <code>nullable</code><br>Secret token used for client-side payment processing.<br>For Stripe, this includes the client secret needed for Payment Element or confirmCardPayment.</td>
 </tr>
 <tr>
 <td><code>redirect_url</code></td>
@@ -40441,7 +40445,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>provider_secret</code></td>
-<td><strong>string</strong> <br>Secret token used for client-side refund processing, if applicable.<br>Most refunds are processed server-side and don&#39;t require client secrets. This field is rarely used but maintained for consistency with other payment types.</td>
+<td><strong>string</strong> <code>nullable</code><br>Secret token used for client-side refund processing, if applicable.<br>Most refunds are processed server-side and don&#39;t require client secrets. This field is rarely used but maintained for consistency with other payment types.</td>
 </tr>
 <tr>
 <td><code>reason</code></td>
@@ -41008,20 +41012,20 @@ Check each individual operation to see which relations can be included as a side
         </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
           </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2015-06-17T07:25:01.000000+00:00"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2015-06-17T07:25:01.000000+00:00"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"original_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/sfX6kF3skx6mLbvda59JQvTz/photo/photo/1ba0ace1-dcf6-4d18-8296-444c10c904b1/upload.png"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"large_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/sfX6kF3skx6mLbvda59JQvTz/photo/photo/1ba0ace1-dcf6-4d18-8296-444c10c904b1/upload.png"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"xlarge_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/sfX6kF3skx6mLbvda59JQvTz/photo/photo/1ba0ace1-dcf6-4d18-8296-444c10c904b1/upload.png"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"original_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/J2G9DWpawxsCh7BupcjBQ5aq/photo/photo/1ba0ace1-dcf6-4d18-8296-444c10c904b1/upload.png"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"large_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/J2G9DWpawxsCh7BupcjBQ5aq/photo/photo/1ba0ace1-dcf6-4d18-8296-444c10c904b1/upload.png"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"xlarge_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/J2G9DWpawxsCh7BupcjBQ5aq/photo/photo/1ba0ace1-dcf6-4d18-8296-444c10c904b1/upload.png"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"coordinates"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
             </span><span class="nl">"x"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.00"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"y"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.00"</span><span class="w">
           </span><span class="p">},</span><span class="w">
           </span><span class="nl">"alt_text"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"preview"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAMAAADzN3VRAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAFWUExURf////7///j+/9ry/4fc/mHY/nzj/tD2//n8/7Ta/1e5/Ta2/S++/SnG/TzS/Zzq/vT9/+7y/5m8/lWd/kmh/kSq/T6x/Te5/S/B/S3J/XHf/uP5/+Xm/4+d/2KF/1yN/1aV/1Cd/0mk/kKs/Tyz/TW7/S3D/VnV/dP0/+Td/45/8mVi3FxlzVZpyVBvzFSB3F+b9lGh/kal/kGu/Tu2/TG9/VDN/c3y/+rh+o1p1GBEsFlHo1NKoVFQonZ8t7zE3uHo+MTb/3y0/k2h/kWn/T+w/Ta3/VXJ/dr0//r4/KB6yWUzpGI6ol08ompVrK2o0/Hx+PL3/63O/2Cl/kih/jqx/XjO/vb8/+nd8X06q2ooomw1ppFxvtrT6tfm/4O1/lGe/kWi/k6w/dvw//bx+q5/yp1nv8mw3ffz+vX4/73W/4O2/o7E/u/4//37/vz6/fr8//v8/yD7uT4AAAABYktHRACIBR1IAAAAB3RJTUUH6gwCCDQTJXVUXwAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNi0xMi0wMlQwODo1MjoxOCswMDowMDj6xU0AAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjYtMTItMDJUMDg6NTI6MTgrMDA6MDBJp33xAAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDI2LTEyLTAyVDA4OjUyOjE5KzAwOjAwuMVXmgAAAJ9JREFUKM9jYBjqgJGJEbsEMwsrGzsWcQ5OLm4eXj5+AXQJQSFhEVExcQlJKWlUCRlZOXkFRSVlFVU1dQ1kCU0tbR1dPX0DQyNjE1Mzc4SEhaWVtY2tnb2Do5Ozi6ubuwdMwtPL28fXzz8AyAwMCg4RDQ0Lh8pEREZFx8RCOXHxCYlJyVBOSmpaegbc6Mys7JxcGCcvH8WhBYUDHRvkAwBOtRlAVFW3EgAAAABJRU5ErkJggg=="</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"preview"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAMAAADzN3VRAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAFWUExURf////7///j+/9ry/4fc/mHY/nzj/tD2//n8/7Ta/1e5/Ta2/S++/SnG/TzS/Zzq/vT9/+7y/5m8/lWd/kmh/kSq/T6x/Te5/S/B/S3J/XHf/uP5/+Xm/4+d/2KF/1yN/1aV/1Cd/0mk/kKs/Tyz/TW7/S3D/VnV/dP0/+Td/45/8mVi3FxlzVZpyVBvzFSB3F+b9lGh/kal/kGu/Tu2/TG9/VDN/c3y/+rh+o1p1GBEsFlHo1NKoVFQonZ8t7zE3uHo+MTb/3y0/k2h/kWn/T+w/Ta3/VXJ/dr0//r4/KB6yWUzpGI6ol08ompVrK2o0/Hx+PL3/63O/2Cl/kih/jqx/XjO/vb8/+nd8X06q2ooomw1ppFxvtrT6tfm/4O1/lGe/kWi/k6w/dvw//bx+q5/yp1nv8mw3ffz+vX4/73W/4O2/o7E/u/4//37/vz6/fr8//v8/yD7uT4AAAABYktHRACIBR1IAAAAB3RJTUUH6gwDCgUzY37ALgAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNi0xMi0wM1QxMDowNTo1MSswMDowMNPHmtUAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjYtMTItMDNUMTA6MDU6NTErMDA6MDCimiJpAAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDI2LTEyLTAzVDEwOjA1OjUxKzAwOjAw9Y8DtgAAAJ9JREFUKM9jYBjqgJGJEbsEMwsrGzsWcQ5OLm4eXj5+AXQJQSFhEVExcQlJKWlUCRlZOXkFRSVlFVU1dQ1kCU0tbR1dPX0DQyNjE1Mzc4SEhaWVtY2tnb2Do5Ozi6ubuwdMwtPL28fXzz8AyAwMCg4RDQ0Lh8pEREZFx8RCOXHxCYlJyVBOSmpaegbc6Mys7JxcGCcvH8WhBYUDHRvkAwBOtRlAVFW3EgAAAABJRU5ErkJggg=="</span><span class="p">,</span><span class="w">
           </span><span class="nl">"position"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
           </span><span class="nl">"width"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
           </span><span class="nl">"height"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
           </span><span class="nl">"photo"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-            </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/sfX6kF3skx6mLbvda59JQvTz/photo/photo/1ba0ace1-dcf6-4d18-8296-444c10c904b1/upload.png"</span><span class="w">
+            </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/J2G9DWpawxsCh7BupcjBQ5aq/photo/photo/1ba0ace1-dcf6-4d18-8296-444c10c904b1/upload.png"</span><span class="w">
           </span><span class="p">},</span><span class="w">
           </span><span class="nl">"owner_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"182cbf22-6a51-4729-81a3-190d3cbb3c57"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"owner_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"product_groups"</span><span class="w">
@@ -41130,20 +41134,20 @@ Check each individual operation to see which relations can be included as a side
       </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2022-08-01T02:59:00.000000+00:00"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2022-08-01T02:59:00.000000+00:00"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"original_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/2EvHU1J2fjPP9Z6Wc3eb6x5X/photo/photo/93237a3f-2869-4ac3-8dbb-fabd864e9f81/upload.png"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"large_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/2EvHU1J2fjPP9Z6Wc3eb6x5X/photo/photo/93237a3f-2869-4ac3-8dbb-fabd864e9f81/upload.png"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"xlarge_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/2EvHU1J2fjPP9Z6Wc3eb6x5X/photo/photo/93237a3f-2869-4ac3-8dbb-fabd864e9f81/upload.png"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"original_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/koQH22oQHL31XjLLa3duBiCu/photo/photo/93237a3f-2869-4ac3-8dbb-fabd864e9f81/upload.png"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"large_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/koQH22oQHL31XjLLa3duBiCu/photo/photo/93237a3f-2869-4ac3-8dbb-fabd864e9f81/upload.png"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"xlarge_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/koQH22oQHL31XjLLa3duBiCu/photo/photo/93237a3f-2869-4ac3-8dbb-fabd864e9f81/upload.png"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"coordinates"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
           </span><span class="nl">"x"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.00"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"y"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.00"</span><span class="w">
         </span><span class="p">},</span><span class="w">
         </span><span class="nl">"alt_text"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"preview"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAMAAADzN3VRAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAFWUExURf////7///j+/9ry/4fc/mHY/nzj/tD2//n8/7Ta/1e5/Ta2/S++/SnG/TzS/Zzq/vT9/+7y/5m8/lWd/kmh/kSq/T6x/Te5/S/B/S3J/XHf/uP5/+Xm/4+d/2KF/1yN/1aV/1Cd/0mk/kKs/Tyz/TW7/S3D/VnV/dP0/+Td/45/8mVi3FxlzVZpyVBvzFSB3F+b9lGh/kal/kGu/Tu2/TG9/VDN/c3y/+rh+o1p1GBEsFlHo1NKoVFQonZ8t7zE3uHo+MTb/3y0/k2h/kWn/T+w/Ta3/VXJ/dr0//r4/KB6yWUzpGI6ol08ompVrK2o0/Hx+PL3/63O/2Cl/kih/jqx/XjO/vb8/+nd8X06q2ooomw1ppFxvtrT6tfm/4O1/lGe/kWi/k6w/dvw//bx+q5/yp1nv8mw3ffz+vX4/73W/4O2/o7E/u/4//37/vz6/fr8//v8/yD7uT4AAAABYktHRACIBR1IAAAAB3RJTUUH6gwCCDQTJXVUXwAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNi0xMi0wMlQwODo1MjoxOSswMDowMJ6NzvkAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjYtMTItMDJUMDg6NTI6MTkrMDA6MDDv0HZFAAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDI2LTEyLTAyVDA4OjUyOjE5KzAwOjAwuMVXmgAAAJ9JREFUKM9jYBjqgJGJEbsEMwsrGzsWcQ5OLm4eXj5+AXQJQSFhEVExcQlJKWlUCRlZOXkFRSVlFVU1dQ1kCU0tbR1dPX0DQyNjE1Mzc4SEhaWVtY2tnb2Do5Ozi6ubuwdMwtPL28fXzz8AyAwMCg4RDQ0Lh8pEREZFx8RCOXHxCYlJyVBOSmpaegbc6Mys7JxcGCcvH8WhBYUDHRvkAwBOtRlAVFW3EgAAAABJRU5ErkJggg=="</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"preview"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAMAAADzN3VRAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAFWUExURf////7///j+/9ry/4fc/mHY/nzj/tD2//n8/7Ta/1e5/Ta2/S++/SnG/TzS/Zzq/vT9/+7y/5m8/lWd/kmh/kSq/T6x/Te5/S/B/S3J/XHf/uP5/+Xm/4+d/2KF/1yN/1aV/1Cd/0mk/kKs/Tyz/TW7/S3D/VnV/dP0/+Td/45/8mVi3FxlzVZpyVBvzFSB3F+b9lGh/kal/kGu/Tu2/TG9/VDN/c3y/+rh+o1p1GBEsFlHo1NKoVFQonZ8t7zE3uHo+MTb/3y0/k2h/kWn/T+w/Ta3/VXJ/dr0//r4/KB6yWUzpGI6ol08ompVrK2o0/Hx+PL3/63O/2Cl/kih/jqx/XjO/vb8/+nd8X06q2ooomw1ppFxvtrT6tfm/4O1/lGe/kWi/k6w/dvw//bx+q5/yp1nv8mw3ffz+vX4/73W/4O2/o7E/u/4//37/vz6/fr8//v8/yD7uT4AAAABYktHRACIBR1IAAAAB3RJTUUH6gwDCgUzY37ALgAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNi0xMi0wM1QxMDowNTo1MSswMDowMNPHmtUAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjYtMTItMDNUMTA6MDU6NTErMDA6MDCimiJpAAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDI2LTEyLTAzVDEwOjA1OjUxKzAwOjAw9Y8DtgAAAJ9JREFUKM9jYBjqgJGJEbsEMwsrGzsWcQ5OLm4eXj5+AXQJQSFhEVExcQlJKWlUCRlZOXkFRSVlFVU1dQ1kCU0tbR1dPX0DQyNjE1Mzc4SEhaWVtY2tnb2Do5Ozi6ubuwdMwtPL28fXzz8AyAwMCg4RDQ0Lh8pEREZFx8RCOXHxCYlJyVBOSmpaegbc6Mys7JxcGCcvH8WhBYUDHRvkAwBOtRlAVFW3EgAAAABJRU5ErkJggg=="</span><span class="p">,</span><span class="w">
         </span><span class="nl">"position"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
         </span><span class="nl">"width"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"height"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"photo"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-          </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/2EvHU1J2fjPP9Z6Wc3eb6x5X/photo/photo/93237a3f-2869-4ac3-8dbb-fabd864e9f81/upload.png"</span><span class="w">
+          </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/koQH22oQHL31XjLLa3duBiCu/photo/photo/93237a3f-2869-4ac3-8dbb-fabd864e9f81/upload.png"</span><span class="w">
         </span><span class="p">},</span><span class="w">
         </span><span class="nl">"owner_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"850b4eb4-0a7a-4316-8eef-e66a40d0e055"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"owner_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"product_groups"</span><span class="w">
@@ -41207,20 +41211,20 @@ Check each individual operation to see which relations can be included as a side
       </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-05-28T22:17:00.000000+00:00"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-05-28T22:17:00.000000+00:00"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"original_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/iA1e4UUzqwuKZokh1QUMHFaW/photo/photo/a8eb63bc-693b-4335-865c-8dbf5462fc14/my_product_image.png"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"large_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/iA1e4UUzqwuKZokh1QUMHFaW/photo/photo/a8eb63bc-693b-4335-865c-8dbf5462fc14/my_product_image.png"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"xlarge_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/iA1e4UUzqwuKZokh1QUMHFaW/photo/photo/a8eb63bc-693b-4335-865c-8dbf5462fc14/my_product_image.png"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"original_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/3FxoeKj4VA8UUNYVaeVuCpk3/photo/photo/a8eb63bc-693b-4335-865c-8dbf5462fc14/my_product_image.png"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"large_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/3FxoeKj4VA8UUNYVaeVuCpk3/photo/photo/a8eb63bc-693b-4335-865c-8dbf5462fc14/my_product_image.png"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"xlarge_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/3FxoeKj4VA8UUNYVaeVuCpk3/photo/photo/a8eb63bc-693b-4335-865c-8dbf5462fc14/my_product_image.png"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"coordinates"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
           </span><span class="nl">"x"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
           </span><span class="nl">"y"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
         </span><span class="p">},</span><span class="w">
         </span><span class="nl">"alt_text"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"preview"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAMAAADzN3VRAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAFWUExURf////7///j+/9ry/4fc/mHY/nzj/tD2//n8/7Ta/1e5/Ta2/S++/SnG/TzS/Zzq/vT9/+7y/5m8/lWd/kmh/kSq/T6x/Te5/S/B/S3J/XHf/uP5/+Xm/4+d/2KF/1yN/1aV/1Cd/0mk/kKs/Tyz/TW7/S3D/VnV/dP0/+Td/45/8mVi3FxlzVZpyVBvzFSB3F+b9lGh/kal/kGu/Tu2/TG9/VDN/c3y/+rh+o1p1GBEsFlHo1NKoVFQonZ8t7zE3uHo+MTb/3y0/k2h/kWn/T+w/Ta3/VXJ/dr0//r4/KB6yWUzpGI6ol08ompVrK2o0/Hx+PL3/63O/2Cl/kih/jqx/XjO/vb8/+nd8X06q2ooomw1ppFxvtrT6tfm/4O1/lGe/kWi/k6w/dvw//bx+q5/yp1nv8mw3ffz+vX4/73W/4O2/o7E/u/4//37/vz6/fr8//v8/yD7uT4AAAABYktHRACIBR1IAAAAB3RJTUUH6gwCCDQUuxHB/AAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNi0xMi0wMlQwODo1MjoxOSswMDowMJ6NzvkAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjYtMTItMDJUMDg6NTI6MTkrMDA6MDDv0HZFAAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDI2LTEyLTAyVDA4OjUyOjE5KzAwOjAwuMVXmgAAAJ9JREFUKM9jYBjqgJGJEbsEMwsrGzsWcQ5OLm4eXj5+AXQJQSFhEVExcQlJKWlUCRlZOXkFRSVlFVU1dQ1kCU0tbR1dPX0DQyNjE1Mzc4SEhaWVtY2tnb2Do5Ozi6ubuwdMwtPL28fXzz8AyAwMCg4RDQ0Lh8pEREZFx8RCOXHxCYlJyVBOSmpaegbc6Mys7JxcGCcvH8WhBYUDHRvkAwBOtRlAVFW3EgAAAABJRU5ErkJggg=="</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"preview"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAMAAADzN3VRAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAFWUExURf////7///j+/9ry/4fc/mHY/nzj/tD2//n8/7Ta/1e5/Ta2/S++/SnG/TzS/Zzq/vT9/+7y/5m8/lWd/kmh/kSq/T6x/Te5/S/B/S3J/XHf/uP5/+Xm/4+d/2KF/1yN/1aV/1Cd/0mk/kKs/Tyz/TW7/S3D/VnV/dP0/+Td/45/8mVi3FxlzVZpyVBvzFSB3F+b9lGh/kal/kGu/Tu2/TG9/VDN/c3y/+rh+o1p1GBEsFlHo1NKoVFQonZ8t7zE3uHo+MTb/3y0/k2h/kWn/T+w/Ta3/VXJ/dr0//r4/KB6yWUzpGI6ol08ompVrK2o0/Hx+PL3/63O/2Cl/kih/jqx/XjO/vb8/+nd8X06q2ooomw1ppFxvtrT6tfm/4O1/lGe/kWi/k6w/dvw//bx+q5/yp1nv8mw3ffz+vX4/73W/4O2/o7E/u/4//37/vz6/fr8//v8/yD7uT4AAAABYktHRACIBR1IAAAAB3RJTUUH6gwDCgU0/RpVjQAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNi0xMi0wM1QxMDowNTo1MSswMDowMNPHmtUAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjYtMTItMDNUMTA6MDU6NTErMDA6MDCimiJpAAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDI2LTEyLTAzVDEwOjA1OjUyKzAwOjAwxGcZKwAAAJ9JREFUKM9jYBjqgJGJEbsEMwsrGzsWcQ5OLm4eXj5+AXQJQSFhEVExcQlJKWlUCRlZOXkFRSVlFVU1dQ1kCU0tbR1dPX0DQyNjE1Mzc4SEhaWVtY2tnb2Do5Ozi6ubuwdMwtPL28fXzz8AyAwMCg4RDQ0Lh8pEREZFx8RCOXHxCYlJyVBOSmpaegbc6Mys7JxcGCcvH8WhBYUDHRvkAwBOtRlAVFW3EgAAAABJRU5ErkJggg=="</span><span class="p">,</span><span class="w">
         </span><span class="nl">"position"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
         </span><span class="nl">"width"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"height"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"photo"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-          </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/iA1e4UUzqwuKZokh1QUMHFaW/photo/photo/a8eb63bc-693b-4335-865c-8dbf5462fc14/my_product_image.png"</span><span class="w">
+          </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/3FxoeKj4VA8UUNYVaeVuCpk3/photo/photo/a8eb63bc-693b-4335-865c-8dbf5462fc14/my_product_image.png"</span><span class="w">
         </span><span class="p">},</span><span class="w">
         </span><span class="nl">"owner_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5ef74fb8-c1c9-47af-8fac-bcab35a7a867"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"owner_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"product_groups"</span><span class="w">
@@ -41332,20 +41336,20 @@ Check each individual operation to see which relations can be included as a side
       </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-12-16T09:31:00.000000+00:00"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-12-16T09:31:00.000000+00:00"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"original_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/cFsUmGpZ9qFCb3k6cbLT1fHu/photo/photo/f25879e9-ea1c-4b0f-8cc7-9b2eb23b96c0/upload.png"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"large_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/cFsUmGpZ9qFCb3k6cbLT1fHu/photo/photo/f25879e9-ea1c-4b0f-8cc7-9b2eb23b96c0/upload.png"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"xlarge_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/cFsUmGpZ9qFCb3k6cbLT1fHu/photo/photo/f25879e9-ea1c-4b0f-8cc7-9b2eb23b96c0/upload.png"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"original_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/LupygH6j1zFtpwTW9tz5uTpQ/photo/photo/f25879e9-ea1c-4b0f-8cc7-9b2eb23b96c0/upload.png"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"large_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/LupygH6j1zFtpwTW9tz5uTpQ/photo/photo/f25879e9-ea1c-4b0f-8cc7-9b2eb23b96c0/upload.png"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"xlarge_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/LupygH6j1zFtpwTW9tz5uTpQ/photo/photo/f25879e9-ea1c-4b0f-8cc7-9b2eb23b96c0/upload.png"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"coordinates"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
           </span><span class="nl">"x"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w">
           </span><span class="nl">"y"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="w">
         </span><span class="p">},</span><span class="w">
         </span><span class="nl">"alt_text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Red bike, front view"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"preview"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAMAAADzN3VRAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAFWUExURf////7///j+/9ry/4fc/mHY/nzj/tD2//n8/7Ta/1e5/Ta2/S++/SnG/TzS/Zzq/vT9/+7y/5m8/lWd/kmh/kSq/T6x/Te5/S/B/S3J/XHf/uP5/+Xm/4+d/2KF/1yN/1aV/1Cd/0mk/kKs/Tyz/TW7/S3D/VnV/dP0/+Td/45/8mVi3FxlzVZpyVBvzFSB3F+b9lGh/kal/kGu/Tu2/TG9/VDN/c3y/+rh+o1p1GBEsFlHo1NKoVFQonZ8t7zE3uHo+MTb/3y0/k2h/kWn/T+w/Ta3/VXJ/dr0//r4/KB6yWUzpGI6ol08ompVrK2o0/Hx+PL3/63O/2Cl/kih/jqx/XjO/vb8/+nd8X06q2ooomw1ppFxvtrT6tfm/4O1/lGe/kWi/k6w/dvw//bx+q5/yp1nv8mw3ffz+vX4/73W/4O2/o7E/u/4//37/vz6/fr8//v8/yD7uT4AAAABYktHRACIBR1IAAAAB3RJTUUH6gwCCDQUuxHB/AAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNi0xMi0wMlQwODo1MjoyMCswMDowMIWajMkAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjYtMTItMDJUMDg6NTI6MjArMDA6MDD0xzR1AAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDI2LTEyLTAyVDA4OjUyOjIwKzAwOjAwo9IVqgAAAJ9JREFUKM9jYBjqgJGJEbsEMwsrGzsWcQ5OLm4eXj5+AXQJQSFhEVExcQlJKWlUCRlZOXkFRSVlFVU1dQ1kCU0tbR1dPX0DQyNjE1Mzc4SEhaWVtY2tnb2Do5Ozi6ubuwdMwtPL28fXzz8AyAwMCg4RDQ0Lh8pEREZFx8RCOXHxCYlJyVBOSmpaegbc6Mys7JxcGCcvH8WhBYUDHRvkAwBOtRlAVFW3EgAAAABJRU5ErkJggg=="</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"preview"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAMAAADzN3VRAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAFWUExURf////7///j+/9ry/4fc/mHY/nzj/tD2//n8/7Ta/1e5/Ta2/S++/SnG/TzS/Zzq/vT9/+7y/5m8/lWd/kmh/kSq/T6x/Te5/S/B/S3J/XHf/uP5/+Xm/4+d/2KF/1yN/1aV/1Cd/0mk/kKs/Tyz/TW7/S3D/VnV/dP0/+Td/45/8mVi3FxlzVZpyVBvzFSB3F+b9lGh/kal/kGu/Tu2/TG9/VDN/c3y/+rh+o1p1GBEsFlHo1NKoVFQonZ8t7zE3uHo+MTb/3y0/k2h/kWn/T+w/Ta3/VXJ/dr0//r4/KB6yWUzpGI6ol08ompVrK2o0/Hx+PL3/63O/2Cl/kih/jqx/XjO/vb8/+nd8X06q2ooomw1ppFxvtrT6tfm/4O1/lGe/kWi/k6w/dvw//bx+q5/yp1nv8mw3ffz+vX4/73W/4O2/o7E/u/4//37/vz6/fr8//v8/yD7uT4AAAABYktHRACIBR1IAAAAB3RJTUUH6gwDCgU0/RpVjQAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNi0xMi0wM1QxMDowNTo1MiswMDowMOIvgEgAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjYtMTItMDNUMTA6MDU6NTIrMDA6MDCTcjj0AAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDI2LTEyLTAzVDEwOjA1OjUyKzAwOjAwxGcZKwAAAJ9JREFUKM9jYBjqgJGJEbsEMwsrGzsWcQ5OLm4eXj5+AXQJQSFhEVExcQlJKWlUCRlZOXkFRSVlFVU1dQ1kCU0tbR1dPX0DQyNjE1Mzc4SEhaWVtY2tnb2Do5Ozi6ubuwdMwtPL28fXzz8AyAwMCg4RDQ0Lh8pEREZFx8RCOXHxCYlJyVBOSmpaegbc6Mys7JxcGCcvH8WhBYUDHRvkAwBOtRlAVFW3EgAAAABJRU5ErkJggg=="</span><span class="p">,</span><span class="w">
         </span><span class="nl">"position"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
         </span><span class="nl">"width"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"height"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"photo"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-          </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/cFsUmGpZ9qFCb3k6cbLT1fHu/photo/photo/f25879e9-ea1c-4b0f-8cc7-9b2eb23b96c0/upload.png"</span><span class="w">
+          </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/LupygH6j1zFtpwTW9tz5uTpQ/photo/photo/f25879e9-ea1c-4b0f-8cc7-9b2eb23b96c0/upload.png"</span><span class="w">
         </span><span class="p">},</span><span class="w">
         </span><span class="nl">"owner_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"266622d8-4266-4054-8c2c-617ae1a4b11e"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"owner_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"product_groups"</span><span class="w">
@@ -41444,20 +41448,20 @@ Check each individual operation to see which relations can be included as a side
       </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-11-22T09:49:03.000000+00:00"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-11-22T09:49:03.000000+00:00"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"original_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/u8kn3PgotiiySrFqGHZ6fHQ5/photo/photo/d9aa6a55-20cb-4b4e-8dc1-b546e4d3abf0/upload.png"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"large_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/u8kn3PgotiiySrFqGHZ6fHQ5/photo/photo/d9aa6a55-20cb-4b4e-8dc1-b546e4d3abf0/upload.png"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"xlarge_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/u8kn3PgotiiySrFqGHZ6fHQ5/photo/photo/d9aa6a55-20cb-4b4e-8dc1-b546e4d3abf0/upload.png"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"original_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/nzBsb7vLKXmzv3S8yi8axnpS/photo/photo/d9aa6a55-20cb-4b4e-8dc1-b546e4d3abf0/upload.png"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"large_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/nzBsb7vLKXmzv3S8yi8axnpS/photo/photo/d9aa6a55-20cb-4b4e-8dc1-b546e4d3abf0/upload.png"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"xlarge_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/nzBsb7vLKXmzv3S8yi8axnpS/photo/photo/d9aa6a55-20cb-4b4e-8dc1-b546e4d3abf0/upload.png"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"coordinates"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
           </span><span class="nl">"x"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.00"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"y"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.00"</span><span class="w">
         </span><span class="p">},</span><span class="w">
         </span><span class="nl">"alt_text"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"preview"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAMAAADzN3VRAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAFWUExURf////7///j+/9ry/4fc/mHY/nzj/tD2//n8/7Ta/1e5/Ta2/S++/SnG/TzS/Zzq/vT9/+7y/5m8/lWd/kmh/kSq/T6x/Te5/S/B/S3J/XHf/uP5/+Xm/4+d/2KF/1yN/1aV/1Cd/0mk/kKs/Tyz/TW7/S3D/VnV/dP0/+Td/45/8mVi3FxlzVZpyVBvzFSB3F+b9lGh/kal/kGu/Tu2/TG9/VDN/c3y/+rh+o1p1GBEsFlHo1NKoVFQonZ8t7zE3uHo+MTb/3y0/k2h/kWn/T+w/Ta3/VXJ/dr0//r4/KB6yWUzpGI6ol08ompVrK2o0/Hx+PL3/63O/2Cl/kih/jqx/XjO/vb8/+nd8X06q2ooomw1ppFxvtrT6tfm/4O1/lGe/kWi/k6w/dvw//bx+q5/yp1nv8mw3ffz+vX4/73W/4O2/o7E/u/4//37/vz6/fr8//v8/yD7uT4AAAABYktHRACIBR1IAAAAB3RJTUUH6gwCCDQUuxHB/AAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNi0xMi0wMlQwODo1MjoyMCswMDowMIWajMkAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjYtMTItMDJUMDg6NTI6MjArMDA6MDD0xzR1AAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDI2LTEyLTAyVDA4OjUyOjIwKzAwOjAwo9IVqgAAAJ9JREFUKM9jYBjqgJGJEbsEMwsrGzsWcQ5OLm4eXj5+AXQJQSFhEVExcQlJKWlUCRlZOXkFRSVlFVU1dQ1kCU0tbR1dPX0DQyNjE1Mzc4SEhaWVtY2tnb2Do5Ozi6ubuwdMwtPL28fXzz8AyAwMCg4RDQ0Lh8pEREZFx8RCOXHxCYlJyVBOSmpaegbc6Mys7JxcGCcvH8WhBYUDHRvkAwBOtRlAVFW3EgAAAABJRU5ErkJggg=="</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"preview"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iVBORw0KGgoAAAANSUhEUgAAABkAAAAZCAMAAADzN3VRAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAFWUExURf////7///j+/9ry/4fc/mHY/nzj/tD2//n8/7Ta/1e5/Ta2/S++/SnG/TzS/Zzq/vT9/+7y/5m8/lWd/kmh/kSq/T6x/Te5/S/B/S3J/XHf/uP5/+Xm/4+d/2KF/1yN/1aV/1Cd/0mk/kKs/Tyz/TW7/S3D/VnV/dP0/+Td/45/8mVi3FxlzVZpyVBvzFSB3F+b9lGh/kal/kGu/Tu2/TG9/VDN/c3y/+rh+o1p1GBEsFlHo1NKoVFQonZ8t7zE3uHo+MTb/3y0/k2h/kWn/T+w/Ta3/VXJ/dr0//r4/KB6yWUzpGI6ol08ompVrK2o0/Hx+PL3/63O/2Cl/kih/jqx/XjO/vb8/+nd8X06q2ooomw1ppFxvtrT6tfm/4O1/lGe/kWi/k6w/dvw//bx+q5/yp1nv8mw3ffz+vX4/73W/4O2/o7E/u/4//37/vz6/fr8//v8/yD7uT4AAAABYktHRACIBR1IAAAAB3RJTUUH6gwDCgU0/RpVjQAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNi0xMi0wM1QxMDowNTo1MiswMDowMOIvgEgAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjYtMTItMDNUMTA6MDU6NTIrMDA6MDCTcjj0AAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDI2LTEyLTAzVDEwOjA1OjUyKzAwOjAwxGcZKwAAAJ9JREFUKM9jYBjqgJGJEbsEMwsrGzsWcQ5OLm4eXj5+AXQJQSFhEVExcQlJKWlUCRlZOXkFRSVlFVU1dQ1kCU0tbR1dPX0DQyNjE1Mzc4SEhaWVtY2tnb2Do5Ozi6ubuwdMwtPL28fXzz8AyAwMCg4RDQ0Lh8pEREZFx8RCOXHxCYlJyVBOSmpaegbc6Mys7JxcGCcvH8WhBYUDHRvkAwBOtRlAVFW3EgAAAABJRU5ErkJggg=="</span><span class="p">,</span><span class="w">
         </span><span class="nl">"position"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
         </span><span class="nl">"width"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"height"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"photo"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-          </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/u8kn3PgotiiySrFqGHZ6fHQ5/photo/photo/d9aa6a55-20cb-4b4e-8dc1-b546e4d3abf0/upload.png"</span><span class="w">
+          </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/uploads/nzBsb7vLKXmzv3S8yi8axnpS/photo/photo/d9aa6a55-20cb-4b4e-8dc1-b546e4d3abf0/upload.png"</span><span class="w">
         </span><span class="p">},</span><span class="w">
         </span><span class="nl">"owner_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"98ee3afa-9bdc-4ccd-850a-61157c8e2a39"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"owner_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"product_groups"</span><span class="w">
@@ -41695,10 +41699,10 @@ Check each individual operation to see which relations can be included as a side
           </span><span class="nl">"archived_at"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
           </span><span class="nl">"planning_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"order"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"starts_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1971-07-20T08:25:00.000000+00:00"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"stops_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1971-08-19T08:25:00.000000+00:00"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"reserved_from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1971-07-20T08:25:00.000000+00:00"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"reserved_till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1971-08-19T08:25:00.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"starts_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1971-07-19T07:12:00.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"stops_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1971-08-18T07:12:00.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"reserved_from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1971-07-19T07:12:00.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"reserved_till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1971-08-18T07:12:00.000000+00:00"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"reserved"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
           </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reserved"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"started"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
@@ -41932,12 +41936,12 @@ Check each individual operation to see which relations can be included as a side
                  "attributes": [
                    {
                      "starts_at": {
-                       "gte": "2026-12-03T08:52:24Z"
+                       "gte": "2026-12-04T10:05:55Z"
                      }
                    },
                    {
                      "starts_at": {
-                       "lte": "2026-12-06T08:52:24Z"
+                       "lte": "2026-12-07T10:05:55Z"
                      }
                    }
                  ]
@@ -41947,12 +41951,12 @@ Check each individual operation to see which relations can be included as a side
                  "attributes": [
                    {
                      "stops_at": {
-                       "gte": "2026-12-03T08:52:24Z"
+                       "gte": "2026-12-04T10:05:55Z"
                      }
                    },
                    {
                      "stops_at": {
-                       "lte": "2026-12-06T08:52:24Z"
+                       "lte": "2026-12-07T10:05:55Z"
                      }
                    }
                  ]
@@ -42189,10 +42193,10 @@ Check each individual operation to see which relations can be included as a side
         </span><span class="nl">"archived_at"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"planning_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"order"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"starts_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-08-12T04:50:01.000000+00:00"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"stops_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-09-11T04:50:01.000000+00:00"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"reserved_from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-08-12T04:50:01.000000+00:00"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"reserved_till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-09-11T04:50:01.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"starts_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-08-11T03:37:01.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"stops_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-09-10T03:37:01.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"reserved_from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-08-11T03:37:01.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"reserved_till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1976-09-10T03:37:01.000000+00:00"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"reserved"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
         </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"reserved"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"started"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
@@ -42584,8 +42588,8 @@ Check each individual operation to see which relations can be included as a side
         </span><span class="nl">"match_strategy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"span"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"adjustment_strategy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"percentage"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-06-23T15:49:07.000000+00:00"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-08-23T15:49:07.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-06-22T14:36:07.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-08-22T14:36:07.000000+00:00"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"from_day"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"till_day"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"from_time"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
@@ -42634,8 +42638,8 @@ Check each individual operation to see which relations can be included as a side
         </span><span class="nl">"match_strategy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"span"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"adjustment_strategy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"percentage"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-09-10T19:07:01.000000+00:00"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-11-10T19:07:01.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-09-09T17:54:01.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-11-09T17:54:01.000000+00:00"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"from_day"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"till_day"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"from_time"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
@@ -42783,8 +42787,8 @@ Check each individual operation to see which relations can be included as a side
         </span><span class="nl">"match_strategy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"span"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"adjustment_strategy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"percentage"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-12-16T21:00:07.000000+00:00"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-02-15T21:00:07.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-12-15T19:47:07.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-02-14T19:47:07.000000+00:00"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"from_day"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"till_day"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"from_time"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
@@ -43061,8 +43065,8 @@ Check each individual operation to see which relations can be included as a side
           </span><span class="nl">"match_strategy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"span"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"adjustment_strategy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"percentage"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">30.0</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2030-11-19T00:02:05.000000+00:00"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2031-01-19T00:02:05.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2030-11-17T22:49:05.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2031-01-17T22:49:05.000000+00:00"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"from_day"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
           </span><span class="nl">"till_day"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
           </span><span class="nl">"from_time"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
@@ -43333,8 +43337,8 @@ Check each individual operation to see which relations can be included as a side
           </span><span class="nl">"match_strategy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"span"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"adjustment_strategy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"percentage"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">30.0</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-03-31T13:15:00.000000+00:00"</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-05-31T13:15:00.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-03-30T12:02:00.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-05-30T12:02:00.000000+00:00"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"from_day"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
           </span><span class="nl">"till_day"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
           </span><span class="nl">"from_time"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
@@ -47910,19 +47914,19 @@ Check each individual operation to see which relations can be included as a side
 </thead><tbody>
 <tr>
 <td><code>buffer_times</code></td>
-<td><strong>boolean</strong> <br>Indicates if buffer_time_before and buffer_time_after settings should be copied from the original ProductGroup.</td>
+<td><strong>boolean</strong> <code>nullable</code><br>Indicates if buffer_time_before and buffer_time_after settings should be copied from the original ProductGroup.</td>
 </tr>
 <tr>
 <td><code>collections</code></td>
-<td><strong>boolean</strong> <br>Indicates if collections should be copied from the original ProductGroup.</td>
+<td><strong>boolean</strong> <code>nullable</code><br>Indicates if collections should be copied from the original ProductGroup.</td>
 </tr>
 <tr>
 <td><code>custom_fields</code></td>
-<td><strong>boolean</strong> <br>Indicates if custom fields should be copied from the original ProductGroup.</td>
+<td><strong>boolean</strong> <code>nullable</code><br>Indicates if custom fields should be copied from the original ProductGroup.</td>
 </tr>
 <tr>
 <td><code>description</code></td>
-<td><strong>string</strong> <br>Description used in the online store.</td>
+<td><strong>string</strong> <code>nullable</code><br>Description used in the online store.</td>
 </tr>
 <tr>
 <td><code>id</code></td>
@@ -47942,31 +47946,31 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>photo_base64</code></td>
-<td><strong>string</strong> <br>Base64 encoded photo, use this field to store a main photo.</td>
+<td><strong>string</strong> <code>nullable</code><br>Base64 encoded photo, use this field to store a main photo.</td>
 </tr>
 <tr>
 <td><code>price_settings</code></td>
-<td><strong>boolean</strong> <br>Indicates if price settings should be copied from the original ProductGroup.</td>
+<td><strong>boolean</strong> <code>nullable</code><br>Indicates if price settings should be copied from the original ProductGroup.</td>
 </tr>
 <tr>
 <td><code>remote_photo_url</code></td>
-<td><strong>string</strong> <br>URL to an image on the web.</td>
+<td><strong>string</strong> <code>nullable</code><br>URL to an image on the web.</td>
 </tr>
 <tr>
 <td><code>shortage_settings</code></td>
-<td><strong>boolean</strong> <br>Indicates if shortage settings should be copied from the original ProductGroup.</td>
+<td><strong>boolean</strong> <code>nullable</code><br>Indicates if shortage settings should be copied from the original ProductGroup.</td>
 </tr>
 <tr>
 <td><code>show_in_store</code></td>
-<td><strong>boolean</strong> <br>Indicates if the copied product should be visible in the online store.</td>
+<td><strong>boolean</strong> <code>nullable</code><br>Indicates if the copied product should be visible in the online store.</td>
 </tr>
 <tr>
 <td><code>tags</code></td>
-<td><strong>boolean</strong> <br>Indicates if tags should be copied from the original ProductGroup.</td>
+<td><strong>boolean</strong> <code>nullable</code><br>Indicates if tags should be copied from the original ProductGroup.</td>
 </tr>
 <tr>
 <td><code>tax_settings</code></td>
-<td><strong>boolean</strong> <br>Indicates if tax settings should be copied from the original ProductGroup.</td>
+<td><strong>boolean</strong> <code>nullable</code><br>Indicates if tax settings should be copied from the original ProductGroup.</td>
 </tr>
 </tbody></table>
 <h2 id='product-group-duplications-duplicate'>Duplicate</h2>
@@ -48524,23 +48528,23 @@ Check each individual operation to see which relations can be included as a side
 </thead><tbody>
 <tr>
 <td><code>address1</code></td>
-<td><strong>string</strong> <br>For type <code>address</code>.</td>
+<td><strong>string</strong> <code>nullable</code><br>For type <code>address</code>.</td>
 </tr>
 <tr>
 <td><code>address2</code></td>
-<td><strong>string</strong> <br>For type <code>address</code>.</td>
+<td><strong>string</strong> <code>nullable</code><br>For type <code>address</code>.</td>
 </tr>
 <tr>
 <td><code>city</code></td>
-<td><strong>string</strong> <br>For type <code>address</code>.</td>
+<td><strong>string</strong> <code>nullable</code><br>For type <code>address</code>.</td>
 </tr>
 <tr>
 <td><code>country</code></td>
-<td><strong>string</strong> <br>For type <code>address</code>.</td>
+<td><strong>string</strong> <code>nullable</code><br>For type <code>address</code>.</td>
 </tr>
 <tr>
 <td><code>country_id</code></td>
-<td><strong>string</strong> <br>For type <code>address</code>.</td>
+<td><strong>string</strong> <code>nullable</code><br>For type <code>address</code>.</td>
 </tr>
 <tr>
 <td><code>created_at</code></td>
@@ -48552,7 +48556,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>first_name</code></td>
-<td><strong>string</strong> <br>For type <code>address</code>.</td>
+<td><strong>string</strong> <code>nullable</code><br>For type <code>address</code>.</td>
 </tr>
 <tr>
 <td><code>id</code></td>
@@ -48564,19 +48568,19 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>last_name</code></td>
-<td><strong>string</strong> <br>For type <code>address</code>.</td>
+<td><strong>string</strong> <code>nullable</code><br>For type <code>address</code>.</td>
 </tr>
 <tr>
 <td><code>latitude</code></td>
-<td><strong>string</strong> <br>For type <code>address</code>.</td>
+<td><strong>string</strong> <code>nullable</code><br>For type <code>address</code>.</td>
 </tr>
 <tr>
 <td><code>longitude</code></td>
-<td><strong>string</strong> <br>For type <code>address</code>.</td>
+<td><strong>string</strong> <code>nullable</code><br>For type <code>address</code>.</td>
 </tr>
 <tr>
 <td><code>meets_validation_requirements</code></td>
-<td><strong>boolean</strong> <code>readonly</code><br>Whether this property meets the validation requirements.</td>
+<td><strong>boolean</strong> <code>readonly</code> <code>nullable</code><br>Whether this property meets the validation requirements.</td>
 </tr>
 <tr>
 <td><code>name</code></td>
@@ -48600,11 +48604,11 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>province_id</code></td>
-<td><strong>string</strong> <br>For type <code>address</code>.</td>
+<td><strong>string</strong> <code>nullable</code><br>For type <code>address</code>.</td>
 </tr>
 <tr>
 <td><code>region</code></td>
-<td><strong>string</strong> <br>For type <code>address</code>.</td>
+<td><strong>string</strong> <code>nullable</code><br>For type <code>address</code>.</td>
 </tr>
 <tr>
 <td><code>show_on</code></td>
@@ -48620,11 +48624,11 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>value</code></td>
-<td><strong>string</strong> <br>For type <code>text_field</code>, <code>text_area</code>, <code>phone</code>, <code>email</code>, <code>date_field</code>, or <code>select</code>.</td>
+<td><strong>string</strong> <code>nullable</code><br>For type <code>text_field</code>, <code>text_area</code>, <code>phone</code>, <code>email</code>, <code>date_field</code>, or <code>select</code>.</td>
 </tr>
 <tr>
 <td><code>zipcode</code></td>
-<td><strong>string</strong> <br>For type <code>address</code>.</td>
+<td><strong>string</strong> <code>nullable</code><br>For type <code>address</code>.</td>
 </tr>
 </tbody></table>
 <h2 id='properties-manage-properties-through-their-owner'>Manage properties through their owner</h2>
@@ -50321,15 +50325,15 @@ Check each individual operation to see which relations can be included as a side
 </thead><tbody>
 <tr>
 <td><code>document</code></td>
-<td><strong><a href="#documents">Document</a></strong> <code>required</code><br><a href="#documents">Document</a> data to use when rendering.</td>
+<td><strong><a href="#documents">Document</a></strong> <code>optional</code><br><a href="#documents">Document</a> data to use when rendering.</td>
 </tr>
 <tr>
 <td><code>email_template</code></td>
-<td><strong><a href="#email-templates">Email template</a></strong> <code>required</code><br><a href="#email-templates">EmailTemplate</a> to render.</td>
+<td><strong><a href="#email-templates">Email template</a></strong> <code>optional</code><br><a href="#email-templates">EmailTemplate</a> to render.</td>
 </tr>
 <tr>
 <td><code>order</code></td>
-<td><strong><a href="#orders">Order</a></strong> <code>required</code><br><a href="#orders">Order</a> data to use when rendering.</td>
+<td><strong><a href="#orders">Order</a></strong> <code>optional</code><br><a href="#orders">Order</a> data to use when rendering.</td>
 </tr>
 </tbody></table>
 
@@ -50349,15 +50353,15 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>document_id</code></td>
-<td><strong>uuid</strong> <br><a href="#documents">Document</a> data to use when rendering.</td>
+<td><strong>uuid</strong> <code>nullable</code><br><a href="#documents">Document</a> data to use when rendering.</td>
 </tr>
 <tr>
 <td><code>email_template_id</code></td>
-<td><strong>uuid</strong> <br><a href="#email-templates">EmailTemplate</a> to render.</td>
+<td><strong>uuid</strong> <code>nullable</code><br><a href="#email-templates">EmailTemplate</a> to render.</td>
 </tr>
 <tr>
 <td><code>full_body</code></td>
-<td><strong>string</strong> <code>readonly</code><br>Email body wrapped with email layout.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>Email body wrapped with email layout.</td>
 </tr>
 <tr>
 <td><code>id</code></td>
@@ -50365,11 +50369,11 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>order_id</code></td>
-<td><strong>uuid</strong> <br><a href="#orders">Order</a> data to use when rendering.</td>
+<td><strong>uuid</strong> <code>nullable</code><br><a href="#orders">Order</a> data to use when rendering.</td>
 </tr>
 <tr>
 <td><code>subject</code></td>
-<td><strong>string</strong> <code>readonly</code><br>Rendered email subject.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>Rendered email subject.</td>
 </tr>
 </tbody></table>
 <h2 id='rendered-emails-render-email-content'>Render email content</h2>
@@ -50571,7 +50575,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>countries_updated_at</code></td>
-<td><strong>datetime</strong> <br>When the countries were last updated.</td>
+<td><strong>datetime</strong> <code>nullable</code><br>When the countries were last updated.</td>
 </tr>
 <tr>
 <td><code>created_order</code></td>
@@ -50579,7 +50583,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>default_properties_updated_at</code></td>
-<td><strong>datetime</strong> <br>When the default properties were last updated.</td>
+<td><strong>datetime</strong> <code>nullable</code><br>When the default properties were last updated.</td>
 </tr>
 <tr>
 <td><code>employee_id</code></td>
@@ -50591,15 +50595,19 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>locations_updated_at</code></td>
-<td><strong>datetime</strong> <br>When locations were last updated.</td>
+<td><strong>datetime</strong> <code>nullable</code><br>When locations were last updated.</td>
+</tr>
+<tr>
+<td><code>meeting_prefill</code></td>
+<td><strong>hash</strong> <br>The current employee&#39;s details that booking pages for a call with Booqable are prefilled with.</td>
 </tr>
 <tr>
 <td><code>notification_subscriptions_updated_at</code></td>
-<td><strong>datetime</strong> <br>When the employee last made a change to their notification subscriptions.</td>
+<td><strong>datetime</strong> <code>nullable</code><br>When the employee last made a change to their notification subscriptions.</td>
 </tr>
 <tr>
 <td><code>operating_rules_updated_at</code></td>
-<td><strong>datetime</strong> <br>When the operating rules were last updated.</td>
+<td><strong>datetime</strong> <code>nullable</code><br>When the operating rules were last updated.</td>
 </tr>
 <tr>
 <td><code>supported_fulfillment_types</code></td>
@@ -50633,7 +50641,12 @@ Check each individual operation to see which relations can be included as a side
         </span><span class="nl">"operating_rules_updated_at"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"supported_fulfillment_types"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w">
         </span><span class="nl">"app_payment_options_available"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"created_order"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
+        </span><span class="nl">"created_order"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"meeting_prefill"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"email"</span><span class="p">:</span><span class="w"> </span><span class="s2">"john@doe.com"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"firstName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"John"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"lastName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Doe"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
       </span><span class="p">},</span><span class="w">
       </span><span class="nl">"relationships"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"company"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -50708,7 +50721,7 @@ Check each individual operation to see which relations can be included as a side
           </span><span class="nl">"shop_theme_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
           </span><span class="nl">"shop_theme_published"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
           </span><span class="nl">"installed_online_store"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"tenant_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"KqnsH2tdZH1YfhpMUa2nSjrF"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"tenant_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lc35KgQgtwLqgT3RCGYSBfLh"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"pending_subscription"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
           </span><span class="nl">"address"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Netherlands"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"main_address"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
@@ -50826,7 +50839,11 @@ Check each individual operation to see which relations can be included as a side
             </span><span class="p">},</span><span class="w">
             </span><span class="nl">"currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usd"</span><span class="p">,</span><span class="w">
             </span><span class="nl">"current_currency"</span><span class="p">:</span><span class="w"> </span><span class="s2">"usd"</span><span class="p">,</span><span class="w">
-            </span><span class="nl">"api_usage_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
+            </span><span class="nl">"api_usage_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"help_call"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+              </span><span class="nl">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sales"</span><span class="p">,</span><span class="w">
+              </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://meetings.hubspot.com/bq/sales-meeting"</span><span class="w">
+            </span><span class="p">}</span><span class="w">
           </span><span class="p">},</span><span class="w">
           </span><span class="nl">"third_party_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"59b0823e-3949-4963-8088-2c23b460c183"</span><span class="w">
         </span><span class="p">}</span><span class="w">
@@ -50868,7 +50885,7 @@ Check each individual operation to see which relations can be included as a side
           </span><span class="nl">"website_bo_eligible"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
           </span><span class="nl">"avatar_url"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
           </span><span class="nl">"large_avatar_url"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"third_party_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"88189003-4480-4a2a-89b0-a54b3dbb89fe-1796201569"</span><span class="w">
+          </span><span class="nl">"third_party_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"88189003-4480-4a2a-89b0-a54b3dbb89fe-1796292376"</span><span class="w">
         </span><span class="p">}</span><span class="w">
       </span><span class="p">},</span><span class="w">
       </span><span class="p">{</span><span class="w">
@@ -51977,7 +51994,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>document_pdf_url</code></td>
-<td><strong>string</strong> <code>readonly</code><br>URL to the signed document PDF.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>URL to the signed document PDF.</td>
 </tr>
 <tr>
 <td><code>first_name</code></td>
@@ -52009,7 +52026,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>signature_image_url</code></td>
-<td><strong>string</strong> <code>readonly</code><br>URL to the signature image.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>URL to the signature image.</td>
 </tr>
 <tr>
 <td><code>signature_method</code></td>
@@ -52925,7 +52942,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>from</code></td>
-<td><strong>datetime</strong> <code>readonly</code><br>The date from which the stock is available. When <code>null</code>, the stock has no specific start date and is available immediately.</td>
+<td><strong>datetime</strong> <code>readonly</code> <code>nullable</code><br>The date from which the stock is available. When <code>null</code>, the stock has no specific start date and is available immediately.</td>
 </tr>
 <tr>
 <td><code>id</code></td>
@@ -53063,7 +53080,7 @@ Check each individual operation to see which relations can be included as a side
         </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"purchase_cost_in_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">5000</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"purchased_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2014-11-17T00:51:01.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"purchased_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2014-11-15T23:37:01.000000+00:00"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"item_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"480d5713-c9f2-42be-82df-091b67419717"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"location_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dd6222d4-350d-45fd-88cb-8d72163b9abe"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"product"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -53286,8 +53303,8 @@ Check each individual operation to see which relations can be included as a side
       </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"affd4954-5230-4ad4-8eb4-134ffa2cf42a"</span><span class="p">,</span><span class="w">
       </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"stock_counts"</span><span class="p">,</span><span class="w">
       </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-        </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2022-07-14T10:28:00.000000+00:00"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2022-07-14T10:28:00.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2022-07-15T11:42:00.000000+00:00"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2022-07-15T11:42:00.000000+00:00"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">
         </span><span class="nl">"from"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"till"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
@@ -54032,7 +54049,7 @@ Check each individual operation to see which relations can be included as a side
 </thead><tbody>
 <tr>
 <td><code>confirm_shortage</code></td>
-<td><strong>boolean</strong> <br>A value of <code>true</code> overrides shortage warnings.</td>
+<td><strong>boolean</strong> <code>nullable</code><br>A value of <code>true</code> overrides shortage warnings.</td>
 </tr>
 <tr>
 <td><code>id</code></td>
@@ -57313,19 +57330,19 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>preview_image_large_url</code></td>
-<td><strong>string</strong> <code>readonly</code><br>Theme large image preview image URL.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>Theme large image preview image URL.</td>
 </tr>
 <tr>
 <td><code>preview_image_long_url</code></td>
-<td><strong>string</strong> <code>readonly</code><br>Theme rectangle image preview image URL.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>Theme rectangle image preview image URL.</td>
 </tr>
 <tr>
 <td><code>preview_image_medium_url</code></td>
-<td><strong>string</strong> <code>readonly</code><br>Theme medium image preview image URL.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>Theme medium image preview image URL.</td>
 </tr>
 <tr>
 <td><code>preview_token</code></td>
-<td><strong>string</strong> <code>readonly</code><br>Short-lived credential for previewing the latest unpublished changes of an installed theme. Pass it as the <code>theme_id</code> param of a <code>/shop/preview</code> URL on the shop domain. Empty for themes that are not installed.</td>
+<td><strong>string</strong> <code>readonly</code> <code>nullable</code><br>Short-lived credential for previewing the latest unpublished changes of an installed theme. Pass it as the <code>theme_id</code> param of a <code>/shop/preview</code> URL on the shop domain. Empty for themes that are not installed.</td>
 </tr>
 <tr>
 <td><code>preview_url</code></td>
@@ -57383,7 +57400,7 @@ Check each individual operation to see which relations can be included as a side
           </span><span class="nl">"preview_image_medium_url"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
           </span><span class="nl">"preview_image_large_url"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
           </span><span class="nl">"installed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-          </span><span class="nl">"preview_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eyJfcmFpbHMiOnsiZGF0YSI6IjRhZDZjNmQzLTg5NDMtNDIzZS04NjEzLWRjODRlZjUzNDVkZCIsImV4cCI6IjIwMjYtMTItMDJUMTI6MDA6MDAuMDAwWiIsInB1ciI6InNob3BfbmV4dC90aGVtZS93ZWJzaXRlX2J1aWxkZXJfdGhlbWVfcHJldmlldyJ9fQ--cc958bd393d6ae58db92fa25894248d41ffe9407473675c6f1549705596fd900"</span><span class="w">
+          </span><span class="nl">"preview_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eyJfcmFpbHMiOnsiZGF0YSI6ImJjMmNkMjZmLWU4YTItNGUzMC05ZTk1LWYyMWYzMGY0Y2Q4OCIsImV4cCI6IjIwMjYtMTItMDNUMTQ6MDA6MDAuMDAwWiIsInB1ciI6InNob3BfbmV4dC90aGVtZS93ZWJzaXRlX2J1aWxkZXJfdGhlbWVfcHJldmlldyJ9fQ--cc958bd393d6ae58db92fa25894248d41ffe9407473675c6f1549705596fd900"</span><span class="w">
         </span><span class="p">},</span><span class="w">
         </span><span class="nl">"relationships"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
       </span><span class="p">}</span><span class="w">
@@ -57579,7 +57596,7 @@ Check each individual operation to see which relations can be included as a side
         </span><span class="nl">"preview_image_medium_url"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"preview_image_large_url"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"installed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"preview_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eyJfcmFpbHMiOnsiZGF0YSI6IjIwNWNiNTFjLTVjOTAtNDQwZS1hNTQ1LTIxZDUyMDg2MmZlOCIsImV4cCI6IjIwMjYtMTItMDJUMTI6MDA6MDAuMDAwWiIsInB1ciI6InNob3BfbmV4dC90aGVtZS93ZWJzaXRlX2J1aWxkZXJfdGhlbWVfcHJldmlldyJ9fQ--49175d2ad7cea453ef0efc2645a298fd8cfe291d5403076df7f370776b837d5b"</span><span class="w">
+        </span><span class="nl">"preview_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eyJfcmFpbHMiOnsiZGF0YSI6IjRjMjcwYjVlLTU4NzAtNDQ3Zi1hZjdiLTM3MmJlMGU3OTVlOCIsImV4cCI6IjIwMjYtMTItMDNUMTQ6MDA6MDAuMDAwWiIsInB1ciI6InNob3BfbmV4dC90aGVtZS93ZWJzaXRlX2J1aWxkZXJfdGhlbWVfcHJldmlldyJ9fQ--49175d2ad7cea453ef0efc2645a298fd8cfe291d5403076df7f370776b837d5b"</span><span class="w">
       </span><span class="p">},</span><span class="w">
       </span><span class="nl">"relationships"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
     </span><span class="p">},</span><span class="w">
@@ -57688,7 +57705,7 @@ Check each individual operation to see which relations can be included as a side
         </span><span class="nl">"preview_image_medium_url"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"preview_image_large_url"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
         </span><span class="nl">"installed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"preview_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eyJfcmFpbHMiOnsiZGF0YSI6IjFiZWIxYjdhLTMwZDYtNDZhMS1hNjFiLWI1MjQ4ODEyZWUxMyIsImV4cCI6IjIwMjYtMTItMDJUMTI6MDA6MDAuMDAwWiIsInB1ciI6InNob3BfbmV4dC90aGVtZS93ZWJzaXRlX2J1aWxkZXJfdGhlbWVfcHJldmlldyJ9fQ--fb542631829fe686f1513997e49577b06f996300db991c2328311ee0611c3462"</span><span class="w">
+        </span><span class="nl">"preview_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eyJfcmFpbHMiOnsiZGF0YSI6ImU4Nzk0MDUwLWRmOWEtNDkxNy1hMjYwLTk2YmM4ODI5MzVkYiIsImV4cCI6IjIwMjYtMTItMDNUMTQ6MDA6MDAuMDAwWiIsInB1ciI6InNob3BfbmV4dC90aGVtZS93ZWJzaXRlX2J1aWxkZXJfdGhlbWVfcHJldmlldyJ9fQ--fb542631829fe686f1513997e49577b06f996300db991c2328311ee0611c3462"</span><span class="w">
       </span><span class="p">},</span><span class="w">
       </span><span class="nl">"relationships"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
     </span><span class="p">},</span><span class="w">
@@ -59690,11 +59707,11 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>profit_in_cents</code></td>
-<td><strong>integer</strong> <code>readonly</code><br>Profit during period, calculated as revenue minus the purchase cost.</td>
+<td><strong>integer</strong> <code>readonly</code> <code>nullable</code><br>Profit during period, calculated as revenue minus the purchase cost.</td>
 </tr>
 <tr>
 <td><code>purchase_cost_in_cents</code></td>
-<td><strong>integer</strong> <code>readonly</code><br>The total purchase cost of all stock held during the reporting period.</td>
+<td><strong>integer</strong> <code>readonly</code> <code>nullable</code><br>The total purchase cost of all stock held during the reporting period.</td>
 </tr>
 <tr>
 <td><code>quantity</code></td>
@@ -59714,7 +59731,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>roi_percentage</code></td>
-<td><strong>float</strong> <code>readonly</code><br>Return on investment in percentage points, calculated as (profit divided by purchase cost) multiplied by 100.</td>
+<td><strong>float</strong> <code>readonly</code> <code>nullable</code><br>Return on investment in percentage points, calculated as (profit divided by purchase cost) multiplied by 100.</td>
 </tr>
 </tbody></table>
 <h2 id='report-rentals-list-performance-for-rental-products'>List performance for rental products</h2>
@@ -59735,7 +59752,7 @@ Check each individual operation to see which relations can be included as a side
         </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ea8dd06c-43e0-4211-8e56-7e9d41e46f35"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report_rentals"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-          </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-11-25T23:06:00.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2019-11-26T00:20:00.000000+00:00"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Product 1000063"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"charge_duration_in_seconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">14400</span><span class="p">,</span><span class="w">
           </span><span class="nl">"rent_duration_in_seconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">14400</span><span class="p">,</span><span class="w">
@@ -59962,7 +59979,7 @@ Check each individual operation to see which relations can be included as a side
         </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4d363f2a-947b-4b3e-87d7-4b872034c7e5"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report_sales_items"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-          </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-01-27T20:29:50.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2024-01-27T21:43:50.000000+00:00"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Product 1000064"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"sold"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
           </span><span class="nl">"revenue_in_cents"</span><span class="p">:</span><span class="w"> </span><span class="mi">10000</span><span class="p">,</span><span class="w">
@@ -60104,7 +60121,7 @@ These counts apply every other filter but ignore <code>collection_id</code>.</p>
 </thead><tbody>
 <tr>
 <td><code>location</code></td>
-<td><strong><a href="#locations">Location</a></strong> <code>required</code><br><a href="#locations">Location</a> where the stock item is stored.</td>
+<td><strong><a href="#locations">Location</a></strong> <code>optional</code><br><a href="#locations">Location</a> where the stock item is stored.</td>
 </tr>
 <tr>
 <td><code>product</code></td>
@@ -60136,7 +60153,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>default_purchase_cost_in_cents</code></td>
-<td><strong>integer</strong> <br>The default purchase cost from the product, used as fallback when no stock item purchase cost is set.</td>
+<td><strong>integer</strong> <code>nullable</code><br>The default purchase cost from the product, used as fallback when no stock item purchase cost is set.</td>
 </tr>
 <tr>
 <td><code>downtime_count</code></td>
@@ -60156,7 +60173,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>location_id</code></td>
-<td><strong>uuid</strong> <br><a href="#locations">Location</a> where the stock item is stored.</td>
+<td><strong>uuid</strong> <code>nullable</code><br><a href="#locations">Location</a> where the stock item is stored.</td>
 </tr>
 <tr>
 <td><code>product_id</code></td>
@@ -60168,15 +60185,15 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>profit_in_cents</code></td>
-<td><strong>integer</strong> <br>Profit during period, calculated as revenue minus the purchase cost.</td>
+<td><strong>integer</strong> <code>nullable</code><br>Profit during period, calculated as revenue minus the purchase cost.</td>
 </tr>
 <tr>
 <td><code>purchase_cost_in_cents</code></td>
-<td><strong>integer</strong> <br>The purchase cost of acquiring this stock item.</td>
+<td><strong>integer</strong> <code>nullable</code><br>The purchase cost of acquiring this stock item.</td>
 </tr>
 <tr>
 <td><code>purchased_at</code></td>
-<td><strong>datetime</strong> <br>The date this stock item was purchased.</td>
+<td><strong>datetime</strong> <code>nullable</code><br>The date this stock item was purchased.</td>
 </tr>
 <tr>
 <td><code>q</code></td>
@@ -60196,7 +60213,7 @@ Check each individual operation to see which relations can be included as a side
 </tr>
 <tr>
 <td><code>roi_percentage</code></td>
-<td><strong>float</strong> <br>Return on investment in percentage points, calculated as (profit divided by purchase cost) multiplied by 100.</td>
+<td><strong>float</strong> <code>nullable</code><br>Return on investment in percentage points, calculated as (profit divided by purchase cost) multiplied by 100.</td>
 </tr>
 <tr>
 <td><code>stock_item_id</code></td>
@@ -60225,7 +60242,7 @@ Check each individual operation to see which relations can be included as a side
         </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"5f25a378-68e0-4a95-863a-9adc03ae17e7"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report_stock_items"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-          </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2028-06-15T10:59:00.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2028-06-15T12:13:00.000000+00:00"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"product_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Product 1000066"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"id1000217"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"charge_duration_in_seconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">7200</span><span class="p">,</span><span class="w">
@@ -60250,7 +60267,7 @@ Check each individual operation to see which relations can be included as a side
         </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"48182ded-c678-4f69-86e3-3889e19faf6d"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"report_stock_items"</span><span class="p">,</span><span class="w">
         </span><span class="nl">"attributes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
-          </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2028-06-15T10:59:00.000000+00:00"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2028-06-15T12:13:00.000000+00:00"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"product_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Product 1000066"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"id1000218"</span><span class="p">,</span><span class="w">
           </span><span class="nl">"charge_duration_in_seconds"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">

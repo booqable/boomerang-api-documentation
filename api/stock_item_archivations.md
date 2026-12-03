@@ -40,7 +40,7 @@ Check each individual operation to see which relations can be included as a side
 
  Name | Description
 -- | --
-`confirm_shortage` | **boolean** <br>A value of `true` overrides shortage warnings.
+`confirm_shortage` | **boolean** `nullable`<br>A value of `true` overrides shortage warnings.
 `id` | **uuid** `readonly`<br>Primary key.
 `stock_item_id` | **uuid** <br>The [StockItem](https://developers.booqable.com/v4.html#stock-items) that needs to be archived.
 

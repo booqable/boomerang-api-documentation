@@ -27,7 +27,7 @@ Check each individual operation to see which relations can be included as a side
 `price_in_cents` | **integer** <br>The price of the delivery rate in cents. 
 `rate_id` | **string** <br>The rate ID returned by a delivery app. 
 `route_restricted` | **boolean** `readonly`<br>Whether the route from the order's start location to its delivery address uses a restricted road. The price is unchanged. 
-`signed_attributes` | **string** <br>The signed attributes returned by a delivery app. 
+`signed_attributes` | **string** `nullable`<br>The signed attributes returned by a delivery app. 
 `tax_category_id` | **uuid** `nullable`<br>The tax category for custom delivery rates. When a carrier is selected, the carrier's tax category is used instead. 
 `updated_at` | **datetime** `readonly`<br>When the resource was last updated.
 

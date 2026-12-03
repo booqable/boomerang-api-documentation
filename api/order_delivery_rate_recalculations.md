@@ -15,11 +15,11 @@ Check each individual operation to see which relations can be included as a side
 
  Name | Description
 -- | --
-`destination_coordinates` | **array** `readonly`<br>Coordinates of the delivery address as `[longitude, latitude]`. 
+`destination_coordinates` | **array** `readonly` `nullable`<br>Coordinates of the delivery address as `[longitude, latitude]`. 
 `id` | **uuid** `readonly`<br>Primary key.
 `order_id` | **uuid** <br>[Order](https://developers.booqable.com/v4.html#orders) that needs recalculation of its rates. 
-`origin_coordinates` | **array** `readonly`<br>Coordinates of the delivery origin as `[longitude, latitude]`. 
-`route_restricted` | **boolean** `readonly`<br>Whether the calculated route has restrictions (e.g. it violates a blocked road). The rate is still calculated from the route's distance, but the route should be reviewed. 
+`origin_coordinates` | **array** `readonly` `nullable`<br>Coordinates of the delivery origin as `[longitude, latitude]`. 
+`route_restricted` | **boolean** `readonly` `nullable`<br>Whether the calculated route has restrictions (e.g. it violates a blocked road). The rate is still calculated from the route's distance, but the route should be reviewed. 
 
 
 ## Recalculate delivery rates

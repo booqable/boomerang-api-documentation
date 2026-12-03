@@ -34,7 +34,7 @@ Check each individual operation to see which relations can be included as a side
 `fulfillment_capabilities` | **array[string]** `readonly`<br>The fulfillment process options available from this location.<br>At least one from: `delivery`, `pickup`. 
 `id` | **uuid** `readonly`<br>Primary key.
 `location_type` | **enum** <br>Determines if the location can be seen in the online store.<br> One of: `rental`, `internal`.
-`main_address` | **hash** <br>A hash with the address fields. Use it when fetching a location. See `address` property type for more information. 
+`main_address` | **hash** `nullable`<br>A hash with the address fields. Use it when fetching a location. See `address` property type for more information. 
 `main_address_attributes` | **hash** `writeonly`<br>A hash with the address fields. Use it when creating or updating a location. See `address` property type for more information. 
 `name` | **string** <br>Name of the location. 
 `pickup_enabled` | **boolean** <br>Whether the location supports pickup. 

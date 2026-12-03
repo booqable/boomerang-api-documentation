@@ -53,10 +53,10 @@ Check each individual operation to see which relations can be included as a side
 
  Name | Description
 -- | --
-`confirm_shortage` | **boolean** <br>A value of `true` overrides shortage warnings. This is only possible when _reserving_ an [Order](https://developers.booqable.com/v4.html#orders). 
+`confirm_shortage` | **boolean** `nullable`<br>A value of `true` overrides shortage warnings. This is only possible when _reserving_ an [Order](https://developers.booqable.com/v4.html#orders). 
 `id` | **uuid** `readonly`<br>Primary key.
 `order_id` | **uuid** <br>The [Order](https://developers.booqable.com/v4.html#orders) whose status is changed. 
-`revert` | **boolean** <br>Indicates if this transition reverts the [Order](https://developers.booqable.com/v4.html#orders) back to an earlier status. "Earlier status" does not require this specific [Order](https://developers.booqable.com/v4.html#orders) to ever have been in that status (e.g. `draft` can have been skipped). "Earlier" means earlier in the conceptual progressing of statuses of [Orders](https://developers.booqable.com/v4.html#orders) in general. 
+`revert` | **boolean** `nullable`<br>Indicates if this transition reverts the [Order](https://developers.booqable.com/v4.html#orders) back to an earlier status. "Earlier status" does not require this specific [Order](https://developers.booqable.com/v4.html#orders) to ever have been in that status (e.g. `draft` can have been skipped). "Earlier" means earlier in the conceptual progressing of statuses of [Orders](https://developers.booqable.com/v4.html#orders) in general. 
 `transition_from` | **enum** <br>The current status of the [Order](https://developers.booqable.com/v4.html#orders).<br> One of: `new`, `draft`, `reserved`, `started`, `stopped`, `archived`.
 `transition_to` | **enum** <br>The new status of the [Order](https://developers.booqable.com/v4.html#orders). It is only possible to transition to `started` or `stopped` in combination with `revert: true`.<br> One of: `draft`, `reserved`, `started`, `stopped`, `archived`, `canceled`.
 

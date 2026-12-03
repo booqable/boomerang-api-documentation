@@ -272,7 +272,7 @@ Check each individual operation to see which relations can be included as a side
 `coupon_id` | **uuid** `nullable`<br>The [Coupon](https://developers.booqable.com/v4.html#coupons) added to this Order. 
 `created_at` | **datetime** `readonly`<br>When the resource was created.
 `customer_id` | **uuid** `nullable`<br>The [Customer](https://developers.booqable.com/v4.html#customers) this Order is for. 
-`delivery_address` | **string** <br>**Read-only.** A formatted string representation of the delivery address. This attribute cannot be written to directly.<br>To set the delivery address, use either `delivery_address_property_id` to reference an existing address [Property](https://developers.booqable.com/v4.html#properties), or use `properties_attributes` to create the address inline. See [Setting Delivery and Billing Addresses](https://developers.booqable.com/v4.html#orders-setting-delivery-and-billing-addresses) for detailed examples. 
+`delivery_address` | **string** `nullable`<br>**Read-only.** A formatted string representation of the delivery address. This attribute cannot be written to directly.<br>To set the delivery address, use either `delivery_address_property_id` to reference an existing address [Property](https://developers.booqable.com/v4.html#properties), or use `properties_attributes` to create the address inline. See [Setting Delivery and Billing Addresses](https://developers.booqable.com/v4.html#orders-setting-delivery-and-billing-addresses) for detailed examples. 
 `delivery_address_property_id` | **uuid** <br>The UUID of the address [Property](https://developers.booqable.com/v4.html#properties) to use as the delivery address. Required when `fulfillment_type` is `delivery`. The property must be of type `address` and should belong either to the order or to the customer.<br>See [Setting Delivery and Billing Addresses](https://developers.booqable.com/v4.html#orders-setting-delivery-and-billing-addresses) for details on how to set addresses. 
 `deposit_held_in_cents` | **integer** `readonly`<br>Amount of deposit held. 
 `deposit_in_cents` | **integer** `readonly`<br>Deposit. 
@@ -357,8 +357,8 @@ Check each individual operation to see which relations can be included as a side
             "started": 0,
             "stopped": 0
           },
-          "starts_at": "1968-06-09T03:37:01.000000+00:00",
-          "stops_at": "1968-07-09T03:37:01.000000+00:00",
+          "starts_at": "1968-06-08T02:24:01.000000+00:00",
+          "stops_at": "1968-07-08T02:24:01.000000+00:00",
           "deposit_type": "percentage",
           "deposit_value": 10.0,
           "entirely_started": false,
@@ -610,14 +610,14 @@ Use advanced search to make logical filter groups with and/or operators.
                  "attributes": [
                    {
                      "starts_at": {
-                       "gte": "2026-12-03T08:52:06Z",
-                       "lte": "2026-12-06T08:52:06Z"
+                       "gte": "2026-12-04T10:05:41Z",
+                       "lte": "2026-12-07T10:05:41Z"
                      }
                    },
                    {
                      "stops_at": {
-                       "gte": "2026-12-03T08:52:06Z",
-                       "lte": "2026-12-06T08:52:06Z"
+                       "gte": "2026-12-04T10:05:41Z",
+                       "lte": "2026-12-07T10:05:41Z"
                      }
                    }
                  ]
@@ -988,8 +988,8 @@ This request accepts the following includes:
           "started": 0,
           "stopped": 0
         },
-        "starts_at": "1968-11-04T12:56:01.000000+00:00",
-        "stops_at": "1968-12-04T12:56:01.000000+00:00",
+        "starts_at": "1968-11-03T11:43:01.000000+00:00",
+        "stops_at": "1968-12-03T11:43:01.000000+00:00",
         "deposit_type": "percentage",
         "deposit_value": 10.0,
         "entirely_started": false,

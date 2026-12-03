@@ -30,7 +30,7 @@ Check each individual operation to see which relations can be included as a side
  Name | Description
 -- | --
 `created_at` | **datetime** `readonly`<br>When this stock count was created. 
-`from` | **datetime** `readonly`<br>The date from which the stock is available. When `null`, the stock has no specific start date and is available immediately. 
+`from` | **datetime** `readonly` `nullable`<br>The date from which the stock is available. When `null`, the stock has no specific start date and is available immediately. 
 `id` | **uuid** `readonly`<br>Primary key.
 `item_id` | **uuid** `readonly`<br>The ID of the [Product](https://developers.booqable.com/v4.html#products) associated with this stock count. 
 `location_id` | **uuid** `readonly`<br>The [Location](https://developers.booqable.com/v4.html#locations) where the stock change occurred. 
@@ -147,7 +147,7 @@ Check each individual operation to see which relations can be included as a side
         "from": null,
         "till": null,
         "purchase_cost_in_cents": 5000,
-        "purchased_at": "2014-11-17T00:51:01.000000+00:00",
+        "purchased_at": "2014-11-15T23:37:01.000000+00:00",
         "item_id": "480d5713-c9f2-42be-82df-091b67419717",
         "location_id": "dd6222d4-350d-45fd-88cb-8d72163b9abe",
         "product": {
@@ -311,8 +311,8 @@ This request accepts the following includes:
       "id": "affd4954-5230-4ad4-8eb4-134ffa2cf42a",
       "type": "stock_counts",
       "attributes": {
-        "created_at": "2022-07-14T10:28:00.000000+00:00",
-        "updated_at": "2022-07-14T10:28:00.000000+00:00",
+        "created_at": "2022-07-15T11:42:00.000000+00:00",
+        "updated_at": "2022-07-15T11:42:00.000000+00:00",
         "quantity": 5,
         "from": null,
         "till": null,

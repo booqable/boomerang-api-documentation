@@ -104,8 +104,8 @@ Check each individual operation to see which relations can be included as a side
        --header 'content-type: application/json'
        --data-urlencode 'filter[active]=true'
        --data-urlencode 'filter[q]=WINTER'
-       --data-urlencode 'filter[range][from]=2026-12-02T08:50:47Z'
-       --data-urlencode 'filter[range][till]=2026-12-03T08:50:47Z'
+       --data-urlencode 'filter[range][from]=2026-12-03T10:04:35Z'
+       --data-urlencode 'filter[range][till]=2026-12-04T10:04:35Z'
        --data-urlencode 'filter[tag_list][]=winter'
        --data-urlencode 'filter[tag_list][]=clearance'
        --data-urlencode 'stats[active][]=count'
@@ -129,8 +129,8 @@ Check each individual operation to see which relations can be included as a side
           "coupon_type": "percentage",
           "value": 10,
           "active": true,
-          "starts_at": "2027-01-03T15:18:18.000000+00:00",
-          "ends_at": "2027-01-07T15:17:18.000000+00:00",
+          "starts_at": "2027-01-03T14:04:18.000000+00:00",
+          "ends_at": "2027-01-07T14:03:18.000000+00:00",
           "eligible_item_type": "all",
           "max_redemptions": null,
           "one_per_customer": false,
