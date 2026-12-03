@@ -60,6 +60,7 @@ A company holds information and configuration about an account.
 `subscription` | **hash** `readonly` `extra`<br>Details about the subscription. 
 `tenant_token` | **string** `readonly`<br>Public identifier used as the directory prefix of upload URLs. Must not be treated as a secret. 
 `third_party_id` | **string** <br>ID used for third party tools. 
+`translate_automatically` | **boolean** <br>Whether the AI translates the store's texts into its other languages, spending credits. Turning it on grants the starter credits the first time and translates what is not translated yet. Only employees with the `account` permission can change it. 
 `translation_instructions` | **string** <br>Custom instructions, such as tone of voice, applied to every language that is auto-translated for the company. 
 `updated_at` | **datetime** `readonly`<br>When the resource was last updated.
 `use_billing_address` | **boolean** <br>Whether to use billing address on invoices received from Booqable. 
@@ -132,10 +133,11 @@ A company holds information and configuration about an account.
         "development": false,
         "default_store_language": "en",
         "translation_instructions": null,
+        "translate_automatically": false,
         "shop_theme_id": null,
         "shop_theme_published": false,
         "installed_online_store": false,
-        "tenant_token": "CiYk5rN2WAiRprJ3CxGVMsw5",
+        "tenant_token": "hmQMRknTU6VqD7eUxoF2hffJ",
         "pending_subscription": false,
         "address": "Netherlands",
         "main_address": null,
@@ -429,10 +431,11 @@ This request does not accept any includes
         "development": false,
         "default_store_language": "en",
         "translation_instructions": null,
+        "translate_automatically": false,
         "shop_theme_id": null,
         "shop_theme_published": false,
         "installed_online_store": false,
-        "tenant_token": "Sxjzr9CuaGpeutBhzmxRRiGU",
+        "tenant_token": "2vCGrazwAqcFUmpQdhb3QRRg",
         "pending_subscription": false,
         "address": "Netherlands",
         "main_address": null,
@@ -498,6 +501,7 @@ Name | Description
 `data[attributes][remove_logo]` | **boolean** <br>Remove current logo. 
 `data[attributes][shop_theme_id]` | **uuid** <br>ID of installed shop theme. 
 `data[attributes][third_party_id]` | **string** <br>ID used for third party tools. 
+`data[attributes][translate_automatically]` | **boolean** <br>Whether the AI translates the store's texts into its other languages, spending credits. Turning it on grants the starter credits the first time and translates what is not translated yet. Only employees with the `account` permission can change it. 
 `data[attributes][translation_instructions]` | **string** <br>Custom instructions, such as tone of voice, applied to every language that is auto-translated for the company. 
 `data[attributes][use_billing_address]` | **boolean** <br>Whether to use billing address on invoices received from Booqable. 
 `data[attributes][vat_number]` | **string** <br>Company's VAT number, used in customer communication and to define tax exempts. 

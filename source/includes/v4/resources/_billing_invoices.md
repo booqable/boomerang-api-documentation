@@ -80,7 +80,7 @@ Invoices received from Booqable
           "next_payment_attempt_at": null,
           "coupon": null,
           "credited_invoice_id": null,
-          "url": "http://billing.booqable.localhost/invoices/82hCb8pWYubKUuHjy3rypmFx/nAvpCg6pEbtmnLqWXL9PB3qV"
+          "url": "http://billing.booqable.localhost/invoices/iAZRR379sdEGBBip94VrQxft/W2CLkcLsQGEbQjSRb3WSovdc"
         }
       }
     ],
@@ -183,7 +183,7 @@ This request does not accept any includes
         "next_payment_attempt_at": null,
         "coupon": null,
         "credited_invoice_id": null,
-        "url": "http://billing.booqable.localhost/invoices/sAjcV4N4hotYuvC4uCbCUWvP/ENGYS2ymSXDt1QMPiB3mP8VA"
+        "url": "http://billing.booqable.localhost/invoices/2zrPrn47qLoHhHHj9P1mgWx8/Cf5KGV4CtdKhTWBNZGPERfHS"
       }
     },
     "meta": {}
