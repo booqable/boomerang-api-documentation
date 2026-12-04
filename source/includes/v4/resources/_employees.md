@@ -32,7 +32,7 @@ and accounting, it wouldn't need to manage your products and stock levels.
 `id` | **uuid** `readonly`<br>Primary key.
 `large_avatar_url` | **string** `readonly` `nullable`<br>Url to avatar (Large). 
 `lastname` | **string** <br>Last name of the employee. 
-`locale` | **string** <br>Locale of the employee, used as application locale. 
+`locale` | **enum** <br>Locale of the employee, used as application locale. One of: `en`, `nl`, `es`, `de`, `fr`, `pt`, `pt_BR`, `it`, `pl`. 
 `name` | **string** `readonly`<br>Full name of the employee. 
 `owner` | **boolean** <br>Whether this employee is the account owner. 
 `password` | **string** `writeonly`<br>Set a new password. 
@@ -68,7 +68,7 @@ and accounting, it wouldn't need to manage your products and stock levels.
         "type": "employees",
         "attributes": {
           "created_at": "2021-09-07T07:00:00.000000+00:00",
-          "updated_at": "2025-05-20T10:27:00.000000+00:00",
+          "updated_at": "2025-05-20T23:55:00.000000+00:00",
           "name": "John Doe",
           "firstname": "John",
           "lastname": "Doe",
@@ -138,7 +138,7 @@ Name | Description
 `deactivated_at` | **datetime** <br>`eq`, `not_eq`, `gt`, `gte`, `lt`, `lte`
 `email` | **string** <br>`eq`, `not_eq`, `eql`, `not_eql`, `prefix`, `not_prefix`, `suffix`, `not_suffix`, `match`, `not_match`
 `id` | **uuid** <br>`eq`, `not_eq`
-`locale` | **string** <br>`eq`, `not_eq`, `eql`, `not_eql`, `prefix`, `not_prefix`, `suffix`, `not_suffix`, `match`, `not_match`
+`locale` | **enum** <br>`eq`
 `owner` | **boolean** <br>`eq`
 `third_party_id` | **string** <br>`eq`, `not_eq`, `eql`, `not_eql`, `prefix`, `not_prefix`, `suffix`, `not_suffix`, `match`, `not_match`
 `updated_at` | **datetime** <br>`eq`, `not_eq`, `gt`, `gte`, `lt`, `lte`
@@ -259,7 +259,7 @@ This request does not accept any includes
       "type": "employees",
       "attributes": {
         "created_at": "2016-10-03T04:30:00.000000+00:00",
-        "updated_at": "2023-08-15T22:57:00.000000+00:00",
+        "updated_at": "2023-08-16T12:25:00.000000+00:00",
         "name": "Jane Doe",
         "firstname": "Jane",
         "lastname": "Doe",
@@ -324,7 +324,7 @@ This request does not accept any includes
       "type": "employees",
       "attributes": {
         "created_at": "2014-10-16T17:49:01.000000+00:00",
-        "updated_at": "2021-08-28T12:16:01.000000+00:00",
+        "updated_at": "2021-08-29T01:44:01.000000+00:00",
         "name": "John Doe",
         "firstname": "John",
         "lastname": "Doe",
@@ -392,7 +392,7 @@ This request does not accept any includes
       "type": "employees",
       "attributes": {
         "created_at": "2027-04-16T02:37:01.000000+00:00",
-        "updated_at": "2034-02-25T21:04:01.000000+00:00",
+        "updated_at": "2034-02-26T10:32:01.000000+00:00",
         "name": "John Doe",
         "firstname": "John",
         "lastname": "Doe",
@@ -446,7 +446,7 @@ Name | Description
 `data[attributes][email]` | **string** <br>Employee's e-mail address. 
 `data[attributes][firstname]` | **string** <br>First name of the employee. 
 `data[attributes][lastname]` | **string** <br>Last name of the employee. 
-`data[attributes][locale]` | **string** <br>Locale of the employee, used as application locale. 
+`data[attributes][locale]` | **enum** <br>Locale of the employee, used as application locale. One of: `en`, `nl`, `es`, `de`, `fr`, `pt`, `pt_BR`, `it`, `pl`. 
 `data[attributes][owner]` | **boolean** <br>Whether this employee is the account owner. 
 `data[attributes][password]` | **string** <br>Set a new password. 
 `data[attributes][password_confirmation]` | **string** <br>Confirm new password. 
