@@ -64,7 +64,7 @@ Check each individual operation to see which relations can be included as a side
 `show_in_store` | **boolean** <br>Whether to show this item in the online store. 
 `slug` | **string** <br>Slug of the bundle. 
 `sorting_weight` | **integer** <br>Defines sort order in the online store, the lower the weight - the higher it shows up in lists. 
-`tag_list` | **array** <br>List of tags. 
+`tag_list` | **array[string]** <br>List of tags. 
 `tax_category_id` | **uuid** `nullable`<br>Tax category for tax calculations. When present, this tax category overrides the tax category of the individual products. 
 `taxable` | **boolean** <br>Whether this bundle is taxable. 
 `type` | **string** `readonly`<br>Always `bundles`. This attribute exists because bundles are a kind of [Item](https://developers.booqable.com/v4.html#items). 
@@ -582,7 +582,7 @@ Name | Description
 `data[attributes][show_in_store]` | **boolean** <br>Whether to show this item in the online store. 
 `data[attributes][slug]` | **string** <br>Slug of the bundle. 
 `data[attributes][sorting_weight]` | **integer** <br>Defines sort order in the online store, the lower the weight - the higher it shows up in lists. 
-`data[attributes][tag_list][]` | **array** <br>List of tags. 
+`data[attributes][tag_list]` | **array[string]** <br>List of tags. 
 `data[attributes][tax_category_id]` | **uuid** <br>Tax category for tax calculations. When present, this tax category overrides the tax category of the individual products. 
 `data[attributes][taxable]` | **boolean** <br>Whether this bundle is taxable. 
 
@@ -745,7 +745,7 @@ Name | Description
 `data[attributes][show_in_store]` | **boolean** <br>Whether to show this item in the online store. 
 `data[attributes][slug]` | **string** <br>Slug of the bundle. 
 `data[attributes][sorting_weight]` | **integer** <br>Defines sort order in the online store, the lower the weight - the higher it shows up in lists. 
-`data[attributes][tag_list][]` | **array** <br>List of tags. 
+`data[attributes][tag_list]` | **array[string]** <br>List of tags. 
 `data[attributes][tax_category_id]` | **uuid** <br>Tax category for tax calculations. When present, this tax category overrides the tax category of the individual products. 
 `data[attributes][taxable]` | **boolean** <br>Whether this bundle is taxable. 
 

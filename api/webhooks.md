@@ -16,7 +16,7 @@ Webhooks are only available for a limited time after the event occurred.
 `id` | **uuid** `readonly`<br>The unique identifier for this webhook notification. 
 `resource_type` | **string** `readonly`<br>The JSON API resource type of the resource this webhook notification is about. Examples: `orders`, `products`, `customers`, `bundles`, `invoices`, etc. 
 `updated_at` | **datetime** `readonly`<br>When this webhook notification was last updated. This is the timestamp of the last attempt to send the webhook. 
-`version` | **integer** `readonly`<br>The version number of the webhook payload format. This only applies to the `data` attribute. 
+`version` | **integer** `readonly`<br>The version number of the webhook payload format. This only applies to the `data` attribute.<br> One of: `1`, `4`.
 
 
 ## Fetch a webhook

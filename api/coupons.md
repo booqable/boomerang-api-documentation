@@ -37,7 +37,7 @@ Check each individual operation to see which relations can be included as a side
 `archived_at` | **datetime** `readonly` `nullable`<br>When the coupon was archived. 
 `coupon_type` | **string** <br>How the discount is calculated. Immutable 
 `created_at` | **datetime** `readonly`<br>When the resource was created.
-`eligible_item_ids` | **array** `writeonly`<br>The IDs of the eligible items. Use Collection IDs when `eligible_item_type` is `collection`, Item IDs when it is `item`, and an empty array for `all`. Only applied when the coupons improvements feature is enabled; otherwise silently ignored. 
+`eligible_item_ids` | **array[string]** `writeonly`<br>The IDs of the eligible items. Use Collection IDs when `eligible_item_type` is `collection`, Item IDs when it is `item`, and an empty array for `all`. Only applied when the coupons improvements feature is enabled; otherwise silently ignored. 
 `eligible_item_type` | **enum** <br>Specifies which items the coupon applies to. One of `all`, `collection`, or `item`. Only applied when the coupons improvements feature is enabled; otherwise silently forced to `all`. 
 `ends_at` | **datetime** `nullable`<br>Optional end date for redeeming the coupon. Saved at the end of the selected day. Only applied when the coupons improvements feature is enabled; otherwise silently forced to `null`. 
 `id` | **uuid** `readonly`<br>Primary key.
@@ -104,8 +104,8 @@ Check each individual operation to see which relations can be included as a side
        --header 'content-type: application/json'
        --data-urlencode 'filter[active]=true'
        --data-urlencode 'filter[q]=WINTER'
-       --data-urlencode 'filter[range][from]=2026-12-04T05:29:00Z'
-       --data-urlencode 'filter[range][till]=2026-12-05T05:29:00Z'
+       --data-urlencode 'filter[range][from]=2026-12-04T12:48:59Z'
+       --data-urlencode 'filter[range][till]=2026-12-05T12:48:59Z'
        --data-urlencode 'filter[tag_list][]=winter'
        --data-urlencode 'filter[tag_list][]=clearance'
        --data-urlencode 'stats[active][]=count'
@@ -129,8 +129,8 @@ Check each individual operation to see which relations can be included as a side
           "coupon_type": "percentage",
           "value": 10,
           "active": true,
-          "starts_at": "2027-01-03T18:39:18.000000+00:00",
-          "ends_at": "2027-01-07T18:38:18.000000+00:00",
+          "starts_at": "2027-01-03T11:20:18.000000+00:00",
+          "ends_at": "2027-01-07T11:19:18.000000+00:00",
           "eligible_item_type": "all",
           "max_redemptions": null,
           "one_per_customer": false,
@@ -539,7 +539,7 @@ Name | Description
 -- | --
 `data[attributes][active]` | **boolean** <br>Whether coupon can be redeemed at the moment. 
 `data[attributes][coupon_type]` | **string** <br>How the discount is calculated. Immutable 
-`data[attributes][eligible_item_ids][]` | **array** <br>The IDs of the eligible items. Use Collection IDs when `eligible_item_type` is `collection`, Item IDs when it is `item`, and an empty array for `all`. Only applied when the coupons improvements feature is enabled; otherwise silently ignored. 
+`data[attributes][eligible_item_ids]` | **array[string]** <br>The IDs of the eligible items. Use Collection IDs when `eligible_item_type` is `collection`, Item IDs when it is `item`, and an empty array for `all`. Only applied when the coupons improvements feature is enabled; otherwise silently ignored. 
 `data[attributes][eligible_item_type]` | **enum** <br>Specifies which items the coupon applies to. One of `all`, `collection`, or `item`. Only applied when the coupons improvements feature is enabled; otherwise silently forced to `all`. 
 `data[attributes][ends_at]` | **datetime** <br>Optional end date for redeeming the coupon. Saved at the end of the selected day. Only applied when the coupons improvements feature is enabled; otherwise silently forced to `null`. 
 `data[attributes][identifier]` | **string** <br>The code that customers need to type in. Immutable 
@@ -700,7 +700,7 @@ Name | Description
 -- | --
 `data[attributes][active]` | **boolean** <br>Whether coupon can be redeemed at the moment. 
 `data[attributes][coupon_type]` | **string** <br>How the discount is calculated. Immutable 
-`data[attributes][eligible_item_ids][]` | **array** <br>The IDs of the eligible items. Use Collection IDs when `eligible_item_type` is `collection`, Item IDs when it is `item`, and an empty array for `all`. Only applied when the coupons improvements feature is enabled; otherwise silently ignored. 
+`data[attributes][eligible_item_ids]` | **array[string]** <br>The IDs of the eligible items. Use Collection IDs when `eligible_item_type` is `collection`, Item IDs when it is `item`, and an empty array for `all`. Only applied when the coupons improvements feature is enabled; otherwise silently ignored. 
 `data[attributes][eligible_item_type]` | **enum** <br>Specifies which items the coupon applies to. One of `all`, `collection`, or `item`. Only applied when the coupons improvements feature is enabled; otherwise silently forced to `all`. 
 `data[attributes][ends_at]` | **datetime** <br>Optional end date for redeeming the coupon. Saved at the end of the selected day. Only applied when the coupons improvements feature is enabled; otherwise silently forced to `null`. 
 `data[attributes][identifier]` | **string** <br>The code that customers need to type in. Immutable 

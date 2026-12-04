@@ -268,7 +268,7 @@ Check each individual operation to see which relations can be included as a side
 `billing_address_property_id` | **uuid** <br>The UUID of the address [Property](https://developers.booqable.com/v4.html#properties) to use as the billing address. The property must be of type `address` and should belong either to the order or to the customer.<br>See [Setting Delivery and Billing Addresses](https://developers.booqable.com/v4.html#orders-setting-delivery-and-billing-addresses) for details on how to set addresses. 
 `confirm_shortage` | **boolean** `writeonly`<br>When set to `true`, this confirms a shortage warning during an update operation. Use this parameter when you receive a shortage warning but want to proceed with the update despite the shortage. Overriding shortage is only possible when the affected [ProductGroup](https://developers.booqable.com/v4.html#product-groups) is configured to allow shortage. 
 `coupon_discount_in_cents` | **integer** `readonly`<br>Coupon discount (incl. or excl. taxes based on `tax_strategy`). 
-`coupon_errors` | **hash** `readonly`<br>Validation errors for the last coupon applied to the order. Contains the coupon identifier and error codes explaining why the coupon was invalidated. 
+`coupon_errors` | **hash** `readonly` `nullable`<br>Validation errors for the last coupon applied to the order. Contains the coupon identifier and error codes explaining why the coupon was invalidated. 
 `coupon_id` | **uuid** `nullable`<br>The [Coupon](https://developers.booqable.com/v4.html#coupons) added to this Order. 
 `created_at` | **datetime** `readonly`<br>When the resource was created.
 `customer_id` | **uuid** `nullable`<br>The [Customer](https://developers.booqable.com/v4.html#customers) this Order is for. 
@@ -310,7 +310,7 @@ Check each individual operation to see which relations can be included as a side
 `starts_at` | **datetime** `nullable`<br>When the items on the order become unavailable. This is the date/time when the rental period officially begins. Changing this date may result in shortages if the items are no longer available for the new time period.<br>Date and time at the company's location, with no time zone conversion applied. See [Rental Period and Time Zones](https://developers.booqable.com/v4.html#rental-period-and-time-zones). 
 `status` | **enum** `readonly-after-create`<br>Simplified status of the order. An order can be in a mixed state (i.e. partially started or stopped).<br>The `statuses` attribute contains the full list of current statuses, and `status_counts` specifies how many items are in each state.<br>This attribute can only be written when creating an order. Accepted statuses are `new`, `draft` and `reserved`.<br> One of: `new`, `draft`, `reserved`, `started`, `stopped`, `archived`, `canceled`.
 `status_counts` | **hash** `readonly`<br>An object containing the status counts of planned products, like `{ "draft": 0, "reserved": 2, "started": 5, "stopped": 10 }`. 
-`statuses` | **array** `readonly`<br>Status(es) of planned products. 
+`statuses` | **array[string]** `readonly`<br>Status(es) of planned products. 
 `stop_location_id` | **uuid** <br>The [Location](https://developers.booqable.com/v4.html#locations) where the customer will return the items. 
 `stops_at` | **datetime** `nullable`<br>When the items on the order become available again. This is the date/time when the rental period officially ends, and inventory becomes available for other orders after this point. Extending this date may result in shortages if the items are already booked for other orders.<br>Date and time at the company's location, with no time zone conversion applied. See [Rental Period and Time Zones](https://developers.booqable.com/v4.html#rental-period-and-time-zones). 
 `tag_list` | **array[string]** <br>Case insensitive tag list. 
@@ -357,8 +357,8 @@ Check each individual operation to see which relations can be included as a side
             "started": 0,
             "stopped": 0
           },
-          "starts_at": "1968-06-07T06:59:01.000000+00:00",
-          "stops_at": "1968-07-07T06:59:01.000000+00:00",
+          "starts_at": "1968-06-06T23:39:01.000000+00:00",
+          "stops_at": "1968-07-06T23:39:01.000000+00:00",
           "deposit_type": "percentage",
           "deposit_value": 10.0,
           "entirely_started": false,
@@ -610,14 +610,14 @@ Use advanced search to make logical filter groups with and/or operators.
                  "attributes": [
                    {
                      "starts_at": {
-                       "gte": "2026-12-05T05:30:17Z",
-                       "lte": "2026-12-08T05:30:17Z"
+                       "gte": "2026-12-05T12:50:16Z",
+                       "lte": "2026-12-08T12:50:16Z"
                      }
                    },
                    {
                      "stops_at": {
-                       "gte": "2026-12-05T05:30:17Z",
-                       "lte": "2026-12-08T05:30:17Z"
+                       "gte": "2026-12-05T12:50:16Z",
+                       "lte": "2026-12-08T12:50:16Z"
                      }
                    }
                  ]
@@ -988,8 +988,8 @@ This request accepts the following includes:
           "started": 0,
           "stopped": 0
         },
-        "starts_at": "1968-11-02T16:18:01.000000+00:00",
-        "stops_at": "1968-12-02T16:18:01.000000+00:00",
+        "starts_at": "1968-11-02T08:58:01.000000+00:00",
+        "stops_at": "1968-12-02T08:58:01.000000+00:00",
         "deposit_type": "percentage",
         "deposit_value": 10.0,
         "entirely_started": false,

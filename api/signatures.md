@@ -33,7 +33,7 @@ Check each individual operation to see which relations can be included as a side
 `signature_image_base64` | **string** `writeonly`<br>Base64 encoded signature, use this field to store a signature.
 `signature_image_url` | **string** `readonly` `nullable`<br>URL to the signature image.
 `signature_method` | **enum** <br>How the signature image was created. API users should always use `drawn`. `generated` is reserved for Booqable's own signing form, which renders the signer's name in a signature-style font.<br>One of: `drawn`, `generated`.
-`status` | **string** `readonly`<br>Status of the signature, can be `pending`, `completed`, or `failed`.
+`status` | **string** `readonly`<br>Status of the signature.<br>One of: `pending`, `completed`, `failed`.
 `updated_at` | **datetime** `readonly`<br>When the resource was last updated.
 
 
