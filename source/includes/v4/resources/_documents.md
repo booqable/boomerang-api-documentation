@@ -93,7 +93,7 @@ Check each individual operation to see which relations can be included as a side
 `status` | **enum** <br>Status (possible values depend on document type).<br> One of: `confirmed`, `unconfirmed`, `revised`, `partially_paid`, `payment_due`, `paid`, `process_deposit`, `overpaid`.
 `stop_location_id` | **uuid** `readonly`<br>The ID of the return location. 
 `stops_at` | **datetime** `readonly`<br>The end date and time of the rental. 
-`tag_list` | **array** <br>Case insensitive tag list. 
+`tag_list` | **array[string]** <br>Case insensitive tag list. 
 `tax_in_cents` | **integer** `readonly`<br>Total tax. 
 `tax_region_id` | **uuid** `nullable`<br>The associated tax region. 
 `to_be_paid_in_cents` | **integer** `readonly`<br>Amount that (still) has to be paid. 
@@ -670,15 +670,15 @@ This request accepts the following includes:
         "prefix": null,
         "prefix_with_number": "1",
         "revision": null,
-        "date": "2022-10-18",
+        "date": "2022-10-17",
         "due_date": null,
         "name": "John Doe",
         "address": null,
         "body": "",
         "footer": "",
         "reference": null,
-        "starts_at": "1976-02-14T17:59:01.000000+00:00",
-        "stops_at": "1976-03-15T17:59:01.000000+00:00",
+        "starts_at": "1976-02-14T10:39:01.000000+00:00",
+        "stops_at": "1976-03-15T10:39:01.000000+00:00",
         "start_location_id": "2f4f9473-239b-4b05-8bb3-e9f933d42d64",
         "stop_location_id": "2f4f9473-239b-4b05-8bb3-e9f933d42d64",
         "revised": false,
@@ -766,7 +766,7 @@ Name | Description
 `data[attributes][revised]` | **boolean** <br>Whether document is revised (applies only to `invoice`). 
 `data[attributes][sent]` | **boolean** <br>Whether document is sent (with Booqable). 
 `data[attributes][status]` | **enum** <br>Status (possible values depend on document type).<br> One of: `confirmed`, `unconfirmed`, `revised`, `partially_paid`, `payment_due`, `paid`, `process_deposit`, `overpaid`.
-`data[attributes][tag_list][]` | **array** <br>Case insensitive tag list. 
+`data[attributes][tag_list]` | **array[string]** <br>Case insensitive tag list. 
 `data[attributes][tax_region_id]` | **uuid** <br>The associated tax region. 
 
 
@@ -956,7 +956,7 @@ Name | Description
 `data[attributes][revised]` | **boolean** <br>Whether document is revised (applies only to `invoice`). 
 `data[attributes][sent]` | **boolean** <br>Whether document is sent (with Booqable). 
 `data[attributes][status]` | **enum** <br>Status (possible values depend on document type).<br> One of: `confirmed`, `unconfirmed`, `revised`, `partially_paid`, `payment_due`, `paid`, `process_deposit`, `overpaid`.
-`data[attributes][tag_list][]` | **array** <br>Case insensitive tag list. 
+`data[attributes][tag_list]` | **array[string]** <br>Case insensitive tag list. 
 `data[attributes][tax_region_id]` | **uuid** <br>The associated tax region. 
 
 

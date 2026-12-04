@@ -6,7 +6,7 @@ They hold information about the amount taxed for a specific rate.
 ## Relationships
 Name | Description
 -- | --
-`owner` | **[Order](#orders), [Document](#documents)** `required`<br>The order or cart.
+`owner` | **[Order](#orders), [Document](#documents), [Line](#lines), [Cart](#carts)** `required`<br>The order, document, cart or line.
 `tax_rate` | **[Tax rate](#tax-rates)** `required`<br>The rate used to calculated this tax.
 
 
@@ -20,8 +20,8 @@ Check each individual operation to see which relations can be included as a side
 `created_at` | **datetime** `readonly`<br>When the resource was created.
 `id` | **uuid** `readonly`<br>Primary key.
 `name` | **string** `readonly`<br>Name of the tax rate.
-`owner_id` | **uuid** `readonly`<br>The order or cart.
-`owner_type` | **enum** `readonly`<br>The resource type of the owner.<br>One of: `orders`, `documents`.
+`owner_id` | **uuid** `readonly`<br>The order, document, cart or line.
+`owner_type` | **enum** `readonly`<br>The resource type of the owner.<br>One of: `orders`, `documents`, `lines`, `carts`.
 `percentage` | **float** `readonly`<br>The percentage taxed.
 `tax_rate_id` | **uuid** `readonly`<br>The rate used to calculated this tax.
 `updated_at` | **datetime** `readonly`<br>When the resource was last updated.
