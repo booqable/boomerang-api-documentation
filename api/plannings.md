@@ -107,10 +107,10 @@ Check each individual operation to see which relations can be included as a side
           "archived_at": null,
           "planning_type": "order",
           "quantity": 1,
-          "starts_at": "1971-07-18T04:27:00.000000+00:00",
-          "stops_at": "1971-08-17T04:27:00.000000+00:00",
-          "reserved_from": "1971-07-18T04:27:00.000000+00:00",
-          "reserved_till": "1971-08-17T04:27:00.000000+00:00",
+          "starts_at": "1971-07-15T05:53:00.000000+00:00",
+          "stops_at": "1971-08-14T05:53:00.000000+00:00",
+          "reserved_from": "1971-07-15T05:53:00.000000+00:00",
+          "reserved_till": "1971-08-14T05:53:00.000000+00:00",
           "reserved": true,
           "status": "reserved",
           "started": 0,
@@ -241,12 +241,12 @@ Use advanced search to make logical filter groups with and/or operators.
                  "attributes": [
                    {
                      "starts_at": {
-                       "gte": "2026-12-05T12:50:34Z"
+                       "gte": "2026-12-08T11:24:21Z"
                      }
                    },
                    {
                      "starts_at": {
-                       "lte": "2026-12-08T12:50:34Z"
+                       "lte": "2026-12-11T11:24:21Z"
                      }
                    }
                  ]
@@ -256,12 +256,12 @@ Use advanced search to make logical filter groups with and/or operators.
                  "attributes": [
                    {
                      "stops_at": {
-                       "gte": "2026-12-05T12:50:34Z"
+                       "gte": "2026-12-08T11:24:21Z"
                      }
                    },
                    {
                      "stops_at": {
-                       "lte": "2026-12-08T12:50:34Z"
+                       "lte": "2026-12-11T11:24:21Z"
                      }
                    }
                  ]
@@ -398,10 +398,10 @@ This request accepts the following includes:
         "archived_at": null,
         "planning_type": "order",
         "quantity": 1,
-        "starts_at": "1976-08-10T00:52:01.000000+00:00",
-        "stops_at": "1976-09-09T00:52:01.000000+00:00",
-        "reserved_from": "1976-08-10T00:52:01.000000+00:00",
-        "reserved_till": "1976-09-09T00:52:01.000000+00:00",
+        "starts_at": "1976-08-07T02:18:01.000000+00:00",
+        "stops_at": "1976-09-06T02:18:01.000000+00:00",
+        "reserved_from": "1976-08-07T02:18:01.000000+00:00",
+        "reserved_till": "1976-09-06T02:18:01.000000+00:00",
         "reserved": true,
         "status": "reserved",
         "started": 0,
