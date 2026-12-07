@@ -22,13 +22,18 @@ Check each individual operation to see which relations can be included as a side
 
  Name | Description
 -- | --
+`counted_at` | **datetime** `readonly`<br>When the texts were last counted. Read-only. 
 `created_at` | **datetime** `readonly`<br>When the resource was created.
 `id` | **uuid** `readonly`<br>Primary key.
 `identifier` | **string** `readonly-after-create`<br>The locale code of the language: an ISO 639-1 code such as `sv`, or a regional variant such as `pt_BR`. Right-to-left languages are not offered. Can only be set on create. 
 `name` | **string** <br>The display name of the language. Defaults to the English name of the locale. 
 `published` | **boolean** <br>Whether the language is available in the store. 
 `review_count` | **integer** `readonly` `extra`<br>How many of the language's own texts ask for review: custom translations saved against English that changed since, and merchant content whose source changed since. Read-only. 
+`total_texts` | **integer** `readonly`<br>How many merchant texts the AI translates into the language, as last counted. Empty for the default store language and until the first count. Read-only. 
+`translation_status` | **string** `readonly` `extra`<br>Where the AI is with the language's texts: `translating`, `paused` while texts wait without credits, or `done`. Empty until the texts are counted. Asking for it counts the texts again in the background, after which `counted_at` moves on. Read-only. 
 `updated_at` | **datetime** `readonly`<br>When the resource was last updated.
+`waiting_texts` | **integer** `readonly`<br>How many of those texts wait for a translation: without one, or with an AI translation whose source changed since. Read-only. 
+`waiting_words` | **integer** `readonly`<br>The words of the waiting texts, which is what translating them costs in credits. Read-only. 
 
 
 ## List languages
@@ -54,7 +59,11 @@ Check each individual operation to see which relations can be included as a side
           "updated_at": "2028-03-19T02:52:00.000000+00:00",
           "identifier": "en",
           "name": "English",
-          "published": false
+          "published": false,
+          "total_texts": null,
+          "waiting_texts": null,
+          "waiting_words": null,
+          "counted_at": null
         },
         "relationships": {}
       }
@@ -73,7 +82,7 @@ This request accepts the following parameters:
 
 Name | Description
 -- | --
-`extra_fields[]` | **array** <br>List of comma separated fields to include in addition to the default fields. `?extra_fields[languages]=review_count`
+`extra_fields[]` | **array** <br>List of comma separated fields to include in addition to the default fields. `?extra_fields[languages]=review_count,translation_status`
 `fields[]` | **array** <br>List of comma separated fields to include instead of the default fields. `?fields[languages]=created_at,updated_at,identifier`
 `filter` | **hash** <br>The filters to apply `?filter[attribute][eq]=value`
 `include` | **string** <br>List of comma seperated relationships to sideload. `?include=translations`
@@ -138,7 +147,11 @@ This request accepts the following includes:
         "updated_at": "2022-06-17T04:06:04.000000+00:00",
         "identifier": "en",
         "name": "English",
-        "published": false
+        "published": false,
+        "total_texts": null,
+        "waiting_texts": null,
+        "waiting_words": null,
+        "counted_at": null
       },
       "relationships": {
         "translations": {
@@ -181,7 +194,7 @@ This request accepts the following parameters:
 
 Name | Description
 -- | --
-`extra_fields[]` | **array** <br>List of comma separated fields to include in addition to the default fields. `?extra_fields[languages]=review_count`
+`extra_fields[]` | **array** <br>List of comma separated fields to include in addition to the default fields. `?extra_fields[languages]=review_count,translation_status`
 `fields[]` | **array** <br>List of comma separated fields to include instead of the default fields. `?fields[languages]=created_at,updated_at,identifier`
 `include` | **string** <br>List of comma seperated relationships to sideload. `?include=translations`
 
@@ -227,7 +240,11 @@ This request accepts the following includes:
         "updated_at": "2014-05-14T01:55:05.000000+00:00",
         "identifier": "nl",
         "name": "Dutch",
-        "published": true
+        "published": true,
+        "total_texts": null,
+        "waiting_texts": null,
+        "waiting_words": null,
+        "counted_at": null
       },
       "relationships": {}
     },
@@ -245,7 +262,7 @@ This request accepts the following parameters:
 
 Name | Description
 -- | --
-`extra_fields[]` | **array** <br>List of comma separated fields to include in addition to the default fields. `?extra_fields[languages]=review_count`
+`extra_fields[]` | **array** <br>List of comma separated fields to include in addition to the default fields. `?extra_fields[languages]=review_count,translation_status`
 `fields[]` | **array** <br>List of comma separated fields to include instead of the default fields. `?fields[languages]=created_at,updated_at,identifier`
 `include` | **string** <br>List of comma seperated relationships to sideload. `?include=translations`
 
@@ -302,7 +319,11 @@ This request accepts the following includes:
         "updated_at": "2019-08-26T14:12:00.000000+00:00",
         "identifier": "nl",
         "name": "Dutch",
-        "published": true
+        "published": true,
+        "total_texts": null,
+        "waiting_texts": null,
+        "waiting_words": null,
+        "counted_at": null
       },
       "relationships": {}
     },
@@ -320,7 +341,7 @@ This request accepts the following parameters:
 
 Name | Description
 -- | --
-`extra_fields[]` | **array** <br>List of comma separated fields to include in addition to the default fields. `?extra_fields[languages]=review_count`
+`extra_fields[]` | **array** <br>List of comma separated fields to include in addition to the default fields. `?extra_fields[languages]=review_count,translation_status`
 `fields[]` | **array** <br>List of comma separated fields to include instead of the default fields. `?fields[languages]=created_at,updated_at,identifier`
 `include` | **string** <br>List of comma seperated relationships to sideload. `?include=translations`
 
@@ -368,7 +389,11 @@ This request accepts the following includes:
         "updated_at": "2015-06-05T01:05:00.000000+00:00",
         "identifier": "nl",
         "name": "Dutch",
-        "published": false
+        "published": false,
+        "total_texts": null,
+        "waiting_texts": null,
+        "waiting_words": null,
+        "counted_at": null
       },
       "relationships": {}
     },
@@ -386,7 +411,7 @@ This request accepts the following parameters:
 
 Name | Description
 -- | --
-`extra_fields[]` | **array** <br>List of comma separated fields to include in addition to the default fields. `?extra_fields[languages]=review_count`
+`extra_fields[]` | **array** <br>List of comma separated fields to include in addition to the default fields. `?extra_fields[languages]=review_count,translation_status`
 `fields[]` | **array** <br>List of comma separated fields to include instead of the default fields. `?fields[languages]=created_at,updated_at,identifier`
 `include` | **string** <br>List of comma seperated relationships to sideload. `?include=translations`
 
