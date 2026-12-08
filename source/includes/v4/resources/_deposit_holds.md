@@ -95,7 +95,6 @@ This request accepts the following includes:
     <code>deposit_line</code>
     <ul>
       <li><code>tax_category</code></li>
-      <li><code>tax_values</code></li>
     </ul>
   </li>
   <li>

@@ -152,7 +152,7 @@ This request accepts the following parameters:
 Name | Description
 -- | --
 `fields[]` | **array** <br>List of comma separated fields to include instead of the default fields. `?fields[publications]=created_at,updated_at,published_at`
-`include` | **string** <br>List of comma seperated relationships to sideload. `?include=theme,assets`
+`include` | **string** <br>List of comma seperated relationships to sideload. `?include=theme`
 
 
 ### Request body
@@ -169,7 +169,6 @@ Name | Description
 This request accepts the following includes:
 
 <ul>
-  <li><code>assets</code></li>
   <li><code>theme</code></li>
 </ul>
 

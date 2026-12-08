@@ -102,7 +102,7 @@ This request accepts the following parameters:
 Name | Description
 -- | --
 `fields[]` | **array** <br>List of comma separated fields to include instead of the default fields. `?fields[product_group_duplications]=name,description,collections`
-`include` | **string** <br>List of comma seperated relationships to sideload. `?include=barcode,inventory_levels,photo`
+`include` | **string** <br>List of comma seperated relationships to sideload. `?include=original_product_group,new_product_group`
 
 
 ### Request body
@@ -130,18 +130,7 @@ Name | Description
 This request accepts the following includes:
 
 <ul>
-  <li><code>barcode</code></li>
-  <li><code>inventory_levels</code></li>
   <li><code>new_product_group</code></li>
   <li><code>original_product_group</code></li>
-  <li><code>photo</code></li>
-  <li>
-    <code>price_structure</code>
-    <ul>
-      <li><code>price_tiles</code></li>
-    </ul>
-  </li>
-  <li><code>properties</code></li>
-  <li><code>tax_category</code></li>
 </ul>
 

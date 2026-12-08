@@ -25,6 +25,7 @@ A company holds information and configuration about an account.
 `country` | **string** <br>Country. 
 `country_code` | **string** <br>Two-letter country code (ISO 3166-1 alpha-2). 
 `created_at` | **datetime** `readonly`<br>When the resource was created.
+`credit_balance` | **integer** `readonly` `extra`<br>The credits left for AI translations; 0 while spends have gone past them. Only returned when asked for with `extra_fields`. 
 `currency` | **string** <br>Currency of the company. 
 `custom_domain` | **string** <br>Custom domain to use for hosted store and checkout. 
 `custom_domain_validation` | **hash** <br>Validation details for the custom domain. 
@@ -57,6 +58,7 @@ A company holds information and configuration about an account.
 `shop_theme_id` | **uuid** <br>ID of installed shop theme. 
 `shop_theme_published` | **boolean** `readonly`<br>Whether the installed shop theme has been published. When `true`, the website-builder theme is rendered to storefront visitors. When `false`, the storefront falls back to the default booking-page theme. 
 `slug` | **string** `readonly`<br>Company's slug, the part of the domain name before `booqable.com`. 
+`starter_credits` | **integer** `readonly` `extra` `nullable`<br>The credits the company gets the first time Translate automatically is turned on; empty once it got them. Only returned when asked for with `extra_fields`. 
 `subscription` | **hash** `readonly` `extra`<br>Details about the subscription. 
 `tenant_token` | **string** `readonly`<br>Public identifier used as the directory prefix of upload URLs. Must not be treated as a secret. 
 `third_party_id` | **string** <br>ID used for third party tools. 
@@ -137,7 +139,7 @@ A company holds information and configuration about an account.
         "shop_theme_id": null,
         "shop_theme_published": false,
         "installed_online_store": false,
-        "tenant_token": "TyrNHtUARyA4nw6f9ePXix3V",
+        "tenant_token": "aA7HAAvqB9X9YMFYJD8Hkp3F",
         "pending_subscription": false,
         "address": "Netherlands",
         "main_address": null,
@@ -159,7 +161,7 @@ This request accepts the following parameters:
 
 Name | Description
 -- | --
-`extra_fields[]` | **array** <br>List of comma separated fields to include in addition to the default fields. `?extra_fields[companies]=subscription`
+`extra_fields[]` | **array** <br>List of comma separated fields to include in addition to the default fields. `?extra_fields[companies]=credit_balance,starter_credits,subscription`
 `fields[]` | **array** <br>List of comma separated fields to include instead of the default fields. `?fields[companies]=created_at,updated_at,name`
 
 
@@ -352,7 +354,7 @@ This request accepts the following parameters:
 
 Name | Description
 -- | --
-`extra_fields[]` | **array** <br>List of comma separated fields to include in addition to the default fields. `?extra_fields[companies]=subscription`
+`extra_fields[]` | **array** <br>List of comma separated fields to include in addition to the default fields. `?extra_fields[companies]=credit_balance,starter_credits,subscription`
 `fields[]` | **array** <br>List of comma separated fields to include instead of the default fields. `?fields[companies]=created_at,updated_at,name`
 
 
@@ -435,7 +437,7 @@ This request does not accept any includes
         "shop_theme_id": null,
         "shop_theme_published": false,
         "installed_online_store": false,
-        "tenant_token": "EkGR4jXJoswxwd5RLTGk635b",
+        "tenant_token": "52j1UwrMnp5ZAYP6tw6wDx9y",
         "pending_subscription": false,
         "address": "Netherlands",
         "main_address": null,
@@ -457,7 +459,7 @@ This request accepts the following parameters:
 
 Name | Description
 -- | --
-`extra_fields[]` | **array** <br>List of comma separated fields to include in addition to the default fields. `?extra_fields[companies]=subscription`
+`extra_fields[]` | **array** <br>List of comma separated fields to include in addition to the default fields. `?extra_fields[companies]=credit_balance,starter_credits,subscription`
 `fields[]` | **array** <br>List of comma separated fields to include instead of the default fields. `?fields[companies]=created_at,updated_at,name`
 
 

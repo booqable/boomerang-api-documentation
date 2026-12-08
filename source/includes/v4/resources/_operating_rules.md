@@ -380,8 +380,8 @@ This request does not accept any includes
            "attributes": {
              "data": {
                "away": {
-                 "from": "2010-01-01",
-                 "till": "2011-10-02"
+                 "from": "2009-12-31",
+                 "till": "2011-10-01"
                }
              }
            }
@@ -402,8 +402,8 @@ This request does not accept any includes
         "data_type": "away",
         "data": {
           "away": {
-            "from": "2010-01-01",
-            "till": "2011-10-02"
+            "from": "2009-12-31",
+            "till": "2011-10-01"
           }
         }
       }

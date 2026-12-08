@@ -173,7 +173,7 @@ This request accepts the following parameters:
 Name | Description
 -- | --
 `fields[]` | **array** <br>List of comma separated fields to include instead of the default fields. `?fields[signatures]=created_at,updated_at,first_name`
-`include` | **string** <br>List of comma seperated relationships to sideload. `?include=document,order,customer`
+`include` | **string** <br>List of comma seperated relationships to sideload. `?include=document`
 
 
 ### Request body
@@ -197,7 +197,6 @@ Name | Description
 This request accepts the following includes:
 
 <ul>
-  <li><code>customer</code></li>
   <li>
     <code>document</code>
     <ul>
@@ -205,6 +204,5 @@ This request accepts the following includes:
       <li><code>order</code></li>
     </ul>
   </li>
-  <li><code>order</code></li>
 </ul>
 

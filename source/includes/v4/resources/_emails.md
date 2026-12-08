@@ -78,9 +78,9 @@ Check each individual operation to see which relations can be included as a side
           "has_error": false,
           "sent": false,
           "document_ids": [],
+          "email_template_id": null,
           "order_id": null,
           "customer_id": "878c23b8-3fa0-44b1-856f-7fd95560fabc",
-          "email_template_id": null,
           "employee_id": null
         },
         "relationships": {}
@@ -115,9 +115,9 @@ Check each individual operation to see which relations can be included as a side
           "has_error": false,
           "sent": false,
           "document_ids": [],
+          "email_template_id": null,
           "order_id": "f97ca4a9-7d59-46d9-8df1-6cc7dae11393",
           "customer_id": "659dbd01-2c4c-42b8-890e-afe1f60d29ec",
-          "email_template_id": null,
           "employee_id": null
         },
         "relationships": {}
@@ -223,9 +223,9 @@ This request accepts the following includes:
         "has_error": false,
         "sent": false,
         "document_ids": [],
+        "email_template_id": null,
         "order_id": "4b2e6043-c307-4b1c-8f2d-872b85d20fc4",
         "customer_id": "c504d320-966c-4b0d-88fb-9490bc6483e5",
-        "email_template_id": null,
         "employee_id": "b308505b-b1cb-485c-8d0e-7d937d2f38a5"
       },
       "relationships": {}
@@ -276,9 +276,9 @@ This request accepts the following includes:
           "50671ff8-1979-4d54-870d-6be618a45e02",
           "65e1703c-23b4-4308-8060-dd2907fc31f1"
         ],
+        "email_template_id": null,
         "order_id": "d5ff0679-a951-40b3-8992-5e24d9d1fed6",
         "customer_id": null,
-        "email_template_id": null,
         "employee_id": "f079a7d1-a859-4ce4-8eba-2bfb94e6368b"
       },
       "relationships": {}
@@ -322,9 +322,9 @@ This request accepts the following includes:
         "has_error": false,
         "sent": false,
         "document_ids": [],
+        "email_template_id": "9b479f1c-f504-4326-82f2-03e10f8610a5",
         "order_id": "98e52620-64f4-4a5f-8c97-d0f8c805356a",
         "customer_id": null,
-        "email_template_id": "9b479f1c-f504-4326-82f2-03e10f8610a5",
         "employee_id": "5ce314b7-cf2f-473c-8d7f-325e488fb7a4"
       },
       "relationships": {}

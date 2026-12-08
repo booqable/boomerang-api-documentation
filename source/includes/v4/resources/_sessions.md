@@ -161,7 +161,7 @@ Check each individual operation to see which relations can be included as a side
           "shop_theme_id": null,
           "shop_theme_published": false,
           "installed_online_store": false,
-          "tenant_token": "sSn5kKzowiGb2JjNB2WYkUph",
+          "tenant_token": "uXJUXy45jB7Co9zD8U9oMdCz",
           "pending_subscription": false,
           "address": "Netherlands",
           "main_address": null,
@@ -325,7 +325,7 @@ Check each individual operation to see which relations can be included as a side
           "website_bo_eligible": false,
           "avatar_url": null,
           "large_avatar_url": null,
-          "third_party_id": "88189003-4480-4a2a-89b0-a54b3dbb89fe-1796642682"
+          "third_party_id": "88189003-4480-4a2a-89b0-a54b3dbb89fe-1796719023"
         }
       },
       {
@@ -428,6 +428,7 @@ Check each individual operation to see which relations can be included as a side
             "require_delivery_address_when_selecting_rental_period": true,
             "delivery_country_names": [],
             "website": null,
+            "embed_origins": [],
             "checkout_background_color": "#F3F3F3",
             "checkout_scripts": "",
             "google_analytics_id": null,
