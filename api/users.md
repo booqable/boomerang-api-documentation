@@ -199,7 +199,7 @@ This request accepts the following parameters:
 Name | Description
 -- | --
 `fields[]` | **array** <br>List of comma separated fields to include instead of the default fields. `?fields[users]=created_at,updated_at,first_name`
-`include` | **string** <br>List of comma seperated relationships to sideload. `?include=customer,disabled_by,notes`
+`include` | **string** <br>List of comma seperated relationships to sideload. `?include=customer,notes`
 
 
 ### Includes
@@ -208,7 +208,6 @@ This request accepts the following includes:
 
 <ul>
   <li><code>customer</code></li>
-  <li><code>disabled_by</code></li>
   <li><code>notes</code></li>
 </ul>
 
@@ -269,7 +268,7 @@ This request accepts the following parameters:
 Name | Description
 -- | --
 `fields[]` | **array** <br>List of comma separated fields to include instead of the default fields. `?fields[users]=created_at,updated_at,first_name`
-`include` | **string** <br>List of comma seperated relationships to sideload. `?include=customer,disabled_by,notes`
+`include` | **string** <br>List of comma seperated relationships to sideload. `?include=customer,notes`
 
 
 ### Request body
@@ -292,7 +291,6 @@ This request accepts the following includes:
 
 <ul>
   <li><code>customer</code></li>
-  <li><code>disabled_by</code></li>
   <li><code>notes</code></li>
 </ul>
 
@@ -351,7 +349,7 @@ This request accepts the following parameters:
 Name | Description
 -- | --
 `fields[]` | **array** <br>List of comma separated fields to include instead of the default fields. `?fields[users]=created_at,updated_at,first_name`
-`include` | **string** <br>List of comma seperated relationships to sideload. `?include=customer,disabled_by,notes`
+`include` | **string** <br>List of comma seperated relationships to sideload. `?include=customer,notes`
 
 
 ### Request body
@@ -374,7 +372,6 @@ This request accepts the following includes:
 
 <ul>
   <li><code>customer</code></li>
-  <li><code>disabled_by</code></li>
   <li><code>notes</code></li>
 </ul>
 
@@ -433,7 +430,7 @@ This request accepts the following parameters:
 Name | Description
 -- | --
 `fields[]` | **array** <br>List of comma separated fields to include instead of the default fields. `?fields[users]=created_at,updated_at,first_name`
-`include` | **string** <br>List of comma seperated relationships to sideload. `?include=customer,disabled_by,notes`
+`include` | **string** <br>List of comma seperated relationships to sideload. `?include=customer,notes`
 
 
 ### Request body
@@ -456,7 +453,6 @@ This request accepts the following includes:
 
 <ul>
   <li><code>customer</code></li>
-  <li><code>disabled_by</code></li>
   <li><code>notes</code></li>
 </ul>
 
@@ -515,7 +511,7 @@ This request accepts the following parameters:
 Name | Description
 -- | --
 `fields[]` | **array** <br>List of comma separated fields to include instead of the default fields. `?fields[users]=created_at,updated_at,first_name`
-`include` | **string** <br>List of comma seperated relationships to sideload. `?include=customer,disabled_by,notes`
+`include` | **string** <br>List of comma seperated relationships to sideload. `?include=customer,notes`
 
 
 ### Request body
@@ -538,7 +534,6 @@ This request accepts the following includes:
 
 <ul>
   <li><code>customer</code></li>
-  <li><code>disabled_by</code></li>
   <li><code>notes</code></li>
 </ul>
 

@@ -153,18 +153,11 @@ This request accepts the following parameters:
 Name | Description
 -- | --
 `fields[]` | **array** <br>List of comma separated fields to include instead of the default fields. `?fields[email_templates]=created_at,updated_at,name`
-`include` | **string** <br>List of comma seperated relationships to sideload. `?include=emails`
 
 
 ### Includes
 
-This request accepts the following includes:
-
-<ul>
-  <li><code>emails</code></li>
-</ul>
-
-
+This request does not accept any includes
 ## Create an email template
 
 
