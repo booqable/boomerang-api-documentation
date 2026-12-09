@@ -27,6 +27,10 @@ following values:
   The orders that would be affected by the shortage can be found in
   either `meta.blocking[0].order_ids` or `meta.warning[0].order_ids`.
 
+- `negative_stock`
+  The stock item has not been archived because its location would not
+  have enough stock left while it is archived.
+
 ## Relationships
 Name | Description
 -- | --
