@@ -152,6 +152,7 @@ Check each individual operation to see which relations can be included as a side
           "continent": null,
           "custom_domain": null,
           "custom_domain_validation": null,
+          "store_custom_domain": null,
           "custom_email": null,
           "custom_email_validation": null,
           "development": false,
@@ -161,7 +162,7 @@ Check each individual operation to see which relations can be included as a side
           "shop_theme_id": null,
           "shop_theme_published": false,
           "installed_online_store": false,
-          "tenant_token": "2b38pqUDzvFas5vEXFsSJCc2",
+          "tenant_token": "CywWL2UJ8AbvVeYB2ZURrEpw",
           "pending_subscription": false,
           "address": "Netherlands",
           "main_address": null,
@@ -226,7 +227,6 @@ Check each individual operation to see which relations can be included as a side
               "manual_email_templates",
               "cross_sell",
               "advanced_pricing",
-              "automations",
               "prevent_last_minute_reservations",
               "customer_discount_percentage",
               "product_security_deposit",
@@ -242,9 +242,9 @@ Check each individual operation to see which relations can be included as a side
               "roi_reports",
               "company_performance_report",
               "esignatures",
-              "public_order_page",
               "api",
               "address_autocomplete",
+              "automations",
               "product_shortage_limits",
               "remove_powered_by",
               "activity_logs",
@@ -325,7 +325,7 @@ Check each individual operation to see which relations can be included as a side
           "website_bo_eligible": false,
           "avatar_url": null,
           "large_avatar_url": null,
-          "third_party_id": "88189003-4480-4a2a-89b0-a54b3dbb89fe-1796801033"
+          "third_party_id": "88189003-4480-4a2a-89b0-a54b3dbb89fe-1796909326"
         }
       },
       {
@@ -439,7 +439,6 @@ Check each individual operation to see which relations can be included as a side
           "user": {
             "auth_enabled": false,
             "allow_signup": true,
-            "captcha_enabled": false,
             "allow_guest_checkout": true,
             "require_login_to_browse": false,
             "require_verification": true
