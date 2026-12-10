@@ -59,6 +59,7 @@ A company holds information and configuration about an account.
 `shop_theme_published` | **boolean** `readonly`<br>Whether the installed shop theme has been published. When `true`, the website-builder theme is rendered to storefront visitors. When `false`, the storefront falls back to the default booking-page theme. 
 `slug` | **string** `readonly`<br>Company's slug, the part of the domain name before `booqable.com`. 
 `starter_credits` | **integer** `readonly` `extra` `nullable`<br>The credits the company gets the first time Translate automatically is turned on; empty once it got them. Only returned when asked for with `extra_fields`. 
+`store_custom_domain` | **string** `readonly` `nullable`<br>The domain the online store is served on. It is the `custom_domain` when the plan includes custom domains, and `null` otherwise. 
 `subscription` | **hash** `readonly` `extra`<br>Details about the subscription. 
 `tenant_token` | **string** `readonly`<br>Public identifier used as the directory prefix of upload URLs. Must not be treated as a secret. 
 `third_party_id` | **string** <br>ID used for third party tools. 
@@ -130,6 +131,7 @@ A company holds information and configuration about an account.
         "continent": null,
         "custom_domain": null,
         "custom_domain_validation": null,
+        "store_custom_domain": null,
         "custom_email": null,
         "custom_email_validation": null,
         "development": false,
@@ -139,7 +141,7 @@ A company holds information and configuration about an account.
         "shop_theme_id": null,
         "shop_theme_published": false,
         "installed_online_store": false,
-        "tenant_token": "fmfKsVfpUybFDw3PCpGpoFEP",
+        "tenant_token": "gvBmq9TWtQGpNYufNPUNfnY5",
         "pending_subscription": false,
         "address": "Netherlands",
         "main_address": null,
@@ -279,7 +281,6 @@ Name | Description
             "manual_email_templates",
             "cross_sell",
             "advanced_pricing",
-            "automations",
             "prevent_last_minute_reservations",
             "customer_discount_percentage",
             "product_security_deposit",
@@ -295,9 +296,9 @@ Name | Description
             "roi_reports",
             "company_performance_report",
             "esignatures",
-            "public_order_page",
             "api",
             "address_autocomplete",
+            "automations",
             "product_shortage_limits",
             "remove_powered_by",
             "activity_logs",
@@ -428,6 +429,7 @@ This request does not accept any includes
         "continent": null,
         "custom_domain": null,
         "custom_domain_validation": null,
+        "store_custom_domain": null,
         "custom_email": null,
         "custom_email_validation": null,
         "development": false,
@@ -437,7 +439,7 @@ This request does not accept any includes
         "shop_theme_id": null,
         "shop_theme_published": false,
         "installed_online_store": false,
-        "tenant_token": "7f7jW14wjXPjABbLKVEEh2r1",
+        "tenant_token": "LLrqMT3mvoDiivmprX9449e8",
         "pending_subscription": false,
         "address": "Netherlands",
         "main_address": null,
