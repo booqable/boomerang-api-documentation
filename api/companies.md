@@ -28,7 +28,8 @@ A company holds information and configuration about an account.
 `credit_balance` | **integer** `readonly` `extra`<br>The credits left for AI translations; 0 while spends have gone past them. Only returned when asked for with `extra_fields`. 
 `currency` | **string** <br>Currency of the company. 
 `custom_domain` | **string** <br>Custom domain to use for hosted store and checkout. 
-`custom_domain_validation` | **hash** <br>Validation details for the custom domain. 
+`custom_domain_validation` | **hash** `readonly`<br>Validation details for the custom domain. 
+`custom_domain_verified` | **boolean** `readonly`<br>Whether every host the `custom_domain` needs answered: the domain itself and, for a root domain, its `www` host. 
 `custom_email` | **string** <br>Email address the company wants to send emails from. It is only used once the domain is authenticated; until then, emails fall back to Booqable's sending domain. 
 `custom_email_validation` | **hash** `readonly`<br>Ownership, DKIM and Return-Path records for the custom email domain and their verification status. 
 `default_store_language` | **string** <br>Language the online store falls back to when the visitor's browser language is not available.<br>A locale such as `nl`, with a region where it matters, such as `pt_BR`. 
@@ -131,6 +132,7 @@ A company holds information and configuration about an account.
         "continent": null,
         "custom_domain": null,
         "custom_domain_validation": null,
+        "custom_domain_verified": false,
         "store_custom_domain": null,
         "custom_email": null,
         "custom_email_validation": null,
@@ -141,7 +143,7 @@ A company holds information and configuration about an account.
         "shop_theme_id": null,
         "shop_theme_published": false,
         "installed_online_store": false,
-        "tenant_token": "gvBmq9TWtQGpNYufNPUNfnY5",
+        "tenant_token": "WAKhkTqg89NFah4BRwzc2dSx",
         "pending_subscription": false,
         "address": "Netherlands",
         "main_address": null,
@@ -429,6 +431,7 @@ This request does not accept any includes
         "continent": null,
         "custom_domain": null,
         "custom_domain_validation": null,
+        "custom_domain_verified": false,
         "store_custom_domain": null,
         "custom_email": null,
         "custom_email_validation": null,
@@ -439,7 +442,7 @@ This request does not accept any includes
         "shop_theme_id": null,
         "shop_theme_published": false,
         "installed_online_store": false,
-        "tenant_token": "LLrqMT3mvoDiivmprX9449e8",
+        "tenant_token": "4YtTHxD1mBrdYefzYYXetc25",
         "pending_subscription": false,
         "address": "Netherlands",
         "main_address": null,
@@ -487,7 +490,6 @@ Name | Description
 `data[attributes][country_code]` | **string** <br>Two-letter country code (ISO 3166-1 alpha-2). 
 `data[attributes][currency]` | **string** <br>Currency of the company. 
 `data[attributes][custom_domain]` | **string** <br>Custom domain to use for hosted store and checkout. 
-`data[attributes][custom_domain_validation]` | **hash** <br>Validation details for the custom domain. 
 `data[attributes][custom_email]` | **string** <br>Email address the company wants to send emails from. It is only used once the domain is authenticated; until then, emails fall back to Booqable's sending domain. 
 `data[attributes][default_store_language]` | **string** <br>Language the online store falls back to when the visitor's browser language is not available.<br>A locale such as `nl`, with a region where it matters, such as `pt_BR`. 
 `data[attributes][default_timezone]` | **string** <br>Company's default timezone.<br>Rental dates and other local timestamps are stored as the date and time at the company's location and are not rewritten when the time zone changes. Only how "now" is interpreted changes, for example for preventing last-minute reservations (`use_order_lag_time`), opening hours, report periods and dates on documents. See [Dates and time zones](https://developers.booqable.com/v4.html#dates-and-time-zones). 
