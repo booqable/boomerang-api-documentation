@@ -152,7 +152,10 @@ Check each individual operation to see which relations can be included as a side
           "continent": null,
           "custom_domain": null,
           "custom_domain_validation": null,
+          "custom_domain_owned": false,
           "custom_domain_verified": false,
+          "custom_domain_ownership_host": null,
+          "custom_domain_ownership_value": null,
           "store_custom_domain": null,
           "custom_email": null,
           "custom_email_validation": null,
@@ -163,7 +166,7 @@ Check each individual operation to see which relations can be included as a side
           "shop_theme_id": null,
           "shop_theme_published": false,
           "installed_online_store": false,
-          "tenant_token": "dZCRGFEsxYRkb2mXax2LNp7s",
+          "tenant_token": "PVi1sHHspxxiFBmgvtJCKwYF",
           "pending_subscription": false,
           "address": "Netherlands",
           "main_address": null,
@@ -326,7 +329,7 @@ Check each individual operation to see which relations can be included as a side
           "website_bo_eligible": false,
           "avatar_url": null,
           "large_avatar_url": null,
-          "third_party_id": "88189003-4480-4a2a-89b0-a54b3dbb89fe-1797253449"
+          "third_party_id": "88189003-4480-4a2a-89b0-a54b3dbb89fe-1797327137"
         }
       },
       {

@@ -48,8 +48,8 @@ Fetches a list of active (unarchived) Stripe accounts for the company. Only acti
           "updated_at": "2018-04-02T22:03:02.000000+00:00",
           "account_id": "acct_1234567890",
           "email": "stripe@example.com",
-          "domain_id": "pmd_1234567890_#<#<Class:0x00007f08aeba1c20>:0x00007f08a9b03160>",
-          "domain_name": "example#<#<Class:0x00007f08aeba1c20>:0x00007f08a9b03160>.com",
+          "domain_id": "pmd_1234567890_#<#<Class:0x00007f3c81018848>:0x00007f3c833b6ef8>",
+          "domain_name": "example#<#<Class:0x00007f3c81018848>:0x00007f3c833b6ef8>.com",
           "publishable_key": "pk_test_12345"
         }
       }
@@ -126,8 +126,8 @@ Fetches a single Stripe account by its ID. Only active (unarchived) accounts can
         "updated_at": "2017-11-15T08:20:00.000000+00:00",
         "account_id": "acct_1234567890",
         "email": "stripe@example.com",
-        "domain_id": "pmd_1234567890_#<#<Class:0x00007f08aeba1c20>:0x00007f08a9a2a568>",
-        "domain_name": "example#<#<Class:0x00007f08aeba1c20>:0x00007f08a9a2a568>.com",
+        "domain_id": "pmd_1234567890_#<#<Class:0x00007f3c81018848>:0x00007f3c837a8e80>",
+        "domain_name": "example#<#<Class:0x00007f3c81018848>:0x00007f3c837a8e80>.com",
         "publishable_key": "pk_test_12345"
       }
     },
@@ -172,11 +172,11 @@ Disconnects a Stripe account. This prevents it from being used for new payments 
       "attributes": {
         "created_at": "2026-03-06T20:52:03.000000+00:00",
         "updated_at": "2026-03-06T20:52:03.000000+00:00",
-        "account_id": "acct_1234567890_#<#<Class:0x00007f08aeba1c20>:0x00007f08a7cb2f30>",
-        "email": "stripe_#<#<Class:0x00007f08aeba1c20>:0x00007f08a7cb2f30>@example.com",
-        "domain_id": "pmd_1234567890_#<#<Class:0x00007f08aeba1c20>:0x00007f08a7cb2f30>",
-        "domain_name": "example#<#<Class:0x00007f08aeba1c20>:0x00007f08a7cb2f30>.com",
-        "publishable_key": "pk_test_1234567890_#<#<Class:0x00007f08aeba1c20>:0x00007f08a7cb2f30>"
+        "account_id": "acct_1234567890_#<#<Class:0x00007f3c81018848>:0x00007f3c839e3768>",
+        "email": "stripe_#<#<Class:0x00007f3c81018848>:0x00007f3c839e3768>@example.com",
+        "domain_id": "pmd_1234567890_#<#<Class:0x00007f3c81018848>:0x00007f3c839e3768>",
+        "domain_name": "example#<#<Class:0x00007f3c81018848>:0x00007f3c839e3768>.com",
+        "publishable_key": "pk_test_1234567890_#<#<Class:0x00007f3c81018848>:0x00007f3c839e3768>"
       }
     },
     "meta": {}
