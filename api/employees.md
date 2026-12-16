@@ -32,7 +32,7 @@ and accounting, it wouldn't need to manage your products and stock levels.
 `id` | **uuid** `readonly`<br>Primary key.
 `large_avatar_url` | **string** `readonly` `nullable`<br>Url to avatar (Large). 
 `lastname` | **string** <br>Last name of the employee. 
-`locale` | **enum** <br>Locale of the employee, used as application locale. One of: `en`, `nl`, `es`, `de`, `fr`, `pt`, `pt_BR`, `it`, `pl`. 
+`locale` | **enum** <br>Locale of the employee, used as application locale. One of: `en`, `nl`, `es`, `de`, `fr`, `pt`, `pt_BR`, `it`, `pl`, `da`, `no`, `sv`, `fi`. 
 `name` | **string** `readonly`<br>Full name of the employee. 
 `owner` | **boolean** <br>Whether this employee is the account owner. 
 `password` | **string** `writeonly`<br>Set a new password. 
@@ -68,7 +68,7 @@ and accounting, it wouldn't need to manage your products and stock levels.
         "type": "employees",
         "attributes": {
           "created_at": "2021-09-07T07:00:00.000000+00:00",
-          "updated_at": "2025-06-01T06:58:00.000000+00:00",
+          "updated_at": "2025-06-02T04:08:00.000000+00:00",
           "name": "John Doe",
           "firstname": "John",
           "lastname": "Doe",
@@ -259,7 +259,7 @@ This request does not accept any includes
       "type": "employees",
       "attributes": {
         "created_at": "2016-10-03T04:30:00.000000+00:00",
-        "updated_at": "2023-08-27T19:28:00.000000+00:00",
+        "updated_at": "2023-08-28T16:38:00.000000+00:00",
         "name": "Jane Doe",
         "firstname": "Jane",
         "lastname": "Doe",
@@ -324,7 +324,7 @@ This request does not accept any includes
       "type": "employees",
       "attributes": {
         "created_at": "2014-10-16T17:49:01.000000+00:00",
-        "updated_at": "2021-09-09T08:47:01.000000+00:00",
+        "updated_at": "2021-09-10T05:57:01.000000+00:00",
         "name": "John Doe",
         "firstname": "John",
         "lastname": "Doe",
@@ -392,7 +392,7 @@ This request does not accept any includes
       "type": "employees",
       "attributes": {
         "created_at": "2027-04-16T02:37:01.000000+00:00",
-        "updated_at": "2034-03-09T17:35:01.000000+00:00",
+        "updated_at": "2034-03-10T14:45:01.000000+00:00",
         "name": "John Doe",
         "firstname": "John",
         "lastname": "Doe",
@@ -446,7 +446,7 @@ Name | Description
 `data[attributes][email]` | **string** <br>Employee's e-mail address. 
 `data[attributes][firstname]` | **string** <br>First name of the employee. 
 `data[attributes][lastname]` | **string** <br>Last name of the employee. 
-`data[attributes][locale]` | **enum** <br>Locale of the employee, used as application locale. One of: `en`, `nl`, `es`, `de`, `fr`, `pt`, `pt_BR`, `it`, `pl`. 
+`data[attributes][locale]` | **enum** <br>Locale of the employee, used as application locale. One of: `en`, `nl`, `es`, `de`, `fr`, `pt`, `pt_BR`, `it`, `pl`, `da`, `no`, `sv`, `fi`. 
 `data[attributes][owner]` | **boolean** <br>Whether this employee is the account owner. 
 `data[attributes][password]` | **string** <br>Set a new password. 
 `data[attributes][password_confirmation]` | **string** <br>Confirm new password. 
