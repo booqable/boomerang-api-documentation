@@ -25,6 +25,7 @@ Check each individual operation to see which relations can be included as a side
 `id` | **uuid** `readonly`<br>Primary key.
 `identifier` | **string** <br>Unique identifier for this carrier. 
 `import_only` | **boolean** <br>Whether this carrier only marks its locations as delivery locations for orders the app imports, such as a sales channel that prices shipping itself. The online store never offers delivery through it or asks it for rates. 
+`rate_texts` | **array** <br>The name and description of every rate the app offers, so customers can read them in the language of their choice at checkout. `id` is the id the app gives the rate when it quotes it. Send all rates each time: a rate that is left out loses its texts. 
 `rates_url` | **string** <br>URL endpoint for fetching delivery rates from this carrier. Required unless `import_only` is set, and not called for import-only carriers. 
 `tax_category_id` | **uuid** `nullable`<br>The [TaxCategory](#tax-categories) associated with this carrier for tax calculations. 
 `updated_at` | **datetime** `readonly`<br>When the resource was last updated.
@@ -54,6 +55,7 @@ Check each individual operation to see which relations can be included as a side
           "identifier": "carrier-1",
           "rates_url": "http://deliveries1.test/rates",
           "import_only": false,
+          "rate_texts": [],
           "tax_category_id": null,
           "app_subscription_id": "b3452ba3-cafd-4c4b-8259-e086c1925a49"
         },
@@ -134,6 +136,7 @@ This request does not accept any includes
         "identifier": "carrier-2",
         "rates_url": "http://deliveries2.test/rates",
         "import_only": false,
+        "rate_texts": [],
         "tax_category_id": null,
         "app_subscription_id": "6a483a4e-4a38-41de-89f7-ae6fdbeeab51"
       },
@@ -195,6 +198,7 @@ are rejected with a `403` and the error code `app_subscription_required`.
         "identifier": "my-deliver-express",
         "rates_url": "https://my-deliver-express.example.com/api/rates",
         "import_only": false,
+        "rate_texts": [],
         "tax_category_id": null,
         "app_subscription_id": "67c8f03d-d36e-4d7d-8c4d-bffa03a309c6"
       },
@@ -225,6 +229,7 @@ Name | Description
 -- | --
 `data[attributes][identifier]` | **string** <br>Unique identifier for this carrier. 
 `data[attributes][import_only]` | **boolean** <br>Whether this carrier only marks its locations as delivery locations for orders the app imports, such as a sales channel that prices shipping itself. The online store never offers delivery through it or asks it for rates. 
+`data[attributes][rate_texts][]` | **array** <br>The name and description of every rate the app offers, so customers can read them in the language of their choice at checkout. `id` is the id the app gives the rate when it quotes it. Send all rates each time: a rate that is left out loses its texts. 
 `data[attributes][rates_url]` | **string** <br>URL endpoint for fetching delivery rates from this carrier. Required unless `import_only` is set, and not called for import-only carriers. 
 `data[attributes][tax_category_id]` | **uuid** <br>The [TaxCategory](#tax-categories) associated with this carrier for tax calculations. 
 
@@ -265,8 +270,71 @@ This request does not accept any includes
         "identifier": "carrier-4",
         "rates_url": "https://my-deliver-express.example.com/api/v2/rates",
         "import_only": false,
+        "rate_texts": [],
         "tax_category_id": null,
         "app_subscription_id": "67c16eeb-67a0-4a02-8cb7-65531eb4fbb1"
+      },
+      "relationships": {}
+    },
+    "meta": {}
+  }
+```
+
+> How to send the texts of the rates, so customers read them in their own language:
+
+```shell
+  curl --request PUT
+       --url 'https://example.booqable.com/api/4/app_carriers/c48ae495-6afe-4f7e-8247-1126a0e3622f'
+       --header 'content-type: application/json'
+       --data '{
+         "data": {
+           "id": "c48ae495-6afe-4f7e-8247-1126a0e3622f",
+           "type": "app_carriers",
+           "attributes": {
+             "rate_texts": [
+               {
+                 "id": "3114c5b9-6860-41b5-8dc6-df42af6e03f5",
+                 "name": "Standard delivery",
+                 "description": "Delivered before noon"
+               },
+               {
+                 "id": "2f974b8d-6e4b-4d11-8c04-e112ec566bd7",
+                 "name": "Express",
+                 "description": null
+               }
+             ]
+           }
+         }
+       }'
+```
+
+> A 200 status response looks like this:
+
+```json
+  {
+    "data": {
+      "id": "c48ae495-6afe-4f7e-8247-1126a0e3622f",
+      "type": "app_carriers",
+      "attributes": {
+        "created_at": "2015-08-12T04:45:00.000000+00:00",
+        "updated_at": "2015-08-12T04:45:00.000000+00:00",
+        "identifier": "carrier-5",
+        "rates_url": "http://deliveries5.test/rates",
+        "import_only": false,
+        "rate_texts": [
+          {
+            "id": "3114c5b9-6860-41b5-8dc6-df42af6e03f5",
+            "name": "Standard delivery",
+            "description": "Delivered before noon"
+          },
+          {
+            "id": "2f974b8d-6e4b-4d11-8c04-e112ec566bd7",
+            "name": "Express",
+            "description": null
+          }
+        ],
+        "tax_category_id": null,
+        "app_subscription_id": "371f9da6-9e70-4aa5-84d2-caf11bab30df"
       },
       "relationships": {}
     },
@@ -295,6 +363,7 @@ Name | Description
 -- | --
 `data[attributes][identifier]` | **string** <br>Unique identifier for this carrier. 
 `data[attributes][import_only]` | **boolean** <br>Whether this carrier only marks its locations as delivery locations for orders the app imports, such as a sales channel that prices shipping itself. The online store never offers delivery through it or asks it for rates. 
+`data[attributes][rate_texts][]` | **array** <br>The name and description of every rate the app offers, so customers can read them in the language of their choice at checkout. `id` is the id the app gives the rate when it quotes it. Send all rates each time: a rate that is left out loses its texts. 
 `data[attributes][rates_url]` | **string** <br>URL endpoint for fetching delivery rates from this carrier. Required unless `import_only` is set, and not called for import-only carriers. 
 `data[attributes][tax_category_id]` | **uuid** <br>The [TaxCategory](#tax-categories) associated with this carrier for tax calculations. 
 
