@@ -24,7 +24,7 @@ Check each individual operation to see which relations can be included as a side
 `id` | **uuid** `readonly`<br>Primary key.
 `new_order_id` | **uuid** `readonly`<br>The newly created [Order](#orders). 
 `original_order_id` | **uuid** <br>The [Order](#orders) to be duplicated. 
-`properties` | **boolean** <br>Indicates if [Properties](#properties) should be copied from the original [Order](#orders). 
+`properties` | **boolean** <br>Indicates if [Properties](#properties) should be copied from the original [Order](#orders). The billing and delivery addresses are always copied. 
 `stock_item_plannings` | **boolean** <br>Indicates if planned [StockItems](#stock-items) should be copied from the original [Order](#orders). 
 `tags` | **boolean** <br>Indicates if tags should be copied from the original [Order](#orders). 
 
@@ -107,7 +107,7 @@ Name | Description
 `data[attributes][deposit]` | **enum** <br>`current` copies the deposit from the original [Order](#orders), `default` resets the deposit to the default for the company or customer, `none` removes the deposit.<br> One of: `current`, `default`, `none`.
 `data[attributes][discount]` | **boolean** <br>Indicates if discounts should be copied from the original [Order](#orders). 
 `data[attributes][original_order_id]` | **uuid** <br>The [Order](#orders) to be duplicated. 
-`data[attributes][properties]` | **boolean** <br>Indicates if [Properties](#properties) should be copied from the original [Order](#orders). 
+`data[attributes][properties]` | **boolean** <br>Indicates if [Properties](#properties) should be copied from the original [Order](#orders). The billing and delivery addresses are always copied. 
 `data[attributes][stock_item_plannings]` | **boolean** <br>Indicates if planned [StockItems](#stock-items) should be copied from the original [Order](#orders). 
 `data[attributes][tags]` | **boolean** <br>Indicates if tags should be copied from the original [Order](#orders). 
 
