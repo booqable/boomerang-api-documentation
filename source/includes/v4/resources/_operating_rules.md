@@ -8,7 +8,7 @@ before the rules of that type are enforced.
 
 ## Types of rules
 
-  - `hours` Sets opening hours. The key in data determines what days these hours apply to,
+  - `hours` Sets opening hours. The one key in data determines what days these hours apply to,
     data must have this format `{ weekday: { from: 'HH:mm', till: 'HH:mm' } }`,
     days without applicable opening hours are considered closed.
     Setting that enables this type of rule: `store.use_business_hours`.
@@ -18,7 +18,7 @@ before the rules of that type are enforced.
     Setting that enables this type of rule: `store.use_away_mode`.
 
   - `timeslot_fixed` Sets a fixed timeslot, used when datepicker is in fixed time slots mode.
-    Same format as hours: `{ weekday: { from: 'HH:mm', till: 'HH:mm' } }`.
+    Same format as hours, with one key: `{ weekday: { from: 'HH:mm', till: 'HH:mm' } }`.
     Picker mode setting for this rule: `store.period_type` set to `timeslot_fixed`.
 
   - `timeslot_duration` Sets a duration timeslot, used when datepicker is in fixed durations mode.
@@ -30,7 +30,7 @@ before the rules of that type are enforced.
  Name | Description
 -- | --
 `created_at` | **datetime** `readonly`<br>When the resource was created.
-`data` | **hash** <br>Content of the rule, can have keys `weekday`, `weekend`, `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun`, `all` when `data_type` is `timeslot_fixed` or `hours` or `away` when `data_type` is `away` and `length` (for duration in seconds) when `data_type` is `timeslot_duration`. 
+`data` | **hash** <br>Content of the rule, one key of `weekday`, `weekend`, `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun`, `all` when `data_type` is `timeslot_fixed` or `hours`, `away` when `data_type` is `away` and `length` (for duration in seconds) when `data_type` is `timeslot_duration`. 
 `data_type` | **enum** <br>Determines where the rule is applied.<br> One of: `hours`, `away`, `timeslot_fixed`, `timeslot_duration`.
 `id` | **uuid** `readonly`<br>Primary key.
 `updated_at` | **datetime** `readonly`<br>When the resource was last updated.
@@ -219,8 +219,8 @@ This request does not accept any includes
              "data_type": "away",
              "data": {
                "away": {
-                 "from": "2028-11-26",
-                 "till": "2038-11-26"
+                 "from": "2028-11-25",
+                 "till": "2038-11-25"
                }
              }
            }
@@ -241,8 +241,8 @@ This request does not accept any includes
         "data_type": "away",
         "data": {
           "away": {
-            "from": "2028-11-26",
-            "till": "2038-11-26"
+            "from": "2028-11-25",
+            "till": "2038-11-25"
           }
         }
       }
@@ -357,7 +357,7 @@ This request accepts the following body:
 
 Name | Description
 -- | --
-`data[attributes][data]` | **hash** <br>Content of the rule, can have keys `weekday`, `weekend`, `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun`, `all` when `data_type` is `timeslot_fixed` or `hours` or `away` when `data_type` is `away` and `length` (for duration in seconds) when `data_type` is `timeslot_duration`. 
+`data[attributes][data]` | **hash** <br>Content of the rule, one key of `weekday`, `weekend`, `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun`, `all` when `data_type` is `timeslot_fixed` or `hours`, `away` when `data_type` is `away` and `length` (for duration in seconds) when `data_type` is `timeslot_duration`. 
 `data[attributes][data_type]` | **enum** <br>Determines where the rule is applied.<br> One of: `hours`, `away`, `timeslot_fixed`, `timeslot_duration`.
 
 
@@ -431,7 +431,7 @@ This request accepts the following body:
 
 Name | Description
 -- | --
-`data[attributes][data]` | **hash** <br>Content of the rule, can have keys `weekday`, `weekend`, `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun`, `all` when `data_type` is `timeslot_fixed` or `hours` or `away` when `data_type` is `away` and `length` (for duration in seconds) when `data_type` is `timeslot_duration`. 
+`data[attributes][data]` | **hash** <br>Content of the rule, one key of `weekday`, `weekend`, `mon`, `tue`, `wed`, `thu`, `fri`, `sat`, `sun`, `all` when `data_type` is `timeslot_fixed` or `hours`, `away` when `data_type` is `away` and `length` (for duration in seconds) when `data_type` is `timeslot_duration`. 
 `data[attributes][data_type]` | **enum** <br>Determines where the rule is applied.<br> One of: `hours`, `away`, `timeslot_fixed`, `timeslot_duration`.
 
 
