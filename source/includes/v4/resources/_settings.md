@@ -74,6 +74,8 @@ Name | Description
 `sso_forced` | **Boolean**<br>Whether to force SSO
 `iprestrictions_enabled` | **Boolean**<br>Whether IP restrictions are enabled
 `confirm_email_on_new_devices` | **Boolean**<br>Whether to require email confirmation when signing in from an unrecognized device
+`session_idle_timeout` | **Integer**. Seconds without activity after which an employee's back office session ends. `0` (no limit), `900`, `1800`, `3600`, `7200`, `14400`, `28800` or `57600`. Once set to a limit, it can't be set back to `0`
+`session_max_lifetime` | **Integer**. Seconds after signing in after which an employee's back office session ends, even when active. `0` (no limit), `28800`, `43200`, `86400`, `259200` or `604800`. Once set to a limit, it can't be set back to `0`
 
 #### Store
 
@@ -289,7 +291,9 @@ Name | Description
           "sso_forced": false,
           "2fa_forced": false,
           "iprestrictions_enabled": false,
-          "confirm_email_on_new_devices": true
+          "confirm_email_on_new_devices": true,
+          "session_idle_timeout": 0,
+          "session_max_lifetime": 0
         },
         "address": {
           "autocomplete_enabled": true

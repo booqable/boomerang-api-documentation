@@ -12,7 +12,7 @@ A list of all login attempts for the current employee.
 `created_at` | **datetime** `readonly`<br>The time at which the login was attempted. 
 `device_brand` | **string** `readonly` `nullable`<br>Brand of the device, detected from `user_agent`. For example `Apple` or `Samsung`.<br>`null` when the brand can't be detected. Can't be sorted or filtered on. 
 `device_type` | **string** `readonly` `nullable`<br>Type of device, detected from `user_agent`. For example `desktop`, `smartphone` or `tablet`.<br>`null` when the device can't be detected. Can't be sorted or filtered on. 
-`failure_reason` | **enum** `readonly` `nullable`<br>Why the login failed.<br> One of: `not_found_in_database`, `inactive`, `unconfirmed`, `invalid`, `invited`, `locked`.
+`failure_reason` | **enum** `readonly` `nullable`<br>Why the login failed.<br> One of: `not_found_in_database`, `inactive`, `unconfirmed`, `invalid`, `invited`, `locked`, `timeout`.
 `id` | **uuid** `readonly`<br>Primary key.
 `ip` | **string** `readonly`<br>IP address of the login attempt. 
 `os` | **string** `readonly` `nullable`<br>Operating system, detected from `user_agent`. For example `Mac`, `Windows` or `iOS`.<br>`null` when the operating system can't be detected. Can't be sorted or filtered on. 
