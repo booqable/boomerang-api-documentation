@@ -990,6 +990,7 @@ Name | Description
 -- | --
 `data[attributes][automation_actions_attributes][]` | **array** <br>The actions to add, change or remove. See [Actions](#automations-actions). 
 `data[attributes][automation_condition_groups_attributes][]` | **array** <br>The condition groups to add, change or remove. Each has a `match` (`all` or `any`) and `automation_conditions_attributes`, the conditions to add, change or remove. See [Conditions](#automations-conditions). 
+`data[attributes][description]` | **string** <br>What the automation is for. 
 `data[attributes][enabled]` | **boolean** <br>Whether the automation runs. An automation is created switched off unless this is `true`. Switching it on can be refused when the plan's limit of active automations is reached. 
 `data[attributes][match]` | **string** <br>How the condition groups combine: `all` needs every group to match, `any` needs one. Defaults to `all`.<br> One of: `all`, `any`.
 `data[attributes][name]` | **string** <br>Name of the automation, unique within the company regardless of case. At most 80 characters. 
@@ -1244,6 +1245,7 @@ Name | Description
 -- | --
 `data[attributes][automation_actions_attributes][]` | **array** <br>The actions to add, change or remove. See [Actions](#automations-actions). 
 `data[attributes][automation_condition_groups_attributes][]` | **array** <br>The condition groups to add, change or remove. Each has a `match` (`all` or `any`) and `automation_conditions_attributes`, the conditions to add, change or remove. See [Conditions](#automations-conditions). 
+`data[attributes][description]` | **string** <br>What the automation is for. 
 `data[attributes][enabled]` | **boolean** <br>Whether the automation runs. An automation is created switched off unless this is `true`. Switching it on can be refused when the plan's limit of active automations is reached. 
 `data[attributes][match]` | **string** <br>How the condition groups combine: `all` needs every group to match, `any` needs one. Defaults to `all`.<br> One of: `all`, `any`.
 `data[attributes][name]` | **string** <br>Name of the automation, unique within the company regardless of case. At most 80 characters. 

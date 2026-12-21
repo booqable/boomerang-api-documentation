@@ -322,6 +322,7 @@ Name | Description
 `data[attributes][pickup_requires_billing_address]` | **boolean** <br>Whether the billing address is required for pickup checkout item. 
 `data[attributes][position]` | **integer** <br>Used to determine sorting relative to other checkout items. 
 `data[attributes][remove_image]` | **boolean** <br>Set to true to remove existing image from checkout item. 
+`data[attributes][required]` | **boolean** <br>Whether the item is required to complete checkout. 
 `data[attributes][tooltip]` | **string** <br>Tooltip to describe purpose of the field to the user. 
 
 
@@ -405,6 +406,7 @@ Name | Description
 `data[attributes][pickup_requires_billing_address]` | **boolean** <br>Whether the billing address is required for pickup checkout item. 
 `data[attributes][position]` | **integer** <br>Used to determine sorting relative to other checkout items. 
 `data[attributes][remove_image]` | **boolean** <br>Set to true to remove existing image from checkout item. 
+`data[attributes][required]` | **boolean** <br>Whether the item is required to complete checkout. 
 `data[attributes][tooltip]` | **string** <br>Tooltip to describe purpose of the field to the user. 
 
 

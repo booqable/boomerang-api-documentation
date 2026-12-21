@@ -219,8 +219,8 @@ This request does not accept any includes
              "data_type": "away",
              "data": {
                "away": {
-                 "from": "2028-11-25",
-                 "till": "2038-11-25"
+                 "from": "2028-11-22",
+                 "till": "2038-11-22"
                }
              }
            }
@@ -241,8 +241,8 @@ This request does not accept any includes
         "data_type": "away",
         "data": {
           "away": {
-            "from": "2028-11-25",
-            "till": "2038-11-25"
+            "from": "2028-11-22",
+            "till": "2038-11-22"
           }
         }
       }
@@ -380,8 +380,8 @@ This request does not accept any includes
            "attributes": {
              "data": {
                "away": {
-                 "from": "2009-12-21",
-                 "till": "2011-09-21"
+                 "from": "2009-12-18",
+                 "till": "2011-09-18"
                }
              }
            }
@@ -402,8 +402,8 @@ This request does not accept any includes
         "data_type": "away",
         "data": {
           "away": {
-            "from": "2009-12-21",
-            "till": "2011-09-21"
+            "from": "2009-12-18",
+            "till": "2011-09-18"
           }
         }
       }

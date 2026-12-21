@@ -571,6 +571,7 @@ Name | Description
 -- | --
 `data[attributes][bundle_items_attributes][]` | **array** <br>Writing to this attribute allows to create or update bundle items at the same time as the bundle itself. 
 `data[attributes][create_url_redirect]` | **boolean** <br>When `true`, automatically creates a URL redirect when the bundle's slug is changed. This ensures that old URLs continue to work after renaming the bundle. 
+`data[attributes][description]` | **string** <br>Description used in the online store. 
 `data[attributes][discountable]` | **boolean** <br>Whether discounts should be applied to items in this bundle. 
 `data[attributes][excerpt]` | **string** <br>Excerpt used in the online store. 
 `data[attributes][extra_information]` | **string** <br>Extra information about the bundle, shown on orders and documents. 
@@ -734,6 +735,7 @@ Name | Description
 -- | --
 `data[attributes][bundle_items_attributes][]` | **array** <br>Writing to this attribute allows to create or update bundle items at the same time as the bundle itself. 
 `data[attributes][create_url_redirect]` | **boolean** <br>When `true`, automatically creates a URL redirect when the bundle's slug is changed. This ensures that old URLs continue to work after renaming the bundle. 
+`data[attributes][description]` | **string** <br>Description used in the online store. 
 `data[attributes][discountable]` | **boolean** <br>Whether discounts should be applied to items in this bundle. 
 `data[attributes][excerpt]` | **string** <br>Excerpt used in the online store. 
 `data[attributes][extra_information]` | **string** <br>Extra information about the bundle, shown on orders and documents. 

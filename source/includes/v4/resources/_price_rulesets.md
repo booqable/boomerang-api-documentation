@@ -157,8 +157,8 @@ This request does not accept any includes
           "match_strategy": "span",
           "adjustment_strategy": "percentage",
           "value": 30.0,
-          "from": "2030-11-02T19:37:05.000000+00:00",
-          "till": "2031-01-02T19:37:05.000000+00:00",
+          "from": "2030-10-30T19:33:05.000000+00:00",
+          "till": "2030-12-30T19:33:05.000000+00:00",
           "from_day": null,
           "till_day": null,
           "from_time": null,
@@ -308,6 +308,7 @@ This request accepts the following body:
 
 Name | Description
 -- | --
+`data[attributes][description]` | **string** <br>Description of the ruleset.
 `data[attributes][make_name_unique]` | **boolean** <br>When `true`, a unique name will be generated when a PriceRuleset with the same name already exists.
 `data[attributes][name]` | **string** <br>Name of the ruleset.
 `data[attributes][price_rules_attributes][]` | **array** <br>Allows creating and updating price rules with their ruleset.
@@ -424,8 +425,8 @@ This request accepts the following includes:
           "match_strategy": "span",
           "adjustment_strategy": "percentage",
           "value": 30.0,
-          "from": "2027-03-15T08:50:00.000000+00:00",
-          "till": "2027-05-15T08:50:00.000000+00:00",
+          "from": "2027-03-12T08:46:00.000000+00:00",
+          "till": "2027-05-12T08:46:00.000000+00:00",
           "from_day": null,
           "till_day": null,
           "from_time": null,
@@ -464,6 +465,7 @@ This request accepts the following body:
 
 Name | Description
 -- | --
+`data[attributes][description]` | **string** <br>Description of the ruleset.
 `data[attributes][make_name_unique]` | **boolean** <br>When `true`, a unique name will be generated when a PriceRuleset with the same name already exists.
 `data[attributes][name]` | **string** <br>Name of the ruleset.
 `data[attributes][price_rules_attributes][]` | **array** <br>Allows creating and updating price rules with their ruleset.

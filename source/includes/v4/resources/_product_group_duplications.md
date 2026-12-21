@@ -114,6 +114,7 @@ Name | Description
 `data[attributes][buffer_times]` | **boolean** <br>Indicates if buffer_time_before and buffer_time_after settings should be copied from the original ProductGroup.
 `data[attributes][collections]` | **boolean** <br>Indicates if collections should be copied from the original ProductGroup.
 `data[attributes][custom_fields]` | **boolean** <br>Indicates if custom fields should be copied from the original ProductGroup.
+`data[attributes][description]` | **string** <br>Description used in the online store.
 `data[attributes][name]` | **string** <br>Name of the newly created [ProductGroup](#product-groups).
 `data[attributes][original_product_group_id]` | **uuid** <br>The [ProductGroup](#product-groups) to be duplicated.
 `data[attributes][photo_base64]` | **string** <br>Base64 encoded photo, use this field to store a main photo.

@@ -71,7 +71,7 @@ Check each individual operation to see which relations can be included as a side
 `discountable` | **boolean** <br>Whether discounts should be applied to this product groups and products in it (note that price rules will still apply). 
 `excerpt` | **string** `nullable`<br>Excerpt used in the online store. 
 `extra_information` | **string** `nullable`<br>Extra information about the product group, shown on orders and documents. 
-`flat_fee_price_in_cents` | **integer** <br>Use this value when price type is `simple`. 
+`flat_fee_price_in_cents` | **integer** <br>Use this value when price type is `simple` or `fixed`. Ignored for other price types. 
 `group_name` | **string** `readonly`<br>Same as `name`. 
 `has_variations` | **boolean** <br>Whether variations are enabled. Variations can be enabled after a product group has been created, but variations cannot be disabled once they have been enabled. Product group of product_type `service` cannot have variations. 
 `id` | **uuid** `readonly`<br>Primary key.
@@ -79,7 +79,7 @@ Check each individual operation to see which relations can be included as a side
 `photo_base64` | **string** `writeonly`<br>Base64 encoded photo, use this field to store a main photo. 
 `photo_id` | **uuid** `readonly` `nullable`<br>Primary [Photo](#photos) of this product group. 
 `photo_url` | **string** `readonly`<br>Main photo URL. 
-`price_period` | **enum** <br>The period which is the base for price calculation when price type `simple`.<br> One of: `minute`, `hour`, `day`, `week`, `month`.
+`price_period` | **enum** <br>The period which is the base for price calculation when price type is `simple`. Ignored for other price types.<br> One of: `minute`, `hour`, `day`, `week`, `month`.
 `price_ruleset_id` | **uuid** `nullable`<br>The [PriceRuleset](#price-ruleset) used for advanced price calculations. 
 `price_structure_id` | **uuid** `nullable`<br>The [PriceStructure](#price-structure) to use when this product group uses tiered pricing. 
 `price_type` | **enum** <br>How prices are calculated for this product group and all products in it.<br> One of: `structure`, `private_structure`, `fixed`, `simple`, `none`.
@@ -95,7 +95,7 @@ Check each individual operation to see which relations can be included as a side
 `slug` | **string** <br>Slug of the item. 
 `sorting_weight` | **integer** <br>Defines sort order in the online store, the lower the weight - the higher it shows up in lists. 
 `stock_item_properties` | **array[string]** <br>Names of custom properties for stock items of this product group. 
-`structure_price_in_cents` | **integer** <br>Use this value when price type is `structure` or `private_structure`. 
+`structure_price_in_cents` | **integer** <br>Use this value when price type is `structure`. Ignored for other price types. 
 `tag_list` | **array[string]** <br>List of tags. 
 `tax_category_id` | **uuid** `nullable`<br>[TaxCategory](#tax-categories) for tax calculations. 
 `taxable` | **boolean** <br>Whether this product group is taxable. 
@@ -698,14 +698,15 @@ Name | Description
 `data[attributes][create_url_redirect]` | **boolean** <br>When `true`, automatically creates a URL redirect when the product group's slug is changed. This ensures that old URLs continue to work after renaming the product group. 
 `data[attributes][default_purchase_cost_in_cents]` | **integer** <br>The default cost of the product for ROI calculations. 
 `data[attributes][deposit_in_cents]` | **integer** <br>The value to use for deposit calculations. 
+`data[attributes][description]` | **string** <br>Description used in the online store. 
 `data[attributes][discountable]` | **boolean** <br>Whether discounts should be applied to this product groups and products in it (note that price rules will still apply). 
 `data[attributes][excerpt]` | **string** <br>Excerpt used in the online store. 
 `data[attributes][extra_information]` | **string** <br>Extra information about the product group, shown on orders and documents. 
-`data[attributes][flat_fee_price_in_cents]` | **integer** <br>Use this value when price type is `simple`. 
+`data[attributes][flat_fee_price_in_cents]` | **integer** <br>Use this value when price type is `simple` or `fixed`. Ignored for other price types. 
 `data[attributes][has_variations]` | **boolean** <br>Whether variations are enabled. Variations can be enabled after a product group has been created, but variations cannot be disabled once they have been enabled. Product group of product_type `service` cannot have variations. 
 `data[attributes][name]` | **string** <br>Name of the item. 
 `data[attributes][photo_base64]` | **string** <br>Base64 encoded photo, use this field to store a main photo. 
-`data[attributes][price_period]` | **enum** <br>The period which is the base for price calculation when price type `simple`.<br> One of: `minute`, `hour`, `day`, `week`, `month`.
+`data[attributes][price_period]` | **enum** <br>The period which is the base for price calculation when price type is `simple`. Ignored for other price types.<br> One of: `minute`, `hour`, `day`, `week`, `month`.
 `data[attributes][price_ruleset_id]` | **uuid** <br>The [PriceRuleset](#price-ruleset) used for advanced price calculations. 
 `data[attributes][price_structure_id]` | **uuid** <br>The [PriceStructure](#price-structure) to use when this product group uses tiered pricing. 
 `data[attributes][price_type]` | **enum** <br>How prices are calculated for this product group and all products in it.<br> One of: `structure`, `private_structure`, `fixed`, `simple`, `none`.
@@ -720,7 +721,7 @@ Name | Description
 `data[attributes][slug]` | **string** <br>Slug of the item. 
 `data[attributes][sorting_weight]` | **integer** <br>Defines sort order in the online store, the lower the weight - the higher it shows up in lists. 
 `data[attributes][stock_item_properties]` | **array[string]** <br>Names of custom properties for stock items of this product group. 
-`data[attributes][structure_price_in_cents]` | **integer** <br>Use this value when price type is `structure` or `private_structure`. 
+`data[attributes][structure_price_in_cents]` | **integer** <br>Use this value when price type is `structure`. Ignored for other price types. 
 `data[attributes][tag_list]` | **array[string]** <br>List of tags. 
 `data[attributes][tax_category_id]` | **uuid** <br>[TaxCategory](#tax-categories) for tax calculations. 
 `data[attributes][taxable]` | **boolean** <br>Whether this product group is taxable. 
@@ -853,14 +854,15 @@ Name | Description
 `data[attributes][create_url_redirect]` | **boolean** <br>When `true`, automatically creates a URL redirect when the product group's slug is changed. This ensures that old URLs continue to work after renaming the product group. 
 `data[attributes][default_purchase_cost_in_cents]` | **integer** <br>The default cost of the product for ROI calculations. 
 `data[attributes][deposit_in_cents]` | **integer** <br>The value to use for deposit calculations. 
+`data[attributes][description]` | **string** <br>Description used in the online store. 
 `data[attributes][discountable]` | **boolean** <br>Whether discounts should be applied to this product groups and products in it (note that price rules will still apply). 
 `data[attributes][excerpt]` | **string** <br>Excerpt used in the online store. 
 `data[attributes][extra_information]` | **string** <br>Extra information about the product group, shown on orders and documents. 
-`data[attributes][flat_fee_price_in_cents]` | **integer** <br>Use this value when price type is `simple`. 
+`data[attributes][flat_fee_price_in_cents]` | **integer** <br>Use this value when price type is `simple` or `fixed`. Ignored for other price types. 
 `data[attributes][has_variations]` | **boolean** <br>Whether variations are enabled. Variations can be enabled after a product group has been created, but variations cannot be disabled once they have been enabled. Product group of product_type `service` cannot have variations. 
 `data[attributes][name]` | **string** <br>Name of the item. 
 `data[attributes][photo_base64]` | **string** <br>Base64 encoded photo, use this field to store a main photo. 
-`data[attributes][price_period]` | **enum** <br>The period which is the base for price calculation when price type `simple`.<br> One of: `minute`, `hour`, `day`, `week`, `month`.
+`data[attributes][price_period]` | **enum** <br>The period which is the base for price calculation when price type is `simple`. Ignored for other price types.<br> One of: `minute`, `hour`, `day`, `week`, `month`.
 `data[attributes][price_ruleset_id]` | **uuid** <br>The [PriceRuleset](#price-ruleset) used for advanced price calculations. 
 `data[attributes][price_structure_id]` | **uuid** <br>The [PriceStructure](#price-structure) to use when this product group uses tiered pricing. 
 `data[attributes][price_type]` | **enum** <br>How prices are calculated for this product group and all products in it.<br> One of: `structure`, `private_structure`, `fixed`, `simple`, `none`.
@@ -875,7 +877,7 @@ Name | Description
 `data[attributes][slug]` | **string** <br>Slug of the item. 
 `data[attributes][sorting_weight]` | **integer** <br>Defines sort order in the online store, the lower the weight - the higher it shows up in lists. 
 `data[attributes][stock_item_properties]` | **array[string]** <br>Names of custom properties for stock items of this product group. 
-`data[attributes][structure_price_in_cents]` | **integer** <br>Use this value when price type is `structure` or `private_structure`. 
+`data[attributes][structure_price_in_cents]` | **integer** <br>Use this value when price type is `structure`. Ignored for other price types. 
 `data[attributes][tag_list]` | **array[string]** <br>List of tags. 
 `data[attributes][tax_category_id]` | **uuid** <br>[TaxCategory](#tax-categories) for tax calculations. 
 `data[attributes][taxable]` | **boolean** <br>Whether this product group is taxable. 

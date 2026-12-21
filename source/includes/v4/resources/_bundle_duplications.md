@@ -113,6 +113,7 @@ Name | Description
 -- | --
 `data[attributes][bundle_items]` | **boolean** <br>Indicates if [BundleItems](#bundle-items) should be copied from the original Bundle.
 `data[attributes][collections]` | **boolean** <br>Indicates if collections should be copied from the original Bundle.
+`data[attributes][description]` | **string** <br>Description used in the online store. Omit this attribute to retain the original description, or supply an empty string to clear it.
 `data[attributes][discount_settings]` | **boolean** <br>Copies the original Bundle's discount eligibility when `true`. When `false`, the copy is eligible for discounts. Per-content discount percentages are copied with `bundle_items` independently of this option.
 `data[attributes][name]` | **string** <br>Name of the newly created [Bundle](#bundles).
 `data[attributes][original_bundle_id]` | **uuid** <br>The [Bundle](#bundles) to be duplicated.
