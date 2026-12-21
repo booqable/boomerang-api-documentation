@@ -357,8 +357,8 @@ Check each individual operation to see which relations can be included as a side
             "started": 0,
             "stopped": 0
           },
-          "starts_at": "1968-05-23T23:13:01.000000+00:00",
-          "stops_at": "1968-06-22T23:13:01.000000+00:00",
+          "starts_at": "1968-05-20T23:08:01.000000+00:00",
+          "stops_at": "1968-06-19T23:08:01.000000+00:00",
           "deposit_type": "percentage",
           "deposit_value": 10.0,
           "entirely_started": false,
@@ -610,14 +610,14 @@ Use advanced search to make logical filter groups with and/or operators.
                  "attributes": [
                    {
                      "starts_at": {
-                       "gte": "2026-12-19T13:17:02Z",
-                       "lte": "2026-12-22T13:17:02Z"
+                       "gte": "2026-12-22T13:21:16Z",
+                       "lte": "2026-12-25T13:21:16Z"
                      }
                    },
                    {
                      "stops_at": {
-                       "gte": "2026-12-19T13:17:02Z",
-                       "lte": "2026-12-22T13:17:02Z"
+                       "gte": "2026-12-22T13:21:16Z",
+                       "lte": "2026-12-25T13:21:16Z"
                      }
                    }
                  ]
@@ -988,8 +988,8 @@ This request accepts the following includes:
           "started": 0,
           "stopped": 0
         },
-        "starts_at": "1968-10-19T08:31:01.000000+00:00",
-        "stops_at": "1968-11-18T08:31:01.000000+00:00",
+        "starts_at": "1968-10-16T08:27:01.000000+00:00",
+        "stops_at": "1968-11-15T08:27:01.000000+00:00",
         "deposit_type": "percentage",
         "deposit_value": 10.0,
         "entirely_started": false,

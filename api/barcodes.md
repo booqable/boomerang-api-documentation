@@ -161,7 +161,7 @@ Check each individual operation to see which relations can be included as a side
 ```shell
   curl --get 'https://example.booqable.com/api/4/barcodes'
        --header 'content-type: application/json'
-       --data-urlencode 'filter[number]=aHR0cDovL2JxYmwuaXQvOTY3M2M5MWItOWYxMS00MjQ5LWI2NDEtMDYzMDc4ZDZkMjFk'
+       --data-urlencode 'filter[number]=aHR0cDovL2JxYmwuaXQvYmU0ZTNhNmMtNGRkYi00ZGJjLTlhZGYtNGYzODE4ODhkNmZl'
        --data-urlencode 'include=owner'
 ```
 
