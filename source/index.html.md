@@ -21,6 +21,11 @@ includes:
 
   - v4/headers/resources
   - v4/resources/authentication_methods
+  - v4/resources/automations
+  - v4/resources/automation_duplications
+  - v4/resources/automation_runs
+  - v4/resources/automation_template_installations
+  - v4/resources/automation_templates
   - v4/resources/availabilities
   - v4/resources/availability_breakdowns
   - v4/resources/barcodes
