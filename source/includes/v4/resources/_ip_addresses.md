@@ -3,6 +3,11 @@
 Restrict access by specifying allowed IP addresses.
 Both IPv4 and IPv6 addresses are supported.
 
+Every IP address endpoint needs an employee with the `settings` and `security_settings`
+permissions; anyone else gets a `401`. Creating and updating also need a plan with IP
+restrictions, and answer `402` with code `feature_not_enabled` otherwise. Listing,
+fetching and deleting work on any plan.
+
 <aside class="notice">
   Availability of IP restrictions depends on the current pricing plan.
 </aside>

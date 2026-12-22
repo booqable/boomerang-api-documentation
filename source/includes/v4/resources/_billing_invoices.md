@@ -2,6 +2,9 @@
 
 Invoices received from Booqable
 
+Every billing invoice endpoint needs an employee with the `account` permission; anyone else
+gets a `401`.
+
 ## Fields
 
  Name | Description
@@ -80,7 +83,7 @@ Invoices received from Booqable
           "next_payment_attempt_at": null,
           "coupon": null,
           "credited_invoice_id": null,
-          "url": "http://billing.booqable.localhost/invoices/NQBBpcT7sdEAuJuENLBdpuiH/f7Dk6YUgWrX5vw73ekgUs9sB"
+          "url": "http://billing.booqable.localhost/invoices/5EnJYHumDBascVajiB6QdaQT/eAGMWW7Td7CEg7Tbiov9YqQ5"
         }
       }
     ],
@@ -183,7 +186,7 @@ This request does not accept any includes
         "next_payment_attempt_at": null,
         "coupon": null,
         "credited_invoice_id": null,
-        "url": "http://billing.booqable.localhost/invoices/A9R5f1hvFiSUVpyFibTkp9AA/hzQLT43SDP4wfHZ7L7rqcqig"
+        "url": "http://billing.booqable.localhost/invoices/Rrdgmy6YPjCsc3jN44TpPimS/iGw2rVwm9Q76P6ArgRZ8LuzK"
       }
     },
     "meta": {}
