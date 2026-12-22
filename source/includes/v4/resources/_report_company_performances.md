@@ -18,10 +18,8 @@ When a `comparison_type` is specified along with a date range, the response incl
 a `previous_period` stat with the same metrics calculated for the comparison period,
 plus percentage change indicators.
 
-<aside class="notice">
-  Availability of this report depends on the current pricing plan
-  and the `company_performance_report` feature flag.
-</aside>
+The report is only available on plans that include it. On other plans, requests answer `402` with
+`feature_not_enabled`.
 
 ## Fields
 

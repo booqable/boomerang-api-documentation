@@ -200,6 +200,10 @@ _No artifacts are generated when updating tags._
 
 Exports data as CSV.
 
+Exports need the `exports` feature in the plan and the `exports` permission.
+Without them, creating an export returns `403` with the error code
+`exports_not_in_plan` or `exports_not_permitted`.
+
 ### Params
 
 ```json
@@ -297,7 +301,7 @@ Check each individual operation to see which relations can be included as a side
 
  Name | Description
 -- | --
-`artifact` | **hash** `readonly`<br>An object that returns an optional artifact of the operation. E.g. a file if the operation generates a report. 
+`artifact` | **hash** `readonly`<br>An object that returns an optional artifact of the operation. E.g. a file if the operation generates a report. The `url` is `null` until the operation has a file, and `not_permitted` for an export when the user does not have the `exports` permission. 
 `created_at` | **datetime** `readonly`<br>When the resource was created.
 `description` | **string** `readonly`<br>Explains what the operation is doing in a short sentence. 
 `employee_id` | **uuid** `readonly`<br>[Employee](#employees) who started this operation. 
