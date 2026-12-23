@@ -33,7 +33,7 @@ Check each individual operation to see which relations can be included as a side
 `translation_status` | **string** `readonly` `extra`<br>Where the AI is with the language's texts: `translating`, `paused` while texts wait without credits, or `done`. Empty until the texts are counted. Asking for it counts the texts again in the background, after which `counted_at` moves on. Read-only. 
 `updated_at` | **datetime** `readonly`<br>When the resource was last updated.
 `waiting_texts` | **integer** `readonly`<br>How many of those texts wait for a translation: without one, or with an AI translation whose source changed since. Read-only. 
-`waiting_words` | **integer** `readonly`<br>The words of the waiting texts, which is what translating them costs in credits. Read-only. 
+`waiting_words` | **integer** `readonly`<br>How much text the waiting texts hold together, as last counted. Read-only. 
 
 
 ## List languages
