@@ -116,6 +116,7 @@ Type | Matches | Operators | Value
 `order_signed_contracts` | A signed contract | `present`, `blank` |
 `order_quotes` | A quote | `present`, `blank` |
 `order_signed_quotes` | A signed quote | `present`, `blank` |
+`order_pro_forma_invoices` | A pro forma invoice, so one that isn't finalized | `present`, `blank` |
 `order_finalized_invoices` | A finalized invoice | `present`, `blank` |
 
 ### Customer
