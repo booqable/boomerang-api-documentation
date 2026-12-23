@@ -7,7 +7,7 @@ It calculates the distance (the route length) between the given locations and th
  Name | Description
 -- | --
 `distance` | **float** `readonly`<br>The distance between the location and the delivery address. 
-`distance_unit` | **enum** `readonly`<br>The unit of the distance.<br> One of: `metric`, `imperial`.
+`distance_unit` | **enum** `readonly`<br>The unit of the distance: `km` when the store uses the metric system, `mi` when it uses the imperial system.<br> One of: `km`, `mi`.
 `id` | **uuid** `readonly`<br>Primary key.
 `location_id` | **uuid** `readonly`<br>The location ID. 
 
