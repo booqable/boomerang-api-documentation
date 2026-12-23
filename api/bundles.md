@@ -799,9 +799,9 @@ This request accepts the following includes:
       "type": "bundles",
       "attributes": {
         "created_at": "2023-08-27T09:39:03.000000+00:00",
-        "updated_at": "2023-08-27T09:40:03.000000+00:00",
+        "updated_at": "2023-08-27T09:39:03.000000+00:00",
         "archived": true,
-        "archived_at": "2023-08-27T09:40:03.000000+00:00",
+        "archived_at": "2023-08-27T09:39:03.000000+00:00",
         "type": "bundles",
         "name": "iPad Bundle",
         "slug": "ec090d58-5e64-4db7-89ae-80f6bcdd3d22",
