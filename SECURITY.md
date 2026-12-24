@@ -4,7 +4,7 @@
 
 Please don't report security issues in public issues, pull requests or discussions.
 
-Report them privately through GitHub instead: on the [Security tab](https://github.com/booqable/boomerang-api-documentation/security) of this repository, choose **Report a vulnerability**. Only Booqable's maintainers can see the report.
+Email them to [security@booqable.com](mailto:security@booqable.com) instead.
 
 This covers the documentation site and this repository, and vulnerabilities in the Booqable API itself that you found while using these docs.
 
