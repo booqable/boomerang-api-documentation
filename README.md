@@ -2,7 +2,7 @@
 
 ## Setup
 
-Ruby and Node come from `mise.toml`:
+Ruby and Node (used by the build to run autoprefixer and Uglifier) come from `mise.toml`:
 
 ```shell
 mise install
