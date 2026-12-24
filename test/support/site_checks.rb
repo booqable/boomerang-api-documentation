@@ -25,7 +25,7 @@ module SiteChecks
   # in +root+.
   def missing_assets(html, root)
     local_assets(html)
-      .map { |ref| ref.split(/[?#]/).first }
+      .map { |ref| path(ref) }
       .reject { |path| File.exist?(File.join(root, path)) }
       .uniq
   end
@@ -38,9 +38,14 @@ module SiteChecks
   # Local stylesheets and scripts without a content hash in their name.
   def unfingerprinted_assets(html)
     local_assets(html)
-      .select { |ref| ref.match?(/\.(css|js)\z/) }
-      .reject { |ref| ref.match?(/-\h{8}\.(css|js)\z/) }
+      .select { |ref| path(ref).match?(/\.(css|js)\z/) }
+      .reject { |ref| path(ref).match?(/-\h{8}\.(css|js)\z/) }
       .uniq
+  end
+
+  # A reference without its query string or fragment.
+  def path(ref)
+    ref.split(/[?#]/).first.to_s
   end
 
   # Stylesheets, scripts and images served from this site.
