@@ -125,7 +125,7 @@ GEM
       ffi (~> 1.0)
     redcarpet (3.6.1)
     rexml (3.5.2)
-    rouge (3.30.0)
+    rouge (4.7.0)
     sass (3.7.4)
       sass-listen (~> 4.0.0)
     sass-listen (4.0.0)
@@ -169,7 +169,7 @@ DEPENDENCIES
   nokogiri (~> 1.19)
   rake
   redcarpet (~> 3.6)
-  rouge (~> 3.21)
+  rouge (~> 4.7)
   sass
   webrick
 
