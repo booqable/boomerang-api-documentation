@@ -18,3 +18,8 @@ gem 'base64'
 gem 'bigdecimal'
 gem 'logger'
 gem 'csv'
+
+group :test do
+  gem 'minitest'
+  gem 'rake'
+end

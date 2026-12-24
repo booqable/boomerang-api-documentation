@@ -1,0 +1,37 @@
+name: Mutation tests
+
+# Puts each deliberate bug from test/mutations.yml in place and fails if the
+# test suite still passes with it, so tests that stop checking anything are
+# noticed.
+
+# Only when code, tests or the build setup change: the generated docs that
+# Booqable Bot pushes can't make a deliberate bug go unnoticed.
+on:
+  push:
+    branches: [master]
+    paths: &code
+      - 'lib/**'
+      - 'test/**'
+      - 'config.rb'
+      - 'source/layouts/**'
+      - 'Gemfile'
+      - 'Gemfile.lock'
+      - 'Rakefile'
+      - '.tool-versions'
+      - '.github/workflows/mutations.yml'
+  pull_request:
+    paths: *code
+
+jobs:
+  mutations:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .tool-versions
+          bundler-cache: true
+
+      - run: bundle exec rake mutations
