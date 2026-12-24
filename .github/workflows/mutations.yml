@@ -31,9 +31,16 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
-      # setup-ruby doesn't read mise.toml, so take the version from it here.
-      - name: Read the Ruby version from mise.toml
-        run: echo "RUBY_VERSION=$(awk -F'"' '/^ruby *=/ {print $2}' mise.toml)" >> "$GITHUB_ENV"
+      # setup-ruby and setup-node don't read mise.toml, so take the versions from it here.
+      - name: Read the Ruby and Node versions from mise.toml
+        run: |
+          echo "RUBY_VERSION=$(awk -F'"' '/^ruby *=/ {print $2}' mise.toml)" >> "$GITHUB_ENV"
+          echo "NODE_VERSION=$(awk -F'"' '/^nodejs *=/ {print $2}' mise.toml)" >> "$GITHUB_ENV"
+      # ExecJS runs autoprefixer and Uglifier on Node during the build.
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
