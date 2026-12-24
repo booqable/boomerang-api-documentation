@@ -18,7 +18,7 @@ We'll confirm we received your report, keep you updated while we work on it, and
 
 ## Supported versions
 
-Only the live site at developers.booqable.com and the `master` branch are supported. Fixes aren't backported.
+Only the live site at developers.booqable.com and the `master` branch are supported. Fixes for this development documentation site aren't backported.
 
 ## Testing
 
