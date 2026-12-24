@@ -481,7 +481,7 @@
   Booqable has a new API called Boomerang. The documentation can be found <a href="/v4.html" title="Boomerang API documentation">over here</a>.
 </aside>
 <h2 id='introduction-creating-an-api-key'>Creating an API key</h2>
-<p>To interact with our API, first, you have to have a means of authentification, here&#39;s how to create a shiny new API key.</p>
+<p>To interact with our API, first, you have to have a means of authentication, here&#39;s how to create a shiny new API key.</p>
 
 <ol>
 <li>Go to your account settings page
@@ -517,13 +517,14 @@ The format is as follows:</p>
 <p>Example of an authorized request</p>
 </blockquote>
 <div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="nt">--request</span> GET <span class="se">\</span>
-  <span class="nt">--url</span> <span class="s1">'https://company.booqable.com/api/1/customers?api_key=API_KEY_HERE'</span>
+  <span class="nt">--url</span> <span class="s1">'https://company.booqable.com/api/1/customers'</span> <span class="se">\</span>
+  <span class="nt">--header</span> <span class="s1">'Authorization: Bearer API_KEY_HERE'</span>
 </code></pre></div>
-<p>You authenticate to the Booqable API by providing on of your API keys in the request.
-This can be done by appending <code>?api_key=API_KEY_HERE</code> to the end of your request URL.</p>
+<p>You authenticate to the Booqable API by providing one of your API keys in the request.
+Send it in the <code>Authorization</code> header as a Bearer token: <code>Authorization: Bearer API_KEY_HERE</code>.</p>
 
 <aside class="notice">
-  A request sent with a correct API key will recieve a session cookie in the response. You can use this cookie for further requests.
+  You can also append <code>?api_key=API_KEY_HERE</code> to the request URL, but URLs end up in logs and browser history, so prefer the header. A request authenticated this way receives a session cookie in the response, which you can use for further requests. Requests that use the header are authenticated one by one and don't get a session cookie.
 </aside>
 
 <aside class="notice">
