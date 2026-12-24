@@ -9,8 +9,12 @@ class SiteTest < Minitest::Test
   SOURCE_DIR = File.join(ROOT, 'source')
   KNOWN_ISSUES = YAML.load_file(File.join(ROOT, 'test/known_issues.yml'))
 
+  # Runs outside this process's Bundler environment, which can point at a
+  # different Bundler than the one the build needs (it does in CI).
   def self.build!
-    @build ||= Dir.chdir(ROOT) { Open3.capture2e('bundle', 'exec', 'middleman', 'build', '--clean') }
+    @build ||= Bundler.with_original_env do
+      Dir.chdir(ROOT) { Open3.capture2e('bundle', 'exec', 'middleman', 'build', '--clean') }
+    end
   end
 
   # Source pages (not layouts or partials) and the HTML file each becomes.
