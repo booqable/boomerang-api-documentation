@@ -82,4 +82,11 @@ class SiteChecksTest < Minitest::Test
 
     assert_equal %w[stylesheets/screen.css javascripts/all.js], SiteChecks.unfingerprinted_assets(html)
   end
+
+  def test_unfingerprinted_assets_lists_css_and_js_without_a_hash_behind_a_query_or_fragment
+    html = '<link href="stylesheets/screen.css?v=1"><script src="javascripts/all.js#defer"></script>' \
+           '<link href="stylesheets/print-0123abcd.css?v=1">'
+
+    assert_equal %w[stylesheets/screen.css?v=1 javascripts/all.js#defer], SiteChecks.unfingerprinted_assets(html)
+  end
 end

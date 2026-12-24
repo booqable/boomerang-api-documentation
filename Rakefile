@@ -16,19 +16,23 @@ task :mutations do
   require 'tmpdir'
   require 'yaml'
   require_relative 'test/support/mutation'
+  require_relative 'test/support/mutation_run'
 
   root = __dir__
-  run = ->(command, dir) { Bundler.with_original_env { Open3.capture2e(*command, chdir: dir) } }
+  mutations = YAML.load_file(File.join(root, 'test/mutations.yml')).map { |attributes| Mutation.new(attributes) }
+  begin
+    workers = MutationRun.workers(ENV['MUTATION_WORKERS'], processors: Etc.nprocessors, mutations: mutations.size)
+  rescue ArgumentError => e
+    abort e.message
+  end
 
-  output, status = run.call(%w[bundle exec rake test], root)
+  output, status = MutationRun.run(%w[bundle exec rake test], root)
   abort "The tests fail without any deliberate bug, fix them first:\n#{output}" unless status.success?
 
-  mutations = YAML.load_file(File.join(root, 'test/mutations.yml')).map { |attributes| Mutation.new(attributes) }
   queue = Queue.new
   mutations.each { |mutation| queue << mutation }
   results = {}
   lock = Mutex.new
-  workers = [Integer(ENV.fetch('MUTATION_WORKERS', Etc.nprocessors)), mutations.size].min
 
   # Each worker puts its bugs in its own copy of the project, so they can run
   # at the same time. The copies share the installed gems.
@@ -42,7 +46,7 @@ task :mutations do
       Thread.new do
         while (mutation = (queue.pop(true) rescue nil))
           result = begin
-            _, status = mutation.apply(copy) { run.call(mutation.test_command, copy) }
+            _, status = mutation.apply(copy) { MutationRun.run(mutation.test_command, copy) }
             status.success? ? :survived : :caught
           rescue Mutation::NotApplicable => e
             e.message
@@ -54,17 +58,11 @@ task :mutations do
     threads.each(&:join)
   end
 
-  problems = mutations.filter_map do |mutation|
-    case (result = results[mutation])
-    when :caught then puts "caught    #{mutation.name}"
-    when :survived
-      puts "survived  #{mutation.name}"
-      "#{mutation.name} (#{mutation.file}): the tests still pass with this bug"
-    else
-      puts "stale     #{mutation.name}"
-      result
-    end
+  mutations.each do |mutation|
+    label = { caught: 'caught', survived: 'survived', nil => 'not run' }.fetch(results[mutation], 'stale')
+    puts "#{label.ljust(9)} #{mutation.name}"
   end
+  problems = MutationRun.problems(mutations, results)
 
   abort "\n#{problems.size} problem(s):\n#{problems.map { |p| "- #{p}" }.join("\n")}" if problems.any?
   puts "\nThe tests caught every deliberate bug."

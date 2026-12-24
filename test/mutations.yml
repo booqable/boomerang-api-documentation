@@ -131,7 +131,7 @@
   test: test/site_checks_test.rb
 - name: 'check: stylesheets and scripts need a hash'
   file: test/support/site_checks.rb
-  from: ref.match?(/-\h{8}\.(css|js)\z/)
+  from: path(ref).match?(/-\h{8}\.(css|js)\z/)
   to: 'true'
   test: test/site_checks_test.rb
 - name: 'mutations: refuse text that is not there exactly once'
@@ -144,3 +144,24 @@
   from: File.write(path, original) if original && count == 1
   to: nil
   test: test/mutation_test.rb
+- name: 'check: fingerprint check looks at the whole reference'
+  file: test/support/site_checks.rb
+  from: ".select { |ref| path(ref).match?(/\\.(css|js)\\z/) }"
+  to: ".select { |ref| ref.match?(/\\.(css|js)\\z/) }"
+  test: test/site_checks_test.rb
+- name: 'mutations: accept zero workers'
+  file: test/support/mutation_run.rb
+  from: unless count&.positive?
+  to: unless count
+  test: test/mutation_run_test.rb
+- name: 'mutations: forget mutations that never ran'
+  file: test/support/mutation_run.rb
+  from: 'when nil then "#{mutation.name} (#{mutation.file}): did not run"'
+  to: when nil then nil
+  test: test/mutation_run_test.rb
+- name: 'mutations: run commands inside the bundle'
+  file: test/support/mutation_run.rb
+  from: 'Open3.capture2e(Bundler.original_env, *command, chdir: dir, unsetenv_others:
+    true)'
+  to: 'Open3.capture2e(*command, chdir: dir)'
+  test: test/mutation_run_test.rb
