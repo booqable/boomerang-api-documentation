@@ -204,6 +204,10 @@ Exports need the `exports` feature in the plan and the `exports` permission.
 Without them, creating an export returns `403` with the error code
 `exports_not_in_plan` or `exports_not_permitted`.
 
+Report exports (`report_*`) also need the `reports` permission and the plan
+feature of that report. Without them, creating the export returns `403` with
+the error code `reports_not_permitted` or `report_not_in_plan`.
+
 ### Params
 
 ```json
@@ -222,8 +226,8 @@ Without them, creating an export returns `403` with the error code
 | Key                 | Type          | Possible values                                                                                                               | Description                                                                                                      |
 |---------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
 | `type`              | string        | `export`                                                                                                                      | Required to start this specific operation.                                                                       |
-| `data.target_type`  | string        | `product_groups`, `bundles`, `customers`, `orders`, `documents`, `report_rentals`, `report_sales_items`, `report_service_items`, `report_stock_items` | The type of resource that should have the associated tags updated. Only one resource per operation is supported. |
-| `data.target_ids`   | array[uuid]   | `[{id}, {id}]`                                                                                                                | An array of primary keys for the entities that should have the associated tags updated.                          |
+| `data.target_type`  | string        | `product_groups`, `bundles`, `customers`, `orders`, `documents`, `report_rentals`, `report_sales_items`, `report_service_items`, `report_stock_items`, `report_product_fulfillments`, `report_customers`, `report_coupons` | The type of resource to export. Only one resource per operation is supported. |
+| `data.target_ids`   | array[uuid]   | `[{id}, {id}]`                                                                                                                | An array of primary keys for the entities to export.                          |
 
 ### Artifact
 
@@ -301,7 +305,7 @@ Check each individual operation to see which relations can be included as a side
 
  Name | Description
 -- | --
-`artifact` | **hash** `readonly`<br>An object that returns an optional artifact of the operation. E.g. a file if the operation generates a report. The `url` is `null` until the operation has a file, and `not_permitted` for an export when the user does not have the `exports` permission. 
+`artifact` | **hash** `readonly`<br>An object that returns an optional artifact of the operation. E.g. a file if the operation generates a report. The `url` is `null` until the operation has a file, and `not_permitted` for an export when the user does not have the `exports` permission, or for a report export (`report_*`) when the user does not have the `reports` permission. 
 `created_at` | **datetime** `readonly`<br>When the resource was created.
 `description` | **string** `readonly`<br>Explains what the operation is doing in a short sentence. 
 `employee_id` | **uuid** `readonly`<br>[Employee](#employees) who started this operation. 

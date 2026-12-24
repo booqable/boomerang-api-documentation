@@ -140,6 +140,7 @@ Check each individual operation to see which relations can be included as a side
           "logo_url": null,
           "favicon_url": null,
           "default_timezone": "UTC",
+          "timezone_identifier": "Etc/UTC",
           "currency": "usd",
           "financial_line_1": null,
           "financial_line_2": null,
@@ -166,7 +167,7 @@ Check each individual operation to see which relations can be included as a side
           "shop_theme_id": null,
           "shop_theme_published": false,
           "installed_online_store": false,
-          "tenant_token": "JYnRZLDDh3deusbLcBcN8Lqg",
+          "tenant_token": "GHy1Se8h66A2rguuEzHqMkWb",
           "pending_subscription": false,
           "address": "Netherlands",
           "main_address": null,
@@ -329,7 +330,7 @@ Check each individual operation to see which relations can be included as a side
           "website_bo_eligible": false,
           "avatar_url": null,
           "large_avatar_url": null,
-          "third_party_id": "88189003-4480-4a2a-89b0-a54b3dbb89fe-1798051345"
+          "third_party_id": "88189003-4480-4a2a-89b0-a54b3dbb89fe-1798112791"
         }
       },
       {
