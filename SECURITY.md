@@ -22,4 +22,4 @@ Only the live site at developers.booqable.com and the `master` branch are suppor
 
 ## Testing
 
-Only test against your own Booqable account. Don't access or change other customers' data, and don't run tests that could degrade the service for others, such as denial of service or automated scanning at high volume.
+Only test against your own Booqable account. Don't access or change other customers' data, and don't run tests that could degrade the service for others, such as denial of service or automated scanning at high volume, unless you've contacted us first and we've given you permission.
