@@ -1,0 +1,59 @@
+# Problems the site test knows about and tolerates, per page.
+#
+# They are in the v4 resource pages, which Booqable Bot generates from the
+# booqable repository (config/locales/docs, spec/docs): fix them there, not
+# here. Mostly relationships linked to a resource that has no section of its
+# own. The test fails on any problem that is not listed here, and on a listed
+# problem that no longer happens, so remove an entry once it is fixed.
+index.html:
+  broken_anchors:
+  - "#app-carriers"
+  - "#automation-actions"
+  - "#automation-condition-groups"
+  - "#carts"
+  - "#coupon-items"
+  - "#dates-and-time-zones"
+  - "#inventory-level-intervals"
+  - "#lines-fetching-an-item-sorting-lines"
+  - "#operating-rules"
+  - "#order-duplications"
+  - "#price-ruleset"
+  - "#price-structure"
+  - "#tax-regions"
+  duplicate_ids:
+  - settings-delete-a-recommendation-includes-labels
+internal.html:
+  broken_anchors:
+  - "#app-subscriptions"
+  - "#automation-actions"
+  - "#automation-condition-groups"
+  - "#carts"
+  - "#coupon-items"
+  - "#dates-and-time-zones"
+  - "#languages"
+  - "#lines-fetching-an-item-sorting-lines"
+  - "#menu-items"
+  - "#operations-update-collections"
+  - "#payment-profiles"
+  - "#price-ruleset"
+  - "#price-structure"
+  - "#virtuals"
+  duplicate_ids:
+  - settings-fetch-the-session-includes-labels
+v4.html:
+  broken_anchors:
+  - "#app-carriers"
+  - "#automation-actions"
+  - "#automation-condition-groups"
+  - "#carts"
+  - "#coupon-items"
+  - "#dates-and-time-zones"
+  - "#inventory-level-intervals"
+  - "#lines-fetching-an-item-sorting-lines"
+  - "#operating-rules"
+  - "#order-duplications"
+  - "#price-ruleset"
+  - "#price-structure"
+  - "#tax-regions"
+  duplicate_ids:
+  - settings-delete-a-recommendation-includes-labels
