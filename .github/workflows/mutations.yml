@@ -22,12 +22,15 @@ on:
   pull_request:
     paths: *code
 
+permissions:
+  contents: read
+
 jobs:
   mutations:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # setup-ruby doesn't read mise.toml, so take the version from it here.
       - name: Read the Ruby version from mise.toml
         run: echo "RUBY_VERSION=$(awk -F'"' '/^ruby *=/ {print $2}' mise.toml)" >> "$GITHUB_ENV"
