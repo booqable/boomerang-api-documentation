@@ -45,7 +45,7 @@ There are a total of 6 routes available:
 }
 ```
 
-After a user installs your payment app, you must create a PaymentOption record using Booqable's [Payment Options API endpoint](/internal.html#app-payment-options). The PaymentOption enables Booqable to show new payment options in the UI using the routes configured in your app's `booqable.json` file. Users can then select your payment method during checkout, and Booqable will make [signed requests](#booqable-interop-signed-requests) to your app's endpoints.
+After a user installs your payment app, you must create a PaymentOption record via `POST /api/4/app_payment_options`. The PaymentOption enables Booqable to show new payment options in the UI using the routes configured in your app's `booqable.json` file. Users can then select your payment method during checkout, and Booqable will make [signed requests](#booqable-interop-signed-requests) to your app's endpoints.
 
 An empty `attributes` object is enough: `name`, `identifier`, and all 6 routes are copied from your manifest automatically.
 
