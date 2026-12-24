@@ -48,4 +48,28 @@ class MutationTest < Minitest::Test
       assert_equal "count > 1\ncount > 1\n", File.read(path)
     end
   end
+
+  def test_applies_the_change_inside_the_given_root
+    Dir.mktmpdir do |root|
+      File.write(File.join(root, 'code.rb'), "count > 1\n")
+      mutation = Mutation.new('name' => 'x', 'file' => 'code.rb', 'from' => 'count > 1', 'to' => 'false')
+
+      inside = mutation.apply(root) { File.read(File.join(root, 'code.rb')) }
+
+      assert_equal "false\n", inside
+      assert_equal "count > 1\n", File.read(File.join(root, 'code.rb'))
+    end
+  end
+
+  def test_runs_the_whole_suite_by_default
+    mutation = Mutation.new('name' => 'x', 'file' => 'code.rb', 'from' => 'a', 'to' => 'b')
+
+    assert_equal %w[bundle exec rake test], mutation.test_command
+  end
+
+  def test_runs_only_the_given_test_file
+    mutation = Mutation.new('name' => 'x', 'file' => 'code.rb', 'from' => 'a', 'to' => 'b', 'test' => 'test/toc_data_test.rb')
+
+    assert_equal %w[bundle exec ruby -Itest test/toc_data_test.rb], mutation.test_command
+  end
 end
