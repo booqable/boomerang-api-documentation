@@ -6,6 +6,10 @@ updates:
     interval: weekly
   target-branch: master
   open-pull-requests-limit: 5
+  # Wait a week after a release, so a broken or compromised version is
+  # usually yanked before it gets here. Security updates don't wait.
+  cooldown:
+    default-days: 7
   groups:
     # Patch and minor bumps in one PR; majors each get their own, so the
     # site test and the build diff show which one broke something.
@@ -16,3 +20,8 @@ updates:
   schedule:
     interval: monthly
   target-branch: master
+  cooldown:
+    default-days: 7
+  groups:
+    actions:
+      patterns: ['*']

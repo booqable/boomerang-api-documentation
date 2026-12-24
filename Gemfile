@@ -1,4 +1,4 @@
-ruby '3.4.12'
+ruby file: 'mise.toml'
 source 'https://rubygems.org'
 
 # Middleman

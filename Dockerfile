@@ -1,4 +1,4 @@
-FROM ruby:2.6-slim
+FROM ruby:3.4.12-slim
 
 WORKDIR /srv/slate
 
@@ -7,6 +7,7 @@ VOLUME /srv/slate/source
 
 EXPOSE 4567
 
+COPY mise.toml .
 COPY Gemfile .
 COPY Gemfile.lock .
 
