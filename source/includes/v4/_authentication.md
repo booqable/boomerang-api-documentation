@@ -1,6 +1,6 @@
 # Authentication
 
-To interact with the Booqable API, first, you have to have a means of authentification, here's how to setup authentication.
+To interact with the Booqable API, first, you have to have a means of authentication, here's how to setup authentication.
 
 <aside class="notice">
   Unless otherwise specified all further examples will omit authentication for the sake of brevity
@@ -32,7 +32,7 @@ curl --request GET \
   --header 'Authorization: Bearer 9bcabeaa827810ad6383d2e15feab2d0c7d039093e22fdd955f11fe83437a32a'
 ```
 
-You authenticate to the Booqable API by providing on of your Access Tokens in the request.
+You authenticate to the Booqable API by providing one of your Access Tokens in the request.
 
 ## Request signing
 
