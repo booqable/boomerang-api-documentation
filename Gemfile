@@ -18,6 +18,9 @@ gem 'base64'
 gem 'bigdecimal'
 gem 'logger'
 gem 'csv'
+# Ruby 4 keeps only CGI's escape methods; rouge 3 calls CGI.parse, and
+# middleman-syntax doesn't allow rouge 5, which stopped using it.
+gem 'cgi'
 
 group :test do
   gem 'minitest'
