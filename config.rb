@@ -30,7 +30,10 @@ ready do
   require './lib/multilang.rb'
 end
 
-activate :sprockets
+# Sprockets 4 hands .css.scss files over uncompiled; leave CSS to Middleman.
+activate :sprockets do |c|
+  c.supported_output_extensions = ['.js']
+end
 
 activate :autoprefixer do |config|
   config.browsers = ['last 2 version', 'Firefox ESR']
@@ -53,7 +56,7 @@ configure :build do
   # If you're having trouble with Middleman hanging, commenting
   # out the following two lines has been known to help
   activate :minify_css
-  activate :minify_javascript
+  activate :minify_javascript, compressor: -> { require 'uglifier'; ::Uglifier.new(harmony: true) }
   # activate :gzip
   activate :llms_txt
 end
