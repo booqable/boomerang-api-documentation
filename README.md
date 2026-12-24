@@ -1,5 +1,15 @@
 ### ⚠️ This API is still under development ⚠️
 
+## Setup
+
+Ruby and Node come from `mise.toml`:
+
+```shell
+mise install
+bundle install
+bundle exec middleman server  # http://localhost:4567
+```
+
 ## Tests
 
 ```shell

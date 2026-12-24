@@ -144,6 +144,14 @@
   from: File.write(path, original) if original && count == 1
   to: nil
   test: test/mutation_test.rb
+- name: 'build: let Sprockets handle the stylesheets'
+  file: config.rb
+  from: "  c.supported_output_extensions = ['.js']"
+  to: "  c.supported_output_extensions = ['.js', '.css']"
+- name: 'build: minify JavaScript without ES6 support'
+  file: config.rb
+  from: "::Uglifier.new(harmony: true)"
+  to: "::Uglifier.new"
 - name: 'check: fingerprint check looks at the whole reference'
   file: test/support/site_checks.rb
   from: ".select { |ref| path(ref).match?(/\\.(css|js)\\z/) }"

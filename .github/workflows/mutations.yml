@@ -17,7 +17,7 @@ on:
       - 'Gemfile'
       - 'Gemfile.lock'
       - 'Rakefile'
-      - '.tool-versions'
+      - 'mise.toml'
       - '.github/workflows/mutations.yml'
   pull_request:
     paths: *code
@@ -28,10 +28,13 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+      # setup-ruby doesn't read mise.toml, so take the version from it here.
+      - name: Read the Ruby version from mise.toml
+        run: echo "RUBY_VERSION=$(awk -F'"' '/^ruby *=/ {print $2}' mise.toml)" >> "$GITHUB_ENV"
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: .tool-versions
+          ruby-version: ${{ env.RUBY_VERSION }}
           bundler-cache: true
 
       - run: bundle exec rake mutations
