@@ -148,7 +148,8 @@ Type | Matches | Operators | Value
   company's location, as the order's `starts_at` and `stops_at` are. See
   [Rental Period and Time Zones](#orders-rental-period-and-time-zones).
 
-Read back, these conditions have `value_mode`: `relative` or `absolute`.
+Responses also include a read-only `value_mode`, `relative` or `absolute`, which follows from the
+attributes above. Leave it out when writing: sending it is an error.
 
 ## Actions
 
