@@ -9,7 +9,7 @@ For more information about delivery apps see [the Apps documentation](/apps.html
 ## Relationships
 Name | Description
 -- | --
-`app_subscription` | **[App subscription](#app-subscriptions)** `required`<br>The [AppSubscription](#app-subscriptions) that provides this carrier. 
+`app_subscription` | **App subscription** `required`<br>The [AppSubscription](#app-subscriptions) that provides this carrier. 
 `tax_category` | **[Tax category](#tax-categories)** `optional`<br>The [TaxCategory](#tax-categories) associated with this carrier for tax calculations. 
 
 

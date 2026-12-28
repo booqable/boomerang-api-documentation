@@ -15,7 +15,7 @@ Instead, three alternative solutions are used to create or update multiple resou
 ## Relationships
 Name | Description
 -- | --
-`results` | **[Virtuals](#virtuals)** `hasmany`<br>The resources that have been created. 
+`results` | **Virtuals** `hasmany`<br>The resources that have been created. 
 
 
 Check matching attributes under [Fields](#bulk-upserts-fields) to see which relations can be written.

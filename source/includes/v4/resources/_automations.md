@@ -188,8 +188,8 @@ answers `422` with `is not a valid type`.
 ## Relationships
 Name | Description
 -- | --
-`automation_actions` | **[Automation actions](#automation-actions)** `hasmany`<br>The actions this automation performs. Written through `automation_actions_attributes`. See [Actions](#automations-actions). 
-`automation_condition_groups` | **[Automation condition groups](#automation-condition-groups)** `hasmany`<br>The condition groups of this automation, each with its conditions: include `automation_condition_groups.automation_conditions`. Written through `automation_condition_groups_attributes`. See [Conditions](#automations-conditions). 
+`automation_actions` | **Automation actions** `hasmany`<br>The actions this automation performs. Written through `automation_actions_attributes`. See [Actions](#automations-actions). 
+`automation_condition_groups` | **Automation condition groups** `hasmany`<br>The condition groups of this automation, each with its conditions: include `automation_condition_groups.automation_conditions`. Written through `automation_condition_groups_attributes`. See [Conditions](#automations-conditions). 
 
 
 Check matching attributes under [Fields](#automations-fields) to see which relations can be written.

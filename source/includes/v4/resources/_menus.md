@@ -5,7 +5,7 @@ Allows creating and managing menus for your shop.
 ## Relationships
 Name | Description
 -- | --
-`menu_items` | **[Menu items](#menu-items)** `hasmany`<br>The menu items inside this menu. <br/> Menu items can be created/updated through the menu resource by writing the `menu_items_attributes` attributes. 
+`menu_items` | **Menu items** `hasmany`<br>The menu items inside this menu. <br/> Menu items can be created/updated through the menu resource by writing the `menu_items_attributes` attributes. 
 
 
 Check matching attributes under [Fields](#menus-fields) to see which relations can be written.

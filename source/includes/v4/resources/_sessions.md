@@ -19,7 +19,7 @@ When there's an ID mismatch, it's advised to fetch the session again to reload t
 Name | Description
 -- | --
 `app_payment_options` | **[App payment options](#app-payment-options)** `hasmany`<br>All app payment options of the company.
-`app_subscriptions` | **[App subscriptions](#app-subscriptions)** `hasmany`<br>All app subscriptions of the company.
+`app_subscriptions` | **App subscriptions** `hasmany`<br>All app subscriptions of the company.
 `company` | **[Company](#companies)** `required`<br>The [Company](#companies).
 `default_properties` | **[Default properties](#default-properties)** `hasmany`<br>All [DefaultProperties](#default-properties) of the company.
 `employee` | **[Employee](#employees)** `required`<br>The current [Employee](#employees).
@@ -167,7 +167,7 @@ Check each individual operation to see which relations can be included as a side
           "shop_theme_id": null,
           "shop_theme_published": false,
           "installed_online_store": false,
-          "tenant_token": "9WUXdM3LCDwLPAUGtQxEZdZs",
+          "tenant_token": "HnpzULTxEUt9EsCqjY8QVYnY",
           "pending_subscription": false,
           "address": "Netherlands",
           "main_address": null,
@@ -330,7 +330,7 @@ Check each individual operation to see which relations can be included as a side
           "website_bo_eligible": false,
           "avatar_url": null,
           "large_avatar_url": null,
-          "third_party_id": "88189003-4480-4a2a-89b0-a54b3dbb89fe-1798450654"
+          "third_party_id": "88189003-4480-4a2a-89b0-a54b3dbb89fe-1798472200"
         }
       },
       {

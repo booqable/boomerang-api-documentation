@@ -106,7 +106,7 @@ Captures are created as separate PaymentCharge records linked to the original au
 ## Relationships
 Name | Description
 -- | --
-`cart` | **[Cart](#carts)** `required`<br>The [Cart](#carts) this payment is associated with. Once a cart is checked out and becomes an order, payments should be associated with the order instead.<br>Can only be set during payment creation. 
+`cart` | **Cart** `required`<br>The [Cart](#carts) this payment is associated with. Once a cart is checked out and becomes an order, payments should be associated with the order instead.<br>Can only be set during payment creation. 
 `customer` | **[Customer](#customers)** `required`<br>The [Customer](#customers) this payment belongs to.<br>Can only be set during creation. When not specified, it's inherited from the associated order or cart. 
 `employee` | **[Employee](#employees)** `required`<br>The [Employee](#employees) who created or processed this payment.<br>Automatically set by the system and cannot be modified through the API. 
 `order` | **[Order](#orders)** `required`<br>The [Order](#orders) this payment is associated with. Most payments are order-related.<br>Can only be set during payment creation. Either `order` or `cart` should be specified, not both. 

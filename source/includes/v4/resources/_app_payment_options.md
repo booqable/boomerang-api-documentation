@@ -9,7 +9,7 @@ For more information about payment apps see [the Apps documentation](/apps.html#
 ## Relationships
 Name | Description
 -- | --
-`app_subscription` | **[App subscription](#app-subscriptions)** `required`<br>The [AppSubscription](#app-subscriptions) that provides this payment option. 
+`app_subscription` | **App subscription** `required`<br>The [AppSubscription](#app-subscriptions) that provides this payment option. 
 
 
 Check matching attributes under [Fields](#app-payment-options-fields) to see which relations can be written.

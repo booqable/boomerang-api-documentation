@@ -219,8 +219,8 @@ This request does not accept any includes
              "data_type": "away",
              "data": {
                "away": {
-                 "from": "2028-11-16",
-                 "till": "2038-11-16"
+                 "from": "2028-11-15",
+                 "till": "2038-11-15"
                }
              }
            }
@@ -241,8 +241,8 @@ This request does not accept any includes
         "data_type": "away",
         "data": {
           "away": {
-            "from": "2028-11-16",
-            "till": "2038-11-16"
+            "from": "2028-11-15",
+            "till": "2038-11-15"
           }
         }
       }

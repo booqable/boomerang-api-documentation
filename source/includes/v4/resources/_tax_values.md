@@ -6,7 +6,7 @@ They hold information about the amount taxed for a specific rate.
 ## Relationships
 Name | Description
 -- | --
-`owner` | **[Order](#orders), [Document](#documents), [Line](#lines), [Cart](#carts)** `required`<br>The order, document, cart or line.
+`owner` | **[Order](#orders), [Document](#documents), [Line](#lines), Cart** `required`<br>The order, document, cart or line.
 `tax_rate` | **[Tax rate](#tax-rates)** `required`<br>The rate used to calculated this tax.
 
 

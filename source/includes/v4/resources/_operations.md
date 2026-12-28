@@ -24,7 +24,7 @@ The following operation types are supported:
   - [`archive`](#operations-archive)
   - [`generate_barcode`](#operations-generate-barcode)
   - [`generate_document`](#operations-generate-document)
-  - [`update_collections`](#operations-update-collections)
+  - [`update_collections`](#operations-update-collection)
   - [`update_tag`](#operations-update-tag)
   - [`export`](#operations-export)
   - [`update`](#operations-update)
