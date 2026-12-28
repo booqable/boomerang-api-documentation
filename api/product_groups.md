@@ -42,8 +42,8 @@ Name | Description
 `inventory_levels` | **[Inventory levels](https://developers.booqable.com/v4.html#inventory-levels)** `hasmany`<br>**Deprecated.** Use the [Availabilities](https://developers.booqable.com/v4.html#availabilities) endpoint instead. Availability of this item. 
 `photo` | **[Photo](https://developers.booqable.com/v4.html#photos)** `optional`<br>Primary [Photo](https://developers.booqable.com/v4.html#photos) of this product group. 
 `photos` | **[Photos](https://developers.booqable.com/v4.html#photos)** `hasmany`<br>All [Photos](https://developers.booqable.com/v4.html#photos) of this product group. The primary `photo` must be selected from this set. 
-`price_ruleset` | **[Price ruleset](https://developers.booqable.com/v4.html#price-rulesets)** `optional`<br>The [PriceRuleset](https://developers.booqable.com/v4.html#price-ruleset) used for advanced price calculations. 
-`price_structure` | **[Price structure](https://developers.booqable.com/v4.html#price-structures)** `optional`<br>The [PriceStructure](https://developers.booqable.com/v4.html#price-structure) to use when this product group uses tiered pricing. 
+`price_ruleset` | **[Price ruleset](https://developers.booqable.com/v4.html#price-rulesets)** `optional`<br>The [PriceRuleset](https://developers.booqable.com/v4.html#price-rulesets) used for advanced price calculations. 
+`price_structure` | **[Price structure](https://developers.booqable.com/v4.html#price-structures)** `optional`<br>The [PriceStructure](https://developers.booqable.com/v4.html#price-structures) to use when this product group uses tiered pricing. 
 `products` | **[Products](https://developers.booqable.com/v4.html#products)** `hasmany`<br>When this product group does **not** have variations: there will be exactly one product. When this product group **does** have variations: one or more products. These products can be distinguished by their `variation_values`. 
 `properties` | **[Properties](https://developers.booqable.com/v4.html#properties)** `hasmany`<br>Custom structured data about this product group, based on [DefaultProperties](https://developers.booqable.com/v4.html#default-properties). These properties apply to all products in the same product group. 
 `tax_category` | **[Tax category](https://developers.booqable.com/v4.html#tax-categories)** `optional`<br>[TaxCategory](https://developers.booqable.com/v4.html#tax-categories) for tax calculations. 
@@ -80,8 +80,8 @@ Check each individual operation to see which relations can be included as a side
 `photo_id` | **uuid** `readonly` `nullable`<br>Primary [Photo](https://developers.booqable.com/v4.html#photos) of this product group. 
 `photo_url` | **string** `readonly`<br>Main photo URL. 
 `price_period` | **enum** <br>The period which is the base for price calculation when price type is `simple`. Ignored for other price types.<br> One of: `minute`, `hour`, `day`, `week`, `month`.
-`price_ruleset_id` | **uuid** `nullable`<br>The [PriceRuleset](https://developers.booqable.com/v4.html#price-ruleset) used for advanced price calculations. 
-`price_structure_id` | **uuid** `nullable`<br>The [PriceStructure](https://developers.booqable.com/v4.html#price-structure) to use when this product group uses tiered pricing. 
+`price_ruleset_id` | **uuid** `nullable`<br>The [PriceRuleset](https://developers.booqable.com/v4.html#price-rulesets) used for advanced price calculations. 
+`price_structure_id` | **uuid** `nullable`<br>The [PriceStructure](https://developers.booqable.com/v4.html#price-structures) to use when this product group uses tiered pricing. 
 `price_type` | **enum** <br>How prices are calculated for this product group and all products in it.<br> One of: `structure`, `private_structure`, `fixed`, `simple`, `none`.
 `product_type` | **enum** <br>Type of product. Can only be set when creating a ProductGroup.<br>The <code>sales_item</code> type used to be called <code>consumable</code>. v1 apis and webhooks will return <code>consumable</code>.<br> One of: `rental`, `sales_item`, `service`.
 `properties` | **hash** `readonly`<br>Hash of properties. Sideload the properties relation when more information is needed. 
@@ -707,8 +707,8 @@ Name | Description
 `data[attributes][name]` | **string** <br>Name of the item. 
 `data[attributes][photo_base64]` | **string** <br>Base64 encoded photo, use this field to store a main photo. 
 `data[attributes][price_period]` | **enum** <br>The period which is the base for price calculation when price type is `simple`. Ignored for other price types.<br> One of: `minute`, `hour`, `day`, `week`, `month`.
-`data[attributes][price_ruleset_id]` | **uuid** <br>The [PriceRuleset](https://developers.booqable.com/v4.html#price-ruleset) used for advanced price calculations. 
-`data[attributes][price_structure_id]` | **uuid** <br>The [PriceStructure](https://developers.booqable.com/v4.html#price-structure) to use when this product group uses tiered pricing. 
+`data[attributes][price_ruleset_id]` | **uuid** <br>The [PriceRuleset](https://developers.booqable.com/v4.html#price-rulesets) used for advanced price calculations. 
+`data[attributes][price_structure_id]` | **uuid** <br>The [PriceStructure](https://developers.booqable.com/v4.html#price-structures) to use when this product group uses tiered pricing. 
 `data[attributes][price_type]` | **enum** <br>How prices are calculated for this product group and all products in it.<br> One of: `structure`, `private_structure`, `fixed`, `simple`, `none`.
 `data[attributes][product_type]` | **enum** <br>Type of product. Can only be set when creating a ProductGroup.<br>The <code>sales_item</code> type used to be called <code>consumable</code>. v1 apis and webhooks will return <code>consumable</code>.<br> One of: `rental`, `sales_item`, `service`.
 `data[attributes][properties_attributes][]` | **array** <br>Create or update multiple properties associated with this product group. 
@@ -863,8 +863,8 @@ Name | Description
 `data[attributes][name]` | **string** <br>Name of the item. 
 `data[attributes][photo_base64]` | **string** <br>Base64 encoded photo, use this field to store a main photo. 
 `data[attributes][price_period]` | **enum** <br>The period which is the base for price calculation when price type is `simple`. Ignored for other price types.<br> One of: `minute`, `hour`, `day`, `week`, `month`.
-`data[attributes][price_ruleset_id]` | **uuid** <br>The [PriceRuleset](https://developers.booqable.com/v4.html#price-ruleset) used for advanced price calculations. 
-`data[attributes][price_structure_id]` | **uuid** <br>The [PriceStructure](https://developers.booqable.com/v4.html#price-structure) to use when this product group uses tiered pricing. 
+`data[attributes][price_ruleset_id]` | **uuid** <br>The [PriceRuleset](https://developers.booqable.com/v4.html#price-rulesets) used for advanced price calculations. 
+`data[attributes][price_structure_id]` | **uuid** <br>The [PriceStructure](https://developers.booqable.com/v4.html#price-structures) to use when this product group uses tiered pricing. 
 `data[attributes][price_type]` | **enum** <br>How prices are calculated for this product group and all products in it.<br> One of: `structure`, `private_structure`, `fixed`, `simple`, `none`.
 `data[attributes][product_type]` | **enum** <br>Type of product. Can only be set when creating a ProductGroup.<br>The <code>sales_item</code> type used to be called <code>consumable</code>. v1 apis and webhooks will return <code>consumable</code>.<br> One of: `rental`, `sales_item`, `service`.
 `data[attributes][properties_attributes][]` | **array** <br>Create or update multiple properties associated with this product group. 

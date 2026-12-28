@@ -140,7 +140,7 @@ Check each individual operation to see which relations can be included as a side
 `owner_type` | **enum** `readonly-after-create`<br>The resource type of the owner.<br>One of: `orders`, `documents`.
 `parent_line_id` | **uuid** `readonly` `nullable`<br>When present, this Line is part of a Bundle and corresponds to a BundleItem. Inverse of the `nested_lines` relation. 
 `planning_id` | **uuid** `readonly` `nullable`<br>The [Planning](https://developers.booqable.com/v4.html#plannings) for which this Line was created that contains the logistical information related to this Line. 
-`position` | **integer** `nullable`<br>The ordering of lines on an order or document. See [this section](https://developers.booqable.com/v4.html#lines-fetching-an-item-sorting-lines) to understand how to sort when using bundles. 
+`position` | **integer** `nullable`<br>The ordering of lines on an order or document. See [this section](https://developers.booqable.com/v4.html#lines-ownership-model-sorting-lines) to understand how to sort when using bundles. 
 `price_each_in_cents` | **integer** <br>Price of each line. 
 `price_in_cents` | **integer** `readonly`<br>Price of each line x quantity, based on the tax setting of the company (inclusive vs. exclusive). 
 `price_rule_values` | **hash** `readonly` `nullable`<br>Breakdown of applied price rules. This is a complex structure that contains detailed information about how price rules affected the final price calculation, including: - Which price rules were applied - What time periods they applied to - How they affected the pricing - The resulting price adjustments<br>This data is particularly useful for understanding why a line has its current price and for providing transparent pricing explanations to customers. 
@@ -191,8 +191,8 @@ Check each individual operation to see which relations can be included as a side
           "charge_length": 2505600,
           "price_rule_values": {
             "charge": {
-              "from": "1976-11-11T05:31:00.000000+00:00",
-              "till": "1976-12-10T05:31:00.000000+00:00",
+              "from": "1976-11-10T23:31:00.000000+00:00",
+              "till": "1976-12-09T23:31:00.000000+00:00",
               "adjustments": [
                 {
                   "name": "Pickup day"
@@ -210,8 +210,8 @@ Check each individual operation to see which relations can be included as a side
                 "price_in_cents": 7750,
                 "adjustments": [
                   {
-                    "from": "1976-11-24T17:31:00.000000+00:00",
-                    "till": "1976-12-10T05:31:00.000000+00:00",
+                    "from": "1976-11-24T11:31:00.000000+00:00",
+                    "till": "1976-12-09T23:31:00.000000+00:00",
                     "charge_length": 1339200,
                     "charge_label": "372 hours",
                     "price_in_cents": 7750
@@ -358,8 +358,8 @@ This request accepts the following includes:
         "charge_length": 2505600,
         "price_rule_values": {
           "charge": {
-            "from": "1976-01-14T12:06:02.000000+00:00",
-            "till": "1976-02-12T12:06:02.000000+00:00",
+            "from": "1976-01-14T06:06:02.000000+00:00",
+            "till": "1976-02-12T06:06:02.000000+00:00",
             "adjustments": [
               {
                 "name": "Pickup day"
@@ -377,8 +377,8 @@ This request accepts the following includes:
               "price_in_cents": 7750,
               "adjustments": [
                 {
-                  "from": "1976-01-28T00:06:02.000000+00:00",
-                  "till": "1976-02-12T12:06:02.000000+00:00",
+                  "from": "1976-01-27T18:06:02.000000+00:00",
+                  "till": "1976-02-12T06:06:02.000000+00:00",
                   "charge_length": 1339200,
                   "charge_label": "372 hours",
                   "price_in_cents": 7750
@@ -569,7 +569,7 @@ Name | Description
 `data[attributes][original_charge_label]` | **string** <br>The original charge label of the product (without price rule adjustments). 
 `data[attributes][owner_id]` | **uuid** <br>The resource this Line belongs to. Either the [Order](https://developers.booqable.com/v4.html#orders) directly, or a [Document](https://developers.booqable.com/v4.html#documents). 
 `data[attributes][owner_type]` | **enum** <br>The resource type of the owner.<br>One of: `orders`, `documents`.
-`data[attributes][position]` | **integer** <br>The ordering of lines on an order or document. See [this section](https://developers.booqable.com/v4.html#lines-fetching-an-item-sorting-lines) to understand how to sort when using bundles. 
+`data[attributes][position]` | **integer** <br>The ordering of lines on an order or document. See [this section](https://developers.booqable.com/v4.html#lines-ownership-model-sorting-lines) to understand how to sort when using bundles. 
 `data[attributes][price_each_in_cents]` | **integer** <br>Price of each line. 
 `data[attributes][price_tile_id]` | **uuid** <br>The [PriceTile](https://developers.booqable.com/v4.html#price-tiles) that was selected to calculate the price. 
 `data[attributes][quantity]` | **integer** <br>The quantity to calculate with. When updating quantity of a line with an associated planning, the planning also gets updated, which may lead to a shortage error. 
@@ -715,7 +715,7 @@ Name | Description
 `data[attributes][original_charge_label]` | **string** <br>The original charge label of the product (without price rule adjustments). 
 `data[attributes][owner_id]` | **uuid** <br>The resource this Line belongs to. Either the [Order](https://developers.booqable.com/v4.html#orders) directly, or a [Document](https://developers.booqable.com/v4.html#documents). 
 `data[attributes][owner_type]` | **enum** <br>The resource type of the owner.<br>One of: `orders`, `documents`.
-`data[attributes][position]` | **integer** <br>The ordering of lines on an order or document. See [this section](https://developers.booqable.com/v4.html#lines-fetching-an-item-sorting-lines) to understand how to sort when using bundles. 
+`data[attributes][position]` | **integer** <br>The ordering of lines on an order or document. See [this section](https://developers.booqable.com/v4.html#lines-ownership-model-sorting-lines) to understand how to sort when using bundles. 
 `data[attributes][price_each_in_cents]` | **integer** <br>Price of each line. 
 `data[attributes][price_tile_id]` | **uuid** <br>The [PriceTile](https://developers.booqable.com/v4.html#price-tiles) that was selected to calculate the price. 
 `data[attributes][quantity]` | **integer** <br>The quantity to calculate with. When updating quantity of a line with an associated planning, the planning also gets updated, which may lead to a shortage error. 
@@ -800,8 +800,8 @@ This request accepts the following includes:
         "charge_length": 2505600,
         "price_rule_values": {
           "charge": {
-            "from": "1972-03-05T22:41:02.000000+00:00",
-            "till": "1972-04-03T22:41:02.000000+00:00",
+            "from": "1972-03-05T16:42:02.000000+00:00",
+            "till": "1972-04-03T16:42:02.000000+00:00",
             "adjustments": [
               {
                 "name": "Pickup day"
@@ -819,8 +819,8 @@ This request accepts the following includes:
               "price_in_cents": 7750,
               "adjustments": [
                 {
-                  "from": "1972-03-19T10:41:02.000000+00:00",
-                  "till": "1972-04-03T22:41:02.000000+00:00",
+                  "from": "1972-03-19T04:42:02.000000+00:00",
+                  "till": "1972-04-03T16:42:02.000000+00:00",
                   "charge_length": 1339200,
                   "charge_label": "372 hours",
                   "price_in_cents": 7750

@@ -106,7 +106,7 @@ Captures are created as separate PaymentCharge records linked to the original au
 ## Relationships
 Name | Description
 -- | --
-`cart` | **[Cart](https://developers.booqable.com/v4.html#carts)** `required`<br>The [Cart](https://developers.booqable.com/v4.html#carts) this payment is associated with. Once a cart is checked out and becomes an order, payments should be associated with the order instead.<br>Can only be set during payment creation. 
+`cart` | **Cart** `required`<br>The [Cart](https://developers.booqable.com/v4.html#carts) this payment is associated with. Once a cart is checked out and becomes an order, payments should be associated with the order instead.<br>Can only be set during payment creation. 
 `customer` | **[Customer](https://developers.booqable.com/v4.html#customers)** `required`<br>The [Customer](https://developers.booqable.com/v4.html#customers) this payment belongs to.<br>Can only be set during creation. When not specified, it's inherited from the associated order or cart. 
 `employee` | **[Employee](https://developers.booqable.com/v4.html#employees)** `required`<br>The [Employee](https://developers.booqable.com/v4.html#employees) who created or processed this payment.<br>Automatically set by the system and cannot be modified through the API. 
 `order` | **[Order](https://developers.booqable.com/v4.html#orders)** `required`<br>The [Order](https://developers.booqable.com/v4.html#orders) this payment is associated with. Most payments are order-related.<br>Can only be set during payment creation. Either `order` or `cart` should be specified, not both. 

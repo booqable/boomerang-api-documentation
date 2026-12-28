@@ -188,8 +188,8 @@ answers `422` with `is not a valid type`.
 ## Relationships
 Name | Description
 -- | --
-`automation_actions` | **[Automation actions](https://developers.booqable.com/v4.html#automation-actions)** `hasmany`<br>The actions this automation performs. Written through `automation_actions_attributes`. See [Actions](https://developers.booqable.com/v4.html#automations-actions). 
-`automation_condition_groups` | **[Automation condition groups](https://developers.booqable.com/v4.html#automation-condition-groups)** `hasmany`<br>The condition groups of this automation, each with its conditions: include `automation_condition_groups.automation_conditions`. Written through `automation_condition_groups_attributes`. See [Conditions](https://developers.booqable.com/v4.html#automations-conditions). 
+`automation_actions` | **Automation actions** `hasmany`<br>The actions this automation performs. Written through `automation_actions_attributes`. See [Actions](https://developers.booqable.com/v4.html#automations-actions). 
+`automation_condition_groups` | **Automation condition groups** `hasmany`<br>The condition groups of this automation, each with its conditions: include `automation_condition_groups.automation_conditions`. Written through `automation_condition_groups_attributes`. See [Conditions](https://developers.booqable.com/v4.html#automations-conditions). 
 
 
 Check matching attributes under [Fields](https://developers.booqable.com/v4.html#automations-fields) to see which relations can be written.

@@ -6,7 +6,7 @@ They hold information about the amount taxed for a specific rate.
 ## Relationships
 Name | Description
 -- | --
-`owner` | **[Order](https://developers.booqable.com/v4.html#orders), [Document](https://developers.booqable.com/v4.html#documents), [Line](https://developers.booqable.com/v4.html#lines), [Cart](https://developers.booqable.com/v4.html#carts)** `required`<br>The order, document, cart or line.
+`owner` | **[Order](https://developers.booqable.com/v4.html#orders), [Document](https://developers.booqable.com/v4.html#documents), [Line](https://developers.booqable.com/v4.html#lines), Cart** `required`<br>The order, document, cart or line.
 `tax_rate` | **[Tax rate](https://developers.booqable.com/v4.html#tax-rates)** `required`<br>The rate used to calculated this tax.
 
 

@@ -65,7 +65,7 @@ Filters still convert the offset, so `filter[starts_at]` with that same string c
 
 Responses return these values as `...+00:00`. Record timestamps such as `created_at` and `updated_at`
 are real UTC instants and cannot be compared to rental dates directly.
-See [Dates and time zones](https://developers.booqable.com/v4.html#dates-and-time-zones) for the convention across the API.
+See [Dates and time zones](https://developers.booqable.com/v4.html#introduction-dates-and-time-zones) for the convention across the API.
 
 ## Searching
 
@@ -357,8 +357,8 @@ Check each individual operation to see which relations can be included as a side
             "started": 0,
             "stopped": 0
           },
-          "starts_at": "1968-05-14T02:53:01.000000+00:00",
-          "stops_at": "1968-06-13T02:53:01.000000+00:00",
+          "starts_at": "1968-05-13T20:54:01.000000+00:00",
+          "stops_at": "1968-06-12T20:54:01.000000+00:00",
           "deposit_type": "percentage",
           "deposit_value": 10.0,
           "entirely_started": false,
@@ -610,14 +610,14 @@ Use advanced search to make logical filter groups with and/or operators.
                  "attributes": [
                    {
                      "starts_at": {
-                       "gte": "2026-12-29T09:36:45Z",
-                       "lte": "2027-01-01T09:36:45Z"
+                       "gte": "2026-12-29T15:35:56Z",
+                       "lte": "2027-01-01T15:35:56Z"
                      }
                    },
                    {
                      "stops_at": {
-                       "gte": "2026-12-29T09:36:45Z",
-                       "lte": "2027-01-01T09:36:45Z"
+                       "gte": "2026-12-29T15:35:56Z",
+                       "lte": "2027-01-01T15:35:56Z"
                      }
                    }
                  ]
@@ -988,8 +988,8 @@ This request accepts the following includes:
           "started": 0,
           "stopped": 0
         },
-        "starts_at": "1968-10-09T12:12:01.000000+00:00",
-        "stops_at": "1968-11-08T12:12:01.000000+00:00",
+        "starts_at": "1968-10-09T06:13:01.000000+00:00",
+        "stops_at": "1968-11-08T06:13:01.000000+00:00",
         "deposit_type": "percentage",
         "deposit_value": 10.0,
         "entirely_started": false,
