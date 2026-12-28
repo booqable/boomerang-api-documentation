@@ -976,7 +976,7 @@
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
-<p>After a user installs your payment app, you must create a PaymentOption record using Booqable&#39;s <a href="internal.html#app-payment-options">Payment Options API endpoint</a>. The PaymentOption enables Booqable to show new payment options in the UI using the routes configured in your app&#39;s <code>booqable.json</code> file. Users can then select your payment method during checkout, and Booqable will make <a href="#booqable-interop-signed-requests">signed requests</a> to your app&#39;s endpoints.</p>
+<p>After a user installs your payment app, you must create a PaymentOption record via <code>POST /api/4/app_payment_options</code>. The PaymentOption enables Booqable to show new payment options in the UI using the routes configured in your app&#39;s <code>booqable.json</code> file. Users can then select your payment method during checkout, and Booqable will make <a href="#booqable-interop-signed-requests">signed requests</a> to your app&#39;s endpoints.</p>
 
 <p>An empty <code>attributes</code> object is enough: <code>name</code>, <code>identifier</code>, and all 6 routes are copied from your manifest automatically.</p>
 
