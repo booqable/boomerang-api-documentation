@@ -73,7 +73,7 @@ Check each individual operation to see which relations can be included as a side
           "preview_image_medium_url": null,
           "preview_image_large_url": null,
           "installed": true,
-          "preview_token": "eyJfcmFpbHMiOnsiZGF0YSI6IjkwMWY3NzNjLThmMjktNDNmMi04Y2I2LTJiNzA4MDRmMGI3MyIsImV4cCI6IjIwMjYtMTItMjhUMTg6MDA6MDAuMDAwWiIsInB1ciI6InNob3BfbmV4dC90aGVtZS93ZWJzaXRlX2J1aWxkZXJfdGhlbWVfcHJldmlldyJ9fQ--cc958bd393d6ae58db92fa25894248d41ffe9407473675c6f1549705596fd900"
+          "preview_token": "eyJfcmFpbHMiOnsiZGF0YSI6IjAwM2VmZjQwLTg2OTEtNDYxZS05YjdlLTUwZGVhNjg1NDI0NCIsImV4cCI6IjIwMjYtMTItMjlUMTg6MDA6MDAuMDAwWiIsInB1ciI6InNob3BfbmV4dC90aGVtZS93ZWJzaXRlX2J1aWxkZXJfdGhlbWVfcHJldmlldyJ9fQ--cc958bd393d6ae58db92fa25894248d41ffe9407473675c6f1549705596fd900"
         },
         "relationships": {}
       }
@@ -216,7 +216,7 @@ This request does not accept any includes
         "preview_image_medium_url": null,
         "preview_image_large_url": null,
         "installed": true,
-        "preview_token": "eyJfcmFpbHMiOnsiZGF0YSI6IjJiMjUxMzU5LTQ2Y2QtNDgyMi1hYWMyLTJiZjM0ZTZiZDA0MyIsImV4cCI6IjIwMjYtMTItMjhUMTg6MDA6MDAuMDAwWiIsInB1ciI6InNob3BfbmV4dC90aGVtZS93ZWJzaXRlX2J1aWxkZXJfdGhlbWVfcHJldmlldyJ9fQ--49175d2ad7cea453ef0efc2645a298fd8cfe291d5403076df7f370776b837d5b"
+        "preview_token": "eyJfcmFpbHMiOnsiZGF0YSI6ImU4MzE1MjkxLTIxYmYtNDg5Mi1hNzM3LTMxMTU1MTYyMWUxNyIsImV4cCI6IjIwMjYtMTItMjlUMTg6MDA6MDAuMDAwWiIsInB1ciI6InNob3BfbmV4dC90aGVtZS93ZWJzaXRlX2J1aWxkZXJfdGhlbWVfcHJldmlldyJ9fQ--49175d2ad7cea453ef0efc2645a298fd8cfe291d5403076df7f370776b837d5b"
       },
       "relationships": {}
     },
@@ -299,7 +299,7 @@ This request accepts the following includes:
         "preview_image_medium_url": null,
         "preview_image_large_url": null,
         "installed": true,
-        "preview_token": "eyJfcmFpbHMiOnsiZGF0YSI6ImIwZDUyMzUyLTYzYmQtNGVmZC1hZmVhLTM3YzMxNzAwNzExMiIsImV4cCI6IjIwMjYtMTItMjhUMTg6MDA6MDAuMDAwWiIsInB1ciI6InNob3BfbmV4dC90aGVtZS93ZWJzaXRlX2J1aWxkZXJfdGhlbWVfcHJldmlldyJ9fQ--fb542631829fe686f1513997e49577b06f996300db991c2328311ee0611c3462"
+        "preview_token": "eyJfcmFpbHMiOnsiZGF0YSI6ImQzNjk4YTVhLTE2MTItNDNjZS1iZTQ0LWIyYzRhNTM3OWEzYiIsImV4cCI6IjIwMjYtMTItMjlUMTg6MDA6MDAuMDAwWiIsInB1ciI6InNob3BfbmV4dC90aGVtZS93ZWJzaXRlX2J1aWxkZXJfdGhlbWVfcHJldmlldyJ9fQ--fb542631829fe686f1513997e49577b06f996300db991c2328311ee0611c3462"
       },
       "relationships": {}
     },

@@ -62,6 +62,7 @@ A company holds information and configuration about an account.
 `shop_theme_id` | **uuid** <br>ID of installed shop theme. 
 `shop_theme_published` | **boolean** `readonly`<br>Whether the installed shop theme has been published. When `true`, the website-builder theme is rendered to storefront visitors. When `false`, the storefront falls back to the default booking-page theme. 
 `slug` | **string** `readonly`<br>Company's slug, the part of the domain name before `booqable.com`. 
+`source_language` | **string** `readonly`<br>Language the company's own texts, such as its product names, are written in. Set by Booqable. 
 `starter_credits` | **integer** `readonly` `extra` `nullable`<br>The credits the company gets the first time Translate automatically is turned on; empty once it got them. Only returned when asked for with `extra_fields`. 
 `store_custom_domain` | **string** `readonly` `nullable`<br>The domain the online store is served on. It is the `custom_domain` when the plan includes custom domains and the company owns the domain; `null` otherwise. 
 `subscription` | **hash** `readonly` `extra`<br>Details about the subscription. 
@@ -145,12 +146,13 @@ A company holds information and configuration about an account.
         "custom_email_validation": null,
         "development": false,
         "default_store_language": "en",
+        "source_language": "en",
         "translation_instructions": null,
         "translate_automatically": false,
         "shop_theme_id": null,
         "shop_theme_published": false,
         "installed_online_store": false,
-        "tenant_token": "zajcEUdwqThPutrrZLXsY93G",
+        "tenant_token": "bUdUyZESNWxWz4txN1Ceyp5i",
         "pending_subscription": false,
         "address": "Netherlands",
         "main_address": null,
@@ -448,12 +450,13 @@ This request does not accept any includes
         "custom_email_validation": null,
         "development": false,
         "default_store_language": "en",
+        "source_language": "en",
         "translation_instructions": null,
         "translate_automatically": false,
         "shop_theme_id": null,
         "shop_theme_published": false,
         "installed_online_store": false,
-        "tenant_token": "FctDtJMbL4sVbHp7wYD61WqX",
+        "tenant_token": "7NrU5L6peTttfn6voyLwQorF",
         "pending_subscription": false,
         "address": "Netherlands",
         "main_address": null,

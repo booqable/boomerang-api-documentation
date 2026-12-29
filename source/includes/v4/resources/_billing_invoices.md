@@ -83,7 +83,7 @@ gets a `401`.
           "next_payment_attempt_at": null,
           "coupon": null,
           "credited_invoice_id": null,
-          "url": "http://billing.booqable.localhost/invoices/8CUiSK3DMczKkxTuABxBEKY8/xsJMaMS436HrStHBhZXEQRbK"
+          "url": "http://billing.booqable.localhost/invoices/gFY1N5rJ6tJ3E4CXhm1zvYov/jixCCthNyF8GjwC345HWj2ye"
         }
       }
     ],
@@ -186,7 +186,7 @@ This request does not accept any includes
         "next_payment_attempt_at": null,
         "coupon": null,
         "credited_invoice_id": null,
-        "url": "http://billing.booqable.localhost/invoices/LED9Sf2SQhNrBpUcBWBGn4wz/h4jf1PJL5yZvaKEcHXikmfJX"
+        "url": "http://billing.booqable.localhost/invoices/4Gw7LJbupQcLcU6CVVdKPEE8/G6XRCSp73dNA2krhqwuXoCg6"
       }
     },
     "meta": {}
