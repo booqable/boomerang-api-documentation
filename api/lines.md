@@ -191,8 +191,8 @@ Check each individual operation to see which relations can be included as a side
           "charge_length": 2505600,
           "price_rule_values": {
             "charge": {
-              "from": "1976-11-10T23:31:00.000000+00:00",
-              "till": "1976-12-09T23:31:00.000000+00:00",
+              "from": "1976-11-09T23:12:00.000000+00:00",
+              "till": "1976-12-08T23:12:00.000000+00:00",
               "adjustments": [
                 {
                   "name": "Pickup day"
@@ -210,8 +210,8 @@ Check each individual operation to see which relations can be included as a side
                 "price_in_cents": 7750,
                 "adjustments": [
                   {
-                    "from": "1976-11-24T11:31:00.000000+00:00",
-                    "till": "1976-12-09T23:31:00.000000+00:00",
+                    "from": "1976-11-23T11:12:00.000000+00:00",
+                    "till": "1976-12-08T23:12:00.000000+00:00",
                     "charge_length": 1339200,
                     "charge_label": "372 hours",
                     "price_in_cents": 7750
@@ -358,8 +358,8 @@ This request accepts the following includes:
         "charge_length": 2505600,
         "price_rule_values": {
           "charge": {
-            "from": "1976-01-14T06:06:02.000000+00:00",
-            "till": "1976-02-12T06:06:02.000000+00:00",
+            "from": "1976-01-13T05:47:02.000000+00:00",
+            "till": "1976-02-11T05:47:02.000000+00:00",
             "adjustments": [
               {
                 "name": "Pickup day"
@@ -377,8 +377,8 @@ This request accepts the following includes:
               "price_in_cents": 7750,
               "adjustments": [
                 {
-                  "from": "1976-01-27T18:06:02.000000+00:00",
-                  "till": "1976-02-12T06:06:02.000000+00:00",
+                  "from": "1976-01-26T17:47:02.000000+00:00",
+                  "till": "1976-02-11T05:47:02.000000+00:00",
                   "charge_length": 1339200,
                   "charge_label": "372 hours",
                   "price_in_cents": 7750
@@ -800,8 +800,8 @@ This request accepts the following includes:
         "charge_length": 2505600,
         "price_rule_values": {
           "charge": {
-            "from": "1972-03-05T16:42:02.000000+00:00",
-            "till": "1972-04-03T16:42:02.000000+00:00",
+            "from": "1972-03-04T16:23:02.000000+00:00",
+            "till": "1972-04-02T16:23:02.000000+00:00",
             "adjustments": [
               {
                 "name": "Pickup day"
@@ -819,8 +819,8 @@ This request accepts the following includes:
               "price_in_cents": 7750,
               "adjustments": [
                 {
-                  "from": "1972-03-19T04:42:02.000000+00:00",
-                  "till": "1972-04-03T16:42:02.000000+00:00",
+                  "from": "1972-03-18T04:23:02.000000+00:00",
+                  "till": "1972-04-02T16:23:02.000000+00:00",
                   "charge_length": 1339200,
                   "charge_label": "372 hours",
                   "price_in_cents": 7750
